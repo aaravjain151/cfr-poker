@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -58,7 +59,7 @@ def holdem_context() -> dict:
         return json.loads(p.read_text())
     placeholder_figure("holdem", "Texas Hold'em results in progress",
                        "exact push/fold chart (169 hands) + limit Hold'em through the flop", dark=True)
-    return {"title": "Real Texas Hold'em, two ways",
+    return {"title": "Texas Hold'em, two simplified versions",
             "lede": "An exact solve of the push-or-fold endgame, and heads-up limit Hold'em through the flop with "
                     "hand-strength abstraction and Monte Carlo CFR. Results are being computed now.",
             "note": ""}
@@ -67,7 +68,7 @@ def holdem_context() -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--demo-url", required=True)
-    ap.add_argument("--tests", type=int, default=131)
+    ap.add_argument("--tests", type=int, default=179)
     args = ap.parse_args()
 
     # ---- figures (each returns the numbers it plotted)
@@ -95,7 +96,9 @@ def main() -> None:
     ql_hands = np.median([run[-1]["iteration"] for run in conv["qlearning"]]) * 100
     kuhn_value = {s: float(np.median([run[-1]["value_avg"] for run in runs])) for s, runs in kconv.items()}
     worst_val_err = max(abs(v + 1 / 18) for s, v in kuhn_value.items() if s != "qlearning")
-    ratio_vs_cfr = finals["cfr"] / max(finals["cfr_plus"], finals["dcfr"])
+    ratio_vs_cfr = finals["cfr"] / max(finals["cfr_plus"], finals["dcfr"])   # the weaker of the two
+    r_cfrp, r_dcfr = finals["cfr"] / finals["cfr_plus"], finals["cfr"] / finals["dcfr"]
+    full_us = [us_node[s] for s in ("cfr", "cfr_plus", "dcfr")]
 
     kg, lg = load_game("kuhn"), load_game("leduc")
     ctx = {
@@ -104,25 +107,25 @@ def main() -> None:
         "kuhn": {"infosets": len(enumerate_infosets(kg)), "nodes": f"{compile_tree(kg).num_nodes:,}"},
         "leduc": {"infosets": len(enumerate_infosets(lg)), "nodes": f"{compile_tree(lg).num_nodes:,}"},
         "cost": cost,
-        "ql_sentence": (f"Result: after {ql_hands / 1e6:.0f} million hands on Leduc it is still "
+        "ql_sentence": (f"Result: after {ql_hands / 1e6:.1f} million hands on Leduc it is still "
                         f"{finals['qlearning']:.2f} chips/hand exploitable, and its greedy strategy keeps changing."),
         "checks": [
             {"title": "Kuhn poker's exact answer", "val": "−1/18",
              "text": f"Every CFR variant lands on the known game value, within {worst_val_err:.4f}."},
-            {"title": "Rules and scorer match OpenSpiel", "val": "≤10⁻¹⁰",
+            {"title": "Rules and scorer match OpenSpiel", "val": "≤10<sup>−10</sup>",
              "text": "Same moves, card odds and payoffs at all 9,457 nodes; same exploitability."},
-            {"title": "Solvers match OpenSpiel step for step", "val": "≤10⁻¹¹",
+            {"title": "Solvers match OpenSpiel step for step", "val": "≤10<sup>−11</sup>",
              "text": "CFR, CFR+ and Discounted CFR give the same strategies, iteration by iteration."},
             {"title": "Randomness under control", "val": "5 seeds",
              "text": "Sampling methods: median and best-to-worst band over 5 seeds."},
-            {"title": "Independent audit", "val": "re-run",
-             "text": "Headline numbers recomputed from scratch by a separate review of the code."},
+            {"title": "Second pass", "val": "re-run",
+             "text": "Headline numbers recomputed separately from the raw results and the code."},
             {"title": "Automated test suite", "val": f"{args.tests} ✓",
              "text": "Rules, scorer, every solver and baseline, rerun on each change."},
         ],
         "hero": {
-            "big": f"{ratio_vs_cfr:,.0f}×",
-            "title": "lower exploitability than vanilla CFR, from CFR+ and Discounted CFR",
+            "big": f"{r_cfrp:,.0f}×",
+            "title": f"lower exploitability than vanilla CFR, from CFR+ (Discounted CFR: {r_dcfr:,.0f}×)",
             "lede": (f"Same compute for everyone: {budget / 1e7:.0f}×10⁷ game-tree nodes. Bands span 5 random seeds. "
                      f"Lower is better; both axes are logarithmic, so each gridline is 10×."),
         },
@@ -141,27 +144,29 @@ def main() -> None:
                        f"Discounted CFR {slopes['dcfr']:.1f}, vanilla CFR {slopes['cfr']:.1f}.").replace("-", "−"),
         "rates_findings": [
             {"k": "a", "title": "The bound is loose here",
-             "text": f"Fitting T ≥ 100: CFR+ ∝ T<sup>{slopes['cfr_plus']:.1f}</sup>, Discounted CFR ∝ "
+             "text": f"Fit over T = 100–2,800: CFR+ ∝ T<sup>{slopes['cfr_plus']:.1f}</sup>, Discounted CFR ∝ "
                      f"T<sup>{slopes['dcfr']:.1f}</sup>, vanilla CFR ∝ T<sup>{slopes['cfr']:.1f}</sup>. All share the "
-                     f"same O(1/√T) worst-case guarantee.".replace("-", "−")},
+                     f"same O(1/√T) worst-case guarantee.".replace("-", "−")},  # CFR+/DCFR order flips with the window: both ≈ −1.7 to −1.8
             {"k": "b", "title": "Sampling leads early, then hits its rate",
              "text": f"Up to 10⁵ nodes external-sampling MCCFR is best (<b>{sci(at5['mccfr_es'])}</b> vs "
                      f"{sci(min(at5['cfr'], at5['cfr_plus'], at5['dcfr']))}–{sci(max(at5['cfr'], at5['cfr_plus'], at5['dcfr']))}). "
-                     f"After that its noise holds it to ≈ nodes<sup>{slopes['mccfr_es_nodes']:.2f}</sup>, the 1/√T "
-                     f"sampling rate.".replace("-", "−")},
-            {"k": "c", "title": "The wall clock agrees",
-             "text": f"Pure Python costs {us_node['cfr_plus']:.2f} µs per node for full traversal and "
-                     f"{us_node['mccfr_es']:.2f} µs for MCCFR, so the ranking in seconds matches the ranking in nodes."},
+                     f"After that its noise holds it to ≈ nodes<sup>{slopes['mccfr_es_nodes']:.2f}</sup>, in line with MCCFR's "
+                     f"O(1/√T) bound.".replace("-", "−")},
+            {"k": "c", "title": "Same final ranking in seconds",
+             "text": f"Full traversal costs {min(full_us):.2f}–{max(full_us):.2f} µs per node in pure Python, external "
+                     f"sampling ~{us_node['mccfr_es']:.0f} µs, which shifts the sampling curves ~2× to the right."},
             {"k": "d", "title": "Q-learning chases its own tail",
-             "text": f"Its average strategy stalls at <b>{finals['qlearning']:.2f}</b>. A moving opponent breaks the MDP "
-                     f"assumption, and it has no no-regret guarantee to make its average converge."},
+             "text": f"Its average strategy stalls at <b>{finals['qlearning']:.2f}</b>. Against a learning opponent the target "
+                     f"keeps moving, greedy policies can't mix, and ε-greedy Q-learning isn't no-regret, so nothing pulls "
+                     f"its average to Nash."},
         ],
         "takeaways": [
             {"title": "Regret beats reward under hidden information",
              "text": f"CFR converges to an unbeatable strategy; self-play Q-learning stalls at {finals['qlearning']:.2f}."},
             {"title": "Weighting matters most at this scale",
              "text": f"CFR+ ({sci(finals['cfr_plus'])}) and Discounted CFR ({sci(finals['dcfr'])}) beat vanilla CFR "
-                     f"{ratio_vs_cfr:,.0f}×. CFR+ needs no tuning and its latest strategy is also strong."},
+                     f"by {r_cfrp:,.0f}× and {r_dcfr:,.0f}×. CFR+ needs no tuning, and its latest iterate "
+                     f"({sci(ab['cfr_plus_latest']) if ab else ''}) already beats vanilla CFR's average."},
             {"title": "Bluffing falls out of the math",
              "text": f"Nobody programs it. CFR bluffs the J {bluff['j']:.0%} of the time and bets the K "
                      f"{bluff['ratio']:.2f}× as often, the 3:1 ratio game theory requires."},
@@ -173,7 +178,7 @@ def main() -> None:
             ("Nov 27", "5 CFR variants, Q-learning, 4 baselines, validated against OpenSpiel", "done"),
             ("Nov 28", "Ablations, convergence-rate analysis, Texas Hold'em experiments", "done"),
             ("Dec 3", "Poster session", "now"),
-            ("Dec 4–9", "Hold'em: finer abstractions, local-best-response exploitability bound", ""),
+            ("Dec 4–9", "Hold'em: finer abstractions, local-best-response (lower-bound) exploitability estimate", ""),
             ("Dec 9–12", "Scale-up study on larger decks; write-up of ablations", ""),
             ("Dec 15", "AAAI-format report with code link", ""),
         ],
@@ -185,7 +190,7 @@ def main() -> None:
         alt, sim = ab["cfr_alternating"], ab["cfr_simultaneous"]
         ctx["ab_big"] = f"{sim / alt:.1f}×"
         ctx["ab_lede"] = ("lower exploitability from alternating updates alone. Four ablations on Leduc, "
-                          "each at a fixed compute budget.")
+                          "each at a fixed budget: 5×10⁷ nodes (a, c) or 2×10⁷ (b, d).")
         eps = {float(k): v for k, v in ab["os_eps"].items()}
         best = ab["os_eps_best"]
         worst_e = max(eps, key=eps.get)
@@ -193,14 +198,19 @@ def main() -> None:
         cfrp = {k: v for k, v in hy.items() if k.startswith("CFR+")}
         dc = {k: v for k, v in hy.items() if k.startswith("DCFR")}
 
+        def rng(e_):
+            lo, hi = ab["os_eps_range"][str(e_)]
+            return f"{lo:.2f}–{hi:.2f}"
+
         def spread(d):
             return max(d.values()) / min(d.values()) if d else 1.0
 
         ctx["ablation_findings"] = [
             {"k": "a", "text": f"<b>Alternating updates</b> end {sim / alt:.1f}× lower than simultaneous ones "
                                f"({sci(alt)} vs {sci(sim)}) on the same compute."},
-            {"k": "b", "text": f"<b>Exploration matters for outcome sampling:</b> ε = {best:g} works best "
-                               f"({sci(eps[best])}); ε = {worst_e:g} is {eps[worst_e] / eps[best]:.1f}× worse."},
+            {"k": "b", "text": f"<b>Exploration matters for outcome sampling:</b> ε = {worst_e:g} is worst "
+                               f"({eps[worst_e] / eps[best]:.1f}× the best median); ε = 0.3 and 0.6 can't be told apart "
+                               f"with 3 seeds ({rng(0.3)} vs {rng(0.6)})."},
             {"k": "c", "text": f"<b>Average, not latest:</b> CFR's latest strategy is still {sci(ab['cfr_latest'])} "
                                f"exploitable while its average reaches {sci(ab['cfr_average'])}. CFR+'s latest "
                                f"({sci(ab['cfr_plus_latest'])}) is usable on its own."},
@@ -224,9 +234,9 @@ def main() -> None:
         "uniform_leduc": "2.37",
         "openspiel_match": "to about 11 decimal places",
         "hero_sentence": (f"CFR+ and Discounted CFR reach {sci(finals['cfr_plus'])} and {sci(finals['dcfr'])} chips per "
-                          f"hand, about {ratio_vs_cfr:,.0f} times lower than vanilla CFR. Monte Carlo CFR is the best "
-                          f"method early on, but its sampling noise slows it down, and Q-learning never gets below "
-                          f"{finals['qlearning']:.2f}."),
+                          f"hand, about {r_cfrp:,.0f} and {round(r_dcfr, -1):,.0f} times lower than vanilla CFR. Monte Carlo CFR is the best "
+                          f"method early on, but its sampling noise slows it down, and Q-learning stalls around "
+                          f"{finals['qlearning']:.1f}."),
         "j_bluff": f"{bluff['j']:.0%}",
         "h2h_sentence": (f"and it beats the rule-based player by {nash_wins['Rule-based']:+.2f} chips a hand. A strategy "
                          f"tailored to exploit that player wins {ev['Rule-based']['best_response_wins']:+.2f}, but is "
@@ -236,7 +246,7 @@ def main() -> None:
         "holdem_validation": hc.get("validation", ""),
         "close_sentence": ("regret minimization works where plain RL fails, smarter weighting matters most at this "
                            "scale, and validating the scorer first is what makes the results trustworthy."),
-        "next_sentence": "finer Hold'em abstractions with an exploitability bound, and a scale-up study",
+        "next_sentence": "finer Hold'em abstractions with a local-best-response estimate, and a scale-up study",
         "cfr_current": sci(ab["cfr_latest"]) if ab else "high", "cfr_avg": sci(finals["cfr"]),
         "ql_expl": f"{finals['qlearning']:.2f}", "cfrp_expl": sci(finals["cfr_plus"]),
         "cfrp_vs_cfr": (f"measured on Leduc, CFR+ falls like T to the minus {abs(slopes['cfr_plus']):.1f} while "
@@ -245,7 +255,9 @@ def main() -> None:
                      f"{sci(min(at5['cfr'], at5['cfr_plus'], at5['dcfr']))} or worse for full traversal"),
         "es_lo": sci(min(es_final)), "es_hi": sci(max(es_final)), "n_tests": str(args.tests),
     }
-    talk = jinja2.Template((ROOT / "poster" / "talk_template.md").read_text()).render(**nums)
+    talk = jinja2.Template((ROOT / "poster" / "talk_template.md").read_text()).render(**nums, n_words="{{ n_words }}")
+    spoken = sum(len(q.split()) for q in re.findall(r'"([^"]+)"', talk, re.S))
+    talk = talk.replace("{{ n_words }}", str(round(spoken, -1)))
     qa = [{"q": x["q"], "a": jinja2.Template(x["a"]).render(**nums)}
           for x in yaml.safe_load((ROOT / "poster" / "qa.yaml").read_text())]
     (ROOT / "poster" / "talk.md").write_text(talk)

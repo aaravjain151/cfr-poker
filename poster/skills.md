@@ -16,7 +16,7 @@ demo/build.py          ──>  demo/index.html (data inlined) -> published as a
 ```
 Commands:
 ```bash
-python poster/build.py --demo-url <live-demo-url> --tests 131
+python poster/build.py --demo-url <live-demo-url> --tests 179
 python poster/render.py && python poster/notes.py && python demo/build.py
 ```
 
@@ -37,6 +37,10 @@ serif-italic-accent (the single word "bluff").
 - Tile order: title · problem · scoreboard+idea · algorithms · baselines+validation ·
   3 results · 2 analysis · Hold'em · takeaways+plan (matches Amato's brief: problem,
   algorithms, baselines, results + analysis, plan to finish).
+- Never give one multiplier for two methods: CFR+ is 115× better than vanilla CFR, DCFR 247×.
+- Push/fold and flop Hold'em are "simplified Texas Hold'em", never "real" or "solved"; push/fold
+  is a restriction we impose, and its equities are Monte Carlo (±0.0005), so don't call it "exact".
+- Every fitted slope states its window (T = 100–2,800); every ablation states its node budget.
 - Claims must survive Amato: say "bounded by O(1/√T)" (not "falls like"), report
   measured slopes, say "≤10⁻¹¹" for OpenSpiel agreement, never "never loses" (use the
   exploitability bound), state alternating updates, say "player 1 (first to act)".
@@ -56,3 +60,11 @@ serif-italic-accent (the single word "bluff").
   strategy, not uniform; uniform fill inflated its exploitability 2× (audit finding).
 - 2026-11-28: The live demo is private by default; it must be shared by link before the
   session or the QR code won't open for classmates.
+- 2026-11-28: Print check: a figure scaled into a tile shrinks by figure-height / slot-height
+  (~0.7 here). Size figures close to the slot (rates 14.2×4.1 in, ablations 12.2×5.1 in) and
+  keep in-figure text ≥ 13 pt so it prints ≥ 9 pt.
+- 2026-11-28: Unicode superscripts (10⁻¹¹) in Geist Mono and Instrument Serif fall back to tiny
+  spaced glyphs. In HTML use <sup>; in figures use mathtext or words ("2 million").
+- 2026-11-28: Compare against published points only where we actually solved: interpolating our
+  line between 7.5 and 12.5 bb hid the error at 7, 8, 12 and 13 bb. Solve at every published stack.
+- 2026-11-28: Local best response gives a LOWER bound on exploitability, never a bound from above.

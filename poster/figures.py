@@ -265,8 +265,8 @@ def headtohead(game: str = "leduc") -> dict:
     a1.grid(False)
     for sp in a1.spines.values():
         sp.set_visible(False)
-    a1.set_title("chips / hand, row vs column (exact, both seats)", fontsize=13)
-    S.ring(a1, (n - 1) / 2, 0, n + 0.5, 1.25, angle=0, lw=2.2)
+    a1.set_title("chips / hand, row vs column (exact, both seats)", fontsize=13, pad=14)
+    S.ring(a1, (n - 1) / 2 + 0.08, 0, n + 0.02, 0.98, angle=0, lw=2.2)   # starts right of the "CFR+" label
     ex = d["exploitability"]
     vals = [ex[nm] for nm in names]
     cols = [S.ACCENT if nm == "CFR+" else (S.INK if v < 0.05 else (S.FAINT if nm == "Q-learning" else S.HAIRLINE))
@@ -323,7 +323,7 @@ def rates() -> dict:
     """Measured convergence rates (iterations) and the wall-clock view."""
     data = load_convergence("leduc")
     S.apply(SCALE)
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.2, 4.9), constrained_layout=True)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(14.2, 4.1), constrained_layout=True)
     slopes = {}
     for s in ["cfr_plus", "dcfr", "cfr"]:
         run = data[s][0]
@@ -337,7 +337,7 @@ def rates() -> dict:
     a1.set_xscale("log"); a1.set_yscale("log")
     a1.set_xlabel("iterations T (log)"); a1.set_ylabel("exploitability")
     a1.set_title("Measured rate")
-    a1.legend(loc="lower left", fontsize=11.5, handlelength=1.4, title="log-log slope", title_fontsize=11.5, alignment="left")
+    a1.legend(loc="lower left", fontsize=13, handlelength=1.4, title="log-log slope", title_fontsize=12.5, alignment="left")
     es = data["mccfr_es"]
     x, mid, _, _ = band(es)
     k_es, _ = powerlaw_slope(x, mid, 1e5)
@@ -352,8 +352,8 @@ def rates() -> dict:
     a2.set_xscale("log"); a2.set_yscale("log")
     a2.set_xlabel("training seconds (pure Python, 1 core)"); a2.set_ylabel("exploitability")
     a2.set_title("Wall clock")
-    direct_labels(a2, labels, fontsize=11.5, min_gap_frac=0.075)
-    fig.get_layout_engine().set(rect=(0, 0, 0.85, 1))
+    direct_labels(a2, labels, fontsize=13, min_gap_frac=0.085)
+    fig.get_layout_engine().set(rect=(0, 0, 0.83, 1))
     save(fig, "rates")
     return slopes
 
@@ -366,7 +366,7 @@ def ablations() -> dict:
     for r in ab:
         by[(r["study"], r["label"])].append(r)
     S.apply(1.25)
-    fig, axs = plt.subplots(2, 2, figsize=(10.2, 6.0), constrained_layout=True)
+    fig, axs = plt.subplots(2, 2, figsize=(12.2, 5.1), constrained_layout=True)
     out = {}
 
     ax = axs[0, 0]   # (a) update scheme
@@ -375,7 +375,8 @@ def ablations() -> dict:
         ax.plot([p["nodes"] for p in run], [p["expl"] for p in run], color=col, ls=ls, lw=2.6, label=lab)
         out[f"cfr_{lab}"] = run[-1]["expl"]
     ax.set_xscale("log"); ax.set_yscale("log")
-    ax.set_title("a · Vanilla CFR update scheme"); ax.set_xlabel("nodes visited"); ax.legend(loc="lower left")
+    ax.set_title("a · Vanilla CFR update scheme"); ax.set_xlabel("nodes visited"); ax.legend(loc="lower left", fontsize=13)
+    S.note(ax, 0.62, 0.86, "simultaneous leads until\n~2 million nodes", size=15, coords="axes", va="center")
 
     ax = axs[0, 1]   # (b) outcome-sampling exploration
     eps = sorted({float(l.split("= ")[1]) for (st, l) in by if st == "os_epsilon"})
@@ -391,6 +392,7 @@ def ablations() -> dict:
     ax.set_title("b · Outcome sampling exploration ε"); ax.set_xlabel("ε   (median and range, 3 seeds)")
     out["os_eps"] = dict(zip(map(str, eps), meds))
     out["os_eps_best"] = best
+    out["os_eps_range"] = {str(e_): [lo, hi] for e_, lo, hi in zip(eps, los, his)}
 
     ax = axs[1, 0]   # (c) latest vs average
     for s in ("cfr_plus", "cfr", "qlearning"):
@@ -402,7 +404,7 @@ def ablations() -> dict:
         out[f"{s}_average"] = run[-1]["expl_avg"]
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.set_title("c · Average (solid) vs latest (dotted)"); ax.set_xlabel("nodes visited")
-    ax.legend(loc="lower left", fontsize=10.5)
+    ax.legend(loc="lower left", fontsize=12.5)
 
     ax = axs[1, 1]   # (d) hyperparameters
     rows = []
@@ -415,14 +417,14 @@ def ablations() -> dict:
     ax.hlines(ys, lo_x, [r[1] for r in rows], color=S.HAIRLINE, lw=2)
     ax.scatter([r[1] for r in rows], ys, color=[r[2] for r in rows], s=70, zorder=3)
     for y_, r in zip(ys, rows):
-        ax.text(r[1] * 1.3, y_, fmt_e(r[1]), va="center", fontsize=11, color=S.INK)
+        ax.text(r[1] * 1.3, y_, fmt_e(r[1]), va="center", fontsize=13, color=S.INK)
     ax.set_yticks(ys, [r[0] for r in rows]); ax.invert_yaxis()
     ax.set_xscale("log"); ax.set_xlim(lo_x, max(r[1] for r in rows) * 8)
     ax.grid(axis="y", visible=False)
     ax.set_title("d · Hyperparameters"); ax.set_xlabel("exploitability")
     out["hyper"] = {r[0]: r[1] for r in rows}
     for a in axs.flat:
-        a.title.set_fontsize(12.5)
+        a.title.set_fontsize(14)
     save(fig, "ablations")
     return out
 

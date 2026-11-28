@@ -160,7 +160,7 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
     <div class="bigcard" style="left:2.25in; top:.45in; transform: rotate(12deg)"><span class="r">K</span><span class="s">♠</span></div>
   </div>
   <h1>Teaching a computer to <span class="serif">bluff</span></h1>
-  <p class="sub">Approximating Nash equilibria in poker with counterfactual regret minimization, built from scratch and tested on Kuhn poker, Leduc Hold'em and real Texas Hold'em.</p>
+  <p class="sub">Approximating Nash equilibria in poker with counterfactual regret minimization, built from scratch and tested on Kuhn poker, Leduc Hold'em and two simplified Texas Hold'em games.</p>
   <div class="stats">
     <div class="stat"><div class="label">Algorithms</div><div class="num">5</div><div class="cap">CFR variants, from scratch</div></div>
     <div class="stat"><div class="label">Exploitability</div><div class="num">{{ title_expl }}</div><div class="cap">CFR+ on Leduc, from 2.37</div></div>
@@ -221,7 +221,7 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
     <div class="col" style="flex:.85">
       <div class="label">Exploitability</div>
       <p style="margin-top:.06in">Give an all-knowing opponent your strategy and let them pick the best counter. The chips per hand they win is your <b>exploitability</b>; <b>0</b> means unbeatable.</p>
-      <p class="math" style="font-size:13pt; margin:.1in 0">ε(σ) = ½ [ max<sub>σ′₁</sub> u₁(σ′₁, σ₂) + max<sub>σ′₂</sub> u₂(σ₁, σ′₂) ]</p>
+      <p class="math" style="font-size:13pt; margin:.1in 0; white-space:nowrap">ε(σ) = ½ [ max<sub>σ′₁</sub> u₁(σ′₁, σ₂) + max<sub>σ′₂</sub>&nbsp;u₂(σ₁,&nbsp;σ′₂)&nbsp;]</p>
       <p>Computed <b>exactly</b> over the whole game tree (zero-sum, both seats), so the score has no noise.</p>
       <div class="stats hairtop" style="margin-top:.16in">
         <div class="stat"><div class="label">Random play</div><div class="num">2.37</div><div class="cap">chips / hand on Leduc</div></div>
@@ -247,14 +247,14 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
   <div class="eyebrow"><span>The algorithms</span><span class="idx">04 / 12</span></div>
   <h2>Five ways to minimize regret</h2>
   <p class="lede">All implemented <b>from scratch</b> in Python and NumPy: no game-solving libraries, no LLMs. Same game engine, same scorer, same compute budget. Full-traversal methods use <b>alternating updates</b>.</p>
-  <div class="label">What one iteration touches · ■ chance · ● decision</div>
+  <div class="label">What one iteration touches · ■ chance · ● decision · <span style="font-size:.7em">●</span> payoff</div>
   <img src="figs/algo_trees.svg" alt="" style="width:100%; height:2.05in; object-fit:fill; margin:.08in 0 .06in">
   <div class="algos">
-    <div class="algo"><div class="nm"><span class="swatch" style="border-color:var(--muted)"></span>CFR</div><div class="n">{{ cost.cfr }}</div><div class="u">nodes / iteration</div><p>Walks the whole tree, updates every regret. Zinkevich et al., 2007.</p></div>
-    <div class="algo"><div class="nm"><span class="swatch" style="border-color:var(--accent); border-top-width:4px"></span>CFR+</div><div class="n acc">{{ cost.cfr_plus }}</div><div class="u">nodes / iteration</div><p>Clips regret at 0, weights recent iterations. Solved limit Hold'em (2015).</p></div>
-    <div class="algo"><div class="nm"><span class="swatch"></span>Discounted</div><div class="n">{{ cost.dcfr }}</div><div class="u">nodes / iteration</div><p>Discounts early iterations (α 1.5, β 0, γ 2). Brown &amp; Sandholm, 2019.</p></div>
-    <div class="algo"><div class="nm"><span class="swatch" style="border-top-style:dashed"></span>MCCFR · ext.</div><div class="n">{{ cost.mccfr_es }}</div><div class="u">nodes / iteration</div><p>Samples cards and the opponent, explores all my moves. Lanctot et al., 2009.</p></div>
-    <div class="algo"><div class="nm"><span class="swatch" style="border-top-style:dashed; border-color:var(--muted)"></span>MCCFR · out.</div><div class="n">{{ cost.mccfr_os }}</div><div class="u">nodes / iteration</div><p>Samples one whole hand; importance weights keep it unbiased.</p></div>
+    <div class="algo"><div class="nm"><span class="swatch" style="border-color:var(--muted)"></span>CFR</div><div class="n">{{ cost.cfr }}</div><div class="u">avg. nodes / iter.</div><p>Walks every reachable branch, updates every regret. Zinkevich et al., 2007.</p></div>
+    <div class="algo"><div class="nm"><span class="swatch" style="border-color:var(--accent); border-top-width:4px"></span>CFR+</div><div class="n acc">{{ cost.cfr_plus }}</div><div class="u">avg. nodes / iter.</div><p>Clips regret at 0, weights recent iterations. Solved limit Hold'em (2015).</p></div>
+    <div class="algo"><div class="nm"><span class="swatch"></span>Discounted</div><div class="n">{{ cost.dcfr }}</div><div class="u">avg. nodes / iter.</div><p>Discounts early iterations (α 1.5, β 0, γ 2). Brown &amp; Sandholm, 2019.</p></div>
+    <div class="algo"><div class="nm"><span class="swatch" style="border-top-style:dashed"></span>MCCFR · ext.</div><div class="n">{{ cost.mccfr_es }}</div><div class="u">avg. nodes / iter.</div><p>Samples cards and the opponent, explores all my moves. Lanctot et al., 2009.</p></div>
+    <div class="algo"><div class="nm"><span class="swatch" style="border-top-style:dashed; border-color:var(--muted)"></span>MCCFR · out.</div><div class="n">{{ cost.mccfr_os }}</div><div class="u">avg. nodes / iter.</div><p>Samples one whole hand; importance weights keep it unbiased.</p></div>
   </div>
   <div class="hairtop" style="margin-top:auto"><p style="font-size:14pt; color:var(--ink)"><b>The question:</b> precise but expensive steps (full traversal) or cheap but noisy ones (sampling)? Which wins for a fixed amount of compute?</p></div>
   {{ footer(4, "baselines") }}
@@ -277,7 +277,7 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
     <div class="col" style="flex:1.1">
       <div class="label">Every number checked against a known answer</div>
       {% for c in checks %}
-      <div class="check"><div class="tick">✓</div><div><h4>{{ c.title }}</h4><p>{{ c.text }}</p></div><div class="val">{{ c.val }}</div></div>
+      <div class="check"><div class="tick">✓</div><div><h4>{{ c.title }}</h4><p>{{ c.text }}</p></div><div class="val">{{ c.val|safe }}</div></div>
       {% endfor %}
     </div>
   </div>
@@ -347,7 +347,7 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
 
 <!-- 11 · TEXAS HOLD'EM -->
 <section class="tile dark">
-  <div class="eyebrow"><span>Scaling up · real Texas Hold'em</span><span class="idx">11 / 12</span></div>
+  <div class="eyebrow"><span>Scaling up · Texas Hold'em, simplified</span><span class="idx">11 / 12</span></div>
   {% if holdem.big %}<div class="hero md"><div class="big">{{ holdem.big }}</div><div class="txt"><h2>{{ holdem.title|safe }}</h2><p class="lede">{{ holdem.lede|safe }}</p></div></div>
   {% else %}<h2>{{ holdem.title|safe }}</h2><p class="lede">{{ holdem.lede|safe }}</p>{% endif %}
   <div class="grow"><img class="fig" src="figs/holdem.svg" alt=""></div>

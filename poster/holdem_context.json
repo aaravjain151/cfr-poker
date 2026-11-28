@@ -1,10 +1,10 @@
 {
  "big": "58%",
  "title": "of hands the small blind should shove at 10 big blinds",
- "lede": "Real Texas Hold'em, solved two ways. <b>Exact:</b> the push-or-fold endgame over all 169 starting hands, CFR+ to under 10⁻⁴ bb exploitability; published Nash charts say 56.6%. <b>Abstracted:</b> limit Hold'em through the flop, where bucketed MCCFR beats a hand-strength player by <b>+7.1 ± 0.6</b> big blinds per 100 hands.",
- "note": "Push/fold: heads-up, no ante, class-vs-class all-in equities with card removal; 5 bb differs more (calls 62% vs 69%). Limit: betting on preflop and flop only, turn and river checked down; 16×16 E[HS] buckets; 4M MCCFR iterations; 200k duplicate hands per matchup. Win rates, not an exploitability bound.",
- "talk": "in about thirty seconds: at 10 big blinds the small blind should shove 58% of hands, within two points of published Nash charts. And in limit Hold'em through the flop, with hands grouped into strength buckets, it beats a hand-strength rule player by about 7 big blinds per 100 hands.",
- "validation": "My push/fold solution matches published Nash charts to within 1.8 percentage points at 10, 15 and 20 big blinds; for example 58.4% versus 56.6% shoves at 10 big blinds.",
+ "lede": "Texas Hold'em, two simplified versions. <b>Push/fold:</b> all 169 starting-hand classes, Monte Carlo all-in equities (±0.0005), CFR+ to under 10<sup>−4</sup> bb exploitability; published Nash charts say 56.6%. <b>Limit, to the flop:</b> bucketed MCCFR beats a hand-strength player by <b>+7.1 ± 0.6</b> big blinds per 100 hands.",
+ "note": "Push/fold: heads-up, no ante, the small blind restricted to all-in or fold; class-vs-class equities with card removal; at 5 bb our big blind calls 62% vs 69% published. Limit: betting on preflop and flop only, turn and river checked down; 16×16 E[HS] buckets, the best of 5 abstractions tried (others +2.5 to +7.0); 4M MCCFR iterations; 200k duplicate hands per matchup. Win rates, not an exploitability bound.",
+ "talk": "Restrict the small blind to all-in or fold at 10 big blinds, a standard short-stack simplification, and my CFR+ code shoves 58% of hands, within 2.5 points of published Nash charts. In limit Hold'em to the flop it beats a hand-strength player by about 7 big blinds per 100 hands.",
+ "validation": "My push/fold solution matches published Nash charts to within 2.5 percentage points at 10 to 20 big blinds; for example 58.4% versus 56.6% shoves at 10 big blinds. It's worse at 5 big blinds: my big blind calls 62% versus 69% published.",
  "numbers": {
   "shove_pct": 58.429,
   "call_pct": 37.365,

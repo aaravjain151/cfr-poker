@@ -1,6 +1,6 @@
-"""Tile 11: real Texas Hold'em, two ways (dark tile).
+"""Tile 11: two simplified Texas Hold'em games (dark tile).
 
-(a) exact push/fold at 10 bb: the small blind's shove chart over all 169 hands
+(a) push/fold at 10 bb: the small blind's shove chart over all 169 hands
 (b) push/fold vs published Nash charts across stack depths
 (c) limit Hold'em through the flop: bucketed MCCFR vs the baselines (bb/100, 95% CI)
 
@@ -48,13 +48,13 @@ def main() -> None:
     a.imshow(img, aspect="equal")
     for i in range(13):
         for j in range(13):
-            a.text(j, i, labels[i][j], ha="center", va="center", fontsize=5.6,
-                   color="#ffffff" if grid[i, j] > 0.5 else S.FAINT)
+            a.text(j, i, labels[i][j], ha="center", va="center", fontsize=7.4,
+                   color="#ffffff" if grid[i, j] > 0.5 else S.MUTED)
     a.set_xticks(range(13), list(RANKS), fontsize=9.5); a.set_yticks(range(13), list(RANKS), fontsize=9.5)
     a.xaxis.tick_top(); a.grid(False)
     for sp in a.spines.values():
         sp.set_visible(False)
-    a.set_title("a · Exact: small blind shoves at 10 bb", fontsize=12.5, pad=22)
+    a.set_title("a · Push/fold: small blind shoves at 10 bb", fontsize=12.5, pad=22)
 
     # (b) vs published charts
     xs = [s["stack_bb"] for s in stacks]
@@ -67,7 +67,6 @@ def main() -> None:
     b.set_ylim(15, 80)
     b.legend(loc="upper right", fontsize=9.5, handlelength=1.4)
     b.set_title("b · Matches published charts", fontsize=12.5)
-    S.note(b, 0.06, 0.12, "within ~2 points at 10–20 bb", size=14, coords="axes")
 
     # (c) limit Hold'em vs baselines
     main_spec = "16x16"
@@ -86,30 +85,37 @@ def main() -> None:
     c.set_xlim(0, max(v) * 1.3)
     c.set_xlabel("bb / 100 hands (95% CI)")
     c.set_title("c · Limit Hold'em, to the flop", fontsize=12.5)
-    F.save(fig, "holdem")
 
     rb = next(r for r in rows if r["b"] == "rule_based")
     pub10 = pub[10.0]
-    gaps = [abs(s["sb_shove_pct"] - pub[s["stack_bb"]]["sb_push_pct"]) for s in stacks
-            if s["stack_bb"] in pub and s["stack_bb"] >= 10]
+    gaps = [max(abs(s["sb_shove_pct"] - pub[s["stack_bb"]]["sb_push_pct"]), abs(s["bb_call_pct"] - pub[s["stack_bb"]]["bb_call_pct"]))
+            for s in stacks if s["stack_bb"] in pub and s["stack_bb"] >= 10]
+    gap_txt = f"{max(gaps):.1f}"
+    S.note(b, 0.06, 0.12, f"within {gap_txt} points at 10–20 bb", size=14, coords="axes")
+    F.save(fig, "holdem")
+    specs = [r for r in fh["vs_baselines"] if r["b"] == "rule_based" and not r["a"].startswith(f"cfr_{main_spec}@")]
+    others = sorted(r["bb_per_100"] for r in specs)
+    st5 = next(s for s in stacks if s["stack_bb"] == 5)
     ctx = {
         "big": f"{s10['sb_shove_pct']:.0f}%",
         "title": "of hands the small blind should shove at 10 big blinds",
-        "lede": (f"Real Texas Hold'em, solved two ways. <b>Exact:</b> the push-or-fold endgame over all 169 starting hands, "
-                 f"CFR+ to under 10⁻⁴ bb exploitability; published Nash charts say {pub10['sb_push_pct']:.1f}%. "
-                 f"<b>Abstracted:</b> limit Hold'em through the flop, where bucketed MCCFR beats a hand-strength player by "
+        "lede": (f"Texas Hold'em, two simplified versions. <b>Push/fold:</b> all 169 starting-hand classes, Monte Carlo "
+                 f"all-in equities (±0.0005), CFR+ to under 10<sup>−4</sup> bb exploitability; published Nash charts say "
+                 f"{pub10['sb_push_pct']:.1f}%. <b>Limit, to the flop:</b> bucketed MCCFR beats a hand-strength player by "
                  f"<b>+{rb['bb_per_100']:.1f} ± {rb['ci95_bb100']:.1f}</b> big blinds per 100 hands."),
-        "note": ("Push/fold: heads-up, no ante, class-vs-class all-in equities with card removal; 5 bb differs more "
-                 f"(calls {next(s for s in stacks if s['stack_bb'] == 5)['bb_call_pct']:.0f}% vs {pub[5.0]['bb_call_pct']:.0f}%). "
-                 "Limit: betting on preflop and flop only, turn and river checked down; 16×16 E[HS] buckets; "
-                 "4M MCCFR iterations; 200k duplicate hands per matchup. Win rates, not an exploitability bound."),
-        "talk": (f"in about thirty seconds: at 10 big blinds the small blind should shove {s10['sb_shove_pct']:.0f}% of hands, "
-                 f"within two points of published Nash charts. And in limit Hold'em through the flop, with hands grouped "
-                 f"into strength buckets, it beats a hand-strength rule player by about {rb['bb_per_100']:.0f} big blinds per "
-                 f"100 hands."),
+        "note": ("Push/fold: heads-up, no ante, the small blind restricted to all-in or fold; class-vs-class equities with card "
+                 f"removal; at 5 bb our big blind calls {st5['bb_call_pct']:.0f}% vs {pub[5.0]['bb_call_pct']:.0f}% published. "
+                 "Limit: betting on preflop and flop only, turn and river checked down; 16×16 E[HS] buckets, the best of "
+                 f"{len(specs) + 1} abstractions tried (others +{others[0]:.1f} to +{others[-1]:.1f}); 4M MCCFR iterations; "
+                 "200k duplicate hands per matchup. Win rates, not an exploitability bound."),
+        "talk": (f"Restrict the small blind to all-in or fold at 10 big blinds, a standard short-stack simplification, and "
+                 f"my CFR+ code shoves {s10['sb_shove_pct']:.0f}% of hands, within {gap_txt} points of published Nash charts. "
+                 f"In limit Hold'em to the flop it beats a hand-strength player by about {rb['bb_per_100']:.0f} big blinds "
+                 f"per 100 hands."),
         "validation": (f"My push/fold solution matches published Nash charts to within {max(gaps):.1f} percentage points "
-                       f"at 10, 15 and 20 big blinds; for example {s10['sb_shove_pct']:.1f}% versus "
-                       f"{pub10['sb_push_pct']:.1f}% shoves at 10 big blinds."),
+                       f"at 10 to 20 big blinds; for example {s10['sb_shove_pct']:.1f}% versus "
+                       f"{pub10['sb_push_pct']:.1f}% shoves at 10 big blinds. It's worse at 5 big blinds: my big blind calls "
+                       f"{st5['bb_call_pct']:.0f}% versus {pub[5.0]['bb_call_pct']:.0f}% published."),
         "numbers": {"shove_pct": s10["sb_shove_pct"], "call_pct": s10["bb_call_pct"],
                     "exploitability": s10["exploitability"], "pub_shove": pub10["sb_push_pct"],
                     "pub_call": pub10["bb_call_pct"], "limit_vs_rule_bb100": rb["bb_per_100"],

@@ -152,7 +152,7 @@ python video/prepare_data.py && python video/render.py  # video/out/*.mp4
   `compile_tree` silently reuses the tree of another parameter value.
 - 2026-11-28: A sampled-chance MCCFR rewrite seeded like the tree-based one reproduces its
   policy exactly until RNG buffers refill: a strong exact test for sampling code.
-- 2026-11-28: Push/fold matches published Nash charts within ~2 points at 10–20 bb but
+- 2026-11-28: Push/fold matches published Nash charts within 2.5 points at 10–20 bb (solved at every published stack) but
   less well at 5 bb (class-level equities); say so rather than hide it.
 - 2026-11-28: Abstracted Hold'em has no exploitability number; report win rates with
   duplicate-deal CIs and state that they are not an equilibrium certificate.

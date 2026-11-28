@@ -43,7 +43,7 @@ from cfrpoker.games.pushfold import (  # noqa: E402
 )
 
 OUT = ROOT / "experiments" / "results" / "pushfold.json"
-STACKS = [5, 7.5, 10, 12.5, 15, 20]
+STACKS = [5, 7, 7.5, 8, 10, 12, 12.5, 13, 15, 20]   # every published stack, plus two midpoints
 
 # ---------------------------------------------------------------------------
 # Published reference (no ante, 0% future-game edge). Source tables computed
