@@ -30,3 +30,11 @@ the project sees games only through that interface.
 - 2026-10-26: Leduc payoffs are computed by replaying the betting
   (`_contributions`), not by tracking a pot field. Fewer moving parts and
   impossible to desync from the history.
+- 2026-11-28: Push/fold has 338 infosets but 142,975 nodes (two chance steps: SB class,
+  then BB class given SB). ~0.15 s per CFR+ iteration, ~1.5 s per exploitability eval:
+  evaluate every 10+ iterations. CFR+ reaches 1e-4 bb/hand in 120–170 iterations.
+- 2026-11-28: At 1e-4 exploitability, boundary hands still show spurious mixing (84s at
+  0.64 at 10 bb). Quote per-hand EV margins or solve to ~1e-5 before calling a hand
+  "mixed"; at 10 bb only 43s (SB) and Q6s (BB) are truly indifferent.
+- 2026-11-28: The published 10 bb ranges played inside our game are exploitable by only
+  0.0010 bb/hand, so the remaining chart gap is model detail, not solver error.
