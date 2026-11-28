@@ -2,6 +2,5 @@ __pycache__/
 *.egg-info/
 .venv/
 .pytest_cache/
-experiments/results/
 poster/out/*.png
 !poster/out/poster_preview.png
