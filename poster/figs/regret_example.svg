@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="460.8pt" height="252pt" viewBox="0 0 460.8 252" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-27T19:57:52.921013</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 252 
+L 460.8 252 
+L 460.8 0 
+L 0 0 
+L 0 252 
+z
+" style="fill: none; opacity: 0"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 3.00024 230.375248 
+L 189.103983 230.375248 
+L 189.103983 23.59399 
+L 3.00024 23.59399 
+L 3.00024 230.375248 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 11.459501 62.365476 
+L 52.4741 62.365476 
+L 52.4741 126.984619 
+L 11.459501 126.984619 
+z
+" clip-path="url(#p79d9c8508f)" style="fill: #5c6670"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 75.544812 62.365476 
+L 116.559411 62.365476 
+L 116.559411 191.603762 
+L 75.544812 191.603762 
+z
+" clip-path="url(#p79d9c8508f)" style="fill: #b8323a"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 139.630123 62.365476 
+L 180.644722 62.365476 
+L 180.644722 159.294191 
+L 139.630123 159.294191 
+z
+" clip-path="url(#p79d9c8508f)" style="fill: #c8a24a"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 12.5px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="31.9668" y="245.984623" transform="rotate(-0 31.9668 245.984623)">Fold</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 12.5px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="96.052111" y="245.984623" transform="rotate(-0 96.052111 245.984623)">Call</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 12.5px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="160.137422" y="245.984623" transform="rotate(-0 160.137422 245.984623)">50/50</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="line2d_4">
+    <path d="M 3.00024 62.365476 
+L 189.103983 62.365476 
+" clip-path="url(#p79d9c8508f)" style="fill: none; stroke: #14202b; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 3.00024 230.375248 
+L 189.103983 230.375248 
+" style="fill: none; stroke: #5c6670; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="31.9668" y="148.301416" transform="rotate(-0 31.9668 148.301416)">−1.0</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="96.052111" y="212.92056" transform="rotate(-0 96.052111 212.92056)">−2.0</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="160.137422" y="180.610988" transform="rotate(-0 160.137422 180.610988)">−1.5</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 600; font-size: 13px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="96.052111" y="15.59399" transform="rotate(-0 96.052111 15.59399)">Chips if I…</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_7">
+    <path d="M 195.104463 230.375248 
+L 323.451871 230.375248 
+L 323.451871 23.59399 
+L 195.104463 23.59399 
+L 195.104463 230.375248 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 200.938436 126.984619 
+L 246.471884 126.984619 
+L 246.471884 47.453366 
+L 200.938436 47.453366 
+z
+" clip-path="url(#p3522240fde)" style="fill: #0f5b44"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 272.084449 126.984619 
+L 317.617898 126.984619 
+L 317.617898 206.515872 
+L 272.084449 206.515872 
+z
+" clip-path="url(#p3522240fde)" style="fill: #b8323a"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_4">
+     <g id="line2d_5"/>
+     <g id="text_8">
+      <text style="font-size: 12.5px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="223.70516" y="245.984623" transform="rotate(-0 223.70516 245.984623)">Fold</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_6"/>
+     <g id="text_9">
+      <text style="font-size: 12.5px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="294.851174" y="245.984623" transform="rotate(-0 294.851174 245.984623)">Call</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4"/>
+   <g id="line2d_7">
+    <path d="M 195.104463 126.984619 
+L 323.451871 126.984619 
+" clip-path="url(#p3522240fde)" style="fill: none; stroke: #14202b; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 195.104463 230.375248 
+L 323.451871 230.375248 
+" style="fill: none; stroke: #5c6670; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="223.70516" y="39.304538" transform="rotate(-0 223.70516 39.304538)">+0.5</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="294.851174" y="224.850248" transform="rotate(-0 294.851174 224.850248)">−0.5</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 600; font-size: 13px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="259.278167" y="15.59399" transform="rotate(-0 259.278167 15.59399)">Regret = action − mix</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_11">
+    <path d="M 329.452351 230.375248 
+L 457.79976 230.375248 
+L 457.79976 23.59399 
+L 329.452351 23.59399 
+L 329.452351 230.375248 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 335.286324 191.603762 
+L 380.819773 191.603762 
+L 380.819773 62.365476 
+L 335.286324 62.365476 
+z
+" clip-path="url(#pdff9ab7628)" style="fill: #0f5b44"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 406.432338 191.603762 
+L 451.965787 191.603762 
+L 451.965787 191.603762 
+L 406.432338 191.603762 
+z
+" clip-path="url(#pdff9ab7628)" style="fill: #d9d3c7"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_6">
+     <g id="line2d_8"/>
+     <g id="text_13">
+      <text style="font-size: 12.5px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="358.053049" y="245.984623" transform="rotate(-0 358.053049 245.984623)">Fold</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_9"/>
+     <g id="text_14">
+      <text style="font-size: 12.5px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="429.199062" y="245.984623" transform="rotate(-0 429.199062 245.984623)">Call</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6"/>
+   <g id="line2d_10">
+    <path d="M 329.452351 191.603762 
+L 457.79976 191.603762 
+" clip-path="url(#pdff9ab7628)" style="fill: none; stroke: #14202b; stroke-width: 0.9; stroke-linecap: square"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 329.452351 230.375248 
+L 457.79976 230.375248 
+" style="fill: none; stroke: #5c6670; stroke-width: 0.9; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="358.053049" y="51.234226" transform="rotate(-0 358.053049 51.234226)">100%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="429.199062" y="180.472512" transform="rotate(-0 429.199062 180.472512)">0%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 600; font-size: 13px; font-family: 'Inter'; text-anchor: middle; fill: #14202b" x="393.626056" y="15.59399" transform="rotate(-0 393.626056 15.59399)">Next strategy</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p79d9c8508f">
+   <rect x="3.00024" y="23.59399" width="186.103743" height="206.781258"/>
+  </clipPath>
+  <clipPath id="p3522240fde">
+   <rect x="195.104463" y="23.59399" width="128.347409" height="206.781258"/>
+  </clipPath>
+  <clipPath id="pdff9ab7628">
+   <rect x="329.452351" y="23.59399" width="128.347409" height="206.781258"/>
+  </clipPath>
+ </defs>
+</svg>

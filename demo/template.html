@@ -1,0 +1,354 @@
+<title>Teaching a Computer to Bluff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrative column; the live Kuhn "table" is the hero, then the Leduc race, then the scoreboard. */
+:root {
+  --bg: #F6F3EC; --surface: #FFFFFF; --ink: #14202B; --muted: #5C6670; --rule: #DDD7CB;
+  --felt: #0F5B44; --felt-ink: #FFFFFF; --gold: #A8842F; --gold-soft: #F1E6C8; --band: rgba(15,91,68,.13);
+  --cfr: #2E5EAA; --cfr_plus: #0F8A63; --dcfr: #6E4AB0; --mccfr_es: #E07B24; --mccfr_os: #C23B3B; --qlearning: #7F858F;
+  --display: "Inter Tight", Inter, system-ui, sans-serif; --text: Inter, system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B1C17; --surface: #11292222; --ink: #EAF1ED; --muted: #9AB0A7; --rule: #24413A;
+  --felt: #1E8A66; --felt-ink: #FFFFFF; --gold: #D9B862; --gold-soft: #3A3220; --band: rgba(63,191,143,.16);
+  --cfr: #6E95E0; --cfr_plus: #3CC896; --dcfr: #A586E6; --mccfr_es: #F29A4E; --mccfr_os: #EE6B6B; --qlearning: #A7ADB6;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0B1C17; --surface: #11292222; --ink: #EAF1ED; --muted: #9AB0A7; --rule: #24413A;
+  --felt: #1E8A66; --felt-ink: #FFFFFF; --gold: #D9B862; --gold-soft: #3A3220; --band: rgba(63,191,143,.16);
+  --cfr: #6E95E0; --cfr_plus: #3CC896; --dcfr: #A586E6; --mccfr_es: #F29A4E; --mccfr_os: #EE6B6B; --qlearning: #A7ADB6;
+  color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--text); margin: 0; font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 56px;
+        padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+        display: flex; flex-direction: column; gap: 40px; }
+header { display: flex; flex-direction: column; gap: 10px; }
+.eyebrow { font: 600 12px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--felt); }
+h1 { font: 800 clamp(34px, 6vw, 58px)/1.02 var(--display); letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+h1 span { color: var(--gold); }
+h2 { font: 700 clamp(22px, 3.2vw, 30px)/1.15 var(--display); letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 64ch; margin: 0; font-size: 17px; }
+.lede b, p b { color: var(--ink); font-weight: 600; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; min-width: 0; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; }
+button.play { appearance: none; border: 0; background: var(--felt); color: var(--felt-ink); font: 600 15px var(--text);
+              padding: 10px 18px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; }
+button.play:focus-visible, .seg button:focus-visible, input[type=range]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button { appearance: none; border: 0; background: transparent; color: var(--muted); font: 500 14px var(--text);
+              padding: 7px 12px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.scrub { flex: 1 1 260px; display: flex; gap: 10px; align-items: center; min-width: 0; }
+.scrub input { flex: 1; accent-color: var(--felt); min-width: 0; }
+.readouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.readout { border-top: 2px solid var(--ink); padding-top: 8px; }
+.readout .k { font: 600 11px var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.readout .v { font: 700 clamp(22px, 3.4vw, 32px)/1.1 var(--display); letter-spacing: -.02em; }
+.readout .s { font-size: 13px; color: var(--muted); }
+
+/* strategy grid */
+.strat { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 28px; }
+.group h3 { font: 600 14px var(--text); margin: 0 0 8px; color: var(--ink); }
+.group h3 small { color: var(--muted); font-weight: 400; }
+.bar-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 52px; gap: 10px; align-items: center; height: 34px; }
+.cardchip { width: 30px; height: 30px; border-radius: 6px; background: #fff; color: #14202B; border: 1px solid #CFC8B8;
+            display: grid; place-items: center; font: 700 15px Georgia, serif; }
+.cardchip.q { color: #B8323A; }
+.track { position: relative; height: 16px; background: var(--rule); border-radius: 8px; overflow: visible; }
+.track .band { position: absolute; top: -4px; bottom: -4px; background: var(--band); border-radius: 4px; }
+.track .target { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; background: var(--gold); border-radius: 2px; }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: var(--felt); transition: width .12s linear; }
+.pct { font: 500 14px var(--mono); text-align: right; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); align-items: center; }
+.legend i { display: inline-block; vertical-align: middle; margin-right: 6px; }
+.callout { border-left: 4px solid var(--gold); padding: 4px 0 4px 14px; margin: 0; font-size: 15.5px; border-radius: 0; }
+
+/* charts */
+.charts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+svg.chart text { fill: var(--muted); font: 12px var(--text); }
+svg.chart .axis { stroke: var(--muted); stroke-width: 1; }
+svg.chart .grid { stroke: var(--rule); stroke-width: 1; }
+svg.chart .ttl { fill: var(--ink); font: 600 13px var(--text); }
+svg.chart .lbl { font: 600 12.5px var(--text); }
+.chart-wrap { overflow-x: auto; }
+.two { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; }
+table.h2h { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.h2h th, table.h2h td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+table.h2h th:first-child, table.h2h td:first-child { text-align: left; }
+table.h2h th { font: 600 11px var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.pos { color: var(--cfr_plus); font-weight: 600; } .neg { color: var(--mccfr_os); font-weight: 600; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 760px) { .strat, .two { grid-template-columns: minmax(0, 1fr); } .readouts { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { .track .fill { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">CS 5100 · Aarav Jain · Live companion to the poster</div>
+    <h1>Watch a computer learn to <span>bluff</span></h1>
+    <p class="lede">Counterfactual regret minimization plays Kuhn poker against itself. Nobody tells it to bluff. Press play and watch the strategy settle on the mathematically perfect bluffing frequency.</p>
+  </header>
+
+  <section aria-labelledby="kuhn-h">
+    <h2 id="kuhn-h">The Kuhn poker table</h2>
+    <div class="panel" style="display:flex; flex-direction:column; gap:18px">
+      <div class="controls">
+        <button class="play" id="play" type="button" aria-label="Play">▶ Play</button>
+        <div class="seg" id="solver-seg" role="group" aria-label="Algorithm"></div>
+        <div class="seg" id="mode-seg" role="group" aria-label="Which strategy">
+          <button type="button" id="mode-avg" aria-pressed="true">Average strategy</button>
+          <button type="button" id="mode-cur" aria-pressed="false">This iteration</button>
+        </div>
+        <div class="scrub"><label for="scrub" class="readout" style="border:0;padding:0"><span class="k">Iteration</span></label>
+          <input type="range" id="scrub" min="0" max="1" value="0" step="1"></div>
+      </div>
+      <div class="readouts">
+        <div class="readout"><div class="k">Iteration</div><div class="v" id="r-iter">1</div><div class="s">self-play rounds</div></div>
+        <div class="readout"><div class="k">Exploitability</div><div class="v" id="r-expl">–</div><div class="s">chips/hand a perfect opponent wins</div></div>
+        <div class="readout"><div class="k">Player 1 value</div><div class="v" id="r-val">–</div><div class="s">theory: −1/18 = −0.0556</div></div>
+      </div>
+      <div class="strat" id="strat"></div>
+      <div class="legend"><span><i class="swatch" style="background:var(--felt);border-radius:3px;width:18px;height:10px"></i>probability of betting / calling</span>
+        <span><i style="width:3px;height:14px;background:var(--gold);border-radius:2px"></i>Nash equilibrium target</span>
+        <span><i style="width:18px;height:14px;background:var(--band);border-radius:3px"></i>range of equilibria</span></div>
+      <p class="callout" id="kuhn-callout">Watch the Jack: holding the worst card, player 1 learns to bet anyway some of the time. That's a bluff. With the King it bets exactly 3× as often, which is what the theory predicts.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="race-h">
+    <h2 id="race-h">The race on Leduc Hold'em</h2>
+    <p class="lede">Same compute budget for everyone, measured in game-tree nodes visited. Lower is better; 0 means unbeatable. Both axes are logarithmic: each gridline is 10× more.</p>
+    <div class="panel" style="display:flex; flex-direction:column; gap:12px">
+      <div class="controls"><button class="play" id="race-play" type="button">▶ Run the race</button>
+        <div class="seg" id="race-seg" role="group" aria-label="x axis">
+          <button type="button" id="x-nodes" aria-pressed="true">Nodes visited</button>
+          <button type="button" id="x-secs" aria-pressed="false">Seconds</button>
+        </div></div>
+      <div class="chart-wrap"><svg class="chart" id="race" viewBox="0 0 900 430" role="img" aria-label="Exploitability against compute for each algorithm on Leduc Hold'em"></svg></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h2h-h">
+    <h2 id="h2h-h">Who beats whom</h2>
+    <div class="two">
+      <div class="panel"><div class="chart-wrap"><table class="h2h" id="h2h"></table></div></div>
+      <div class="panel" style="display:flex; flex-direction:column; gap:10px">
+        <p style="margin:0" id="h2h-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Everything above is real output from the project's code: CFR, CFR+, Discounted CFR, Monte Carlo CFR and a Q-learning baseline, written from scratch in Python and checked against DeepMind's OpenSpiel. Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026.</footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (id) => document.getElementById(id);
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const fmt = (x, d = 4) => (x < 0 ? "−" : "") + Math.abs(x).toFixed(d);
+
+/* ---------------- Kuhn table ---------------- */
+const GROUPS = [
+  { title: "Player 1 opens", sub: "bet?", keys: ["J:", "Q:", "K:"] },
+  { title: "Player 2 after a check", sub: "bet?", keys: ["J:p", "Q:p", "K:p"] },
+  { title: "Player 1 facing a bet", sub: "call?", keys: ["J:pb", "Q:pb", "K:pb"] },
+  { title: "Player 2 facing a bet", sub: "call?", keys: ["J:b", "Q:b", "K:b"] },
+];
+/* Equilibrium (Kuhn 1950): player 1 has a one-parameter family alpha in [0, 1/3]. */
+function targets(alpha) {
+  return { "J:": alpha, "Q:": 0, "K:": 3 * alpha, "J:pb": 0, "Q:pb": alpha + 1 / 3, "K:pb": 1,
+           "J:p": 1 / 3, "Q:p": 0, "K:p": 1, "J:b": 0, "Q:b": 1 / 3, "K:b": 1 };
+}
+const BANDS = { "J:": [0, 1 / 3], "K:": [0, 1], "Q:pb": [1 / 3, 2 / 3] };
+const rows = {};
+function buildStrat() {
+  const host = $("strat");
+  host.innerHTML = "";
+  for (const g of GROUPS) {
+    const div = document.createElement("div");
+    div.className = "group";
+    div.innerHTML = `<h3>${g.title} <small>· ${g.sub}</small></h3>`;
+    for (const k of g.keys) {
+      const card = k[0];
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      const band = BANDS[k] ? `<div class="band" style="left:${BANDS[k][0] * 100}%;width:${(BANDS[k][1] - BANDS[k][0]) * 100}%"></div>` : "";
+      row.innerHTML = `<div class="cardchip ${card === "Q" ? "q" : ""}" aria-label="${card}">${card}</div>
+        <div class="track">${band}<div class="fill"></div><div class="target"></div></div><div class="pct">0%</div>`;
+      rows[k] = { fill: row.querySelector(".fill"), target: row.querySelector(".target"), pct: row.querySelector(".pct") };
+      div.appendChild(row);
+    }
+    host.appendChild(div);
+  }
+}
+
+const state = { solver: null, mode: "avg", frame: 0, playing: false, timer: null };
+function traces() { return DATA.kuhn; }
+function setSolver(s) {
+  state.solver = s;
+  document.querySelectorAll("#solver-seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.s === s)));
+  const n = traces()[s].frames.length;
+  $("scrub").max = String(n - 1);
+  state.frame = Math.min(state.frame, n - 1);
+  render();
+}
+function render() {
+  const fr = traces()[state.solver].frames[state.frame];
+  const probs = state.mode === "avg" ? fr.bet_avg : fr.bet_current;
+  const alpha = Math.min(Math.max(probs["J:"], 0), 1 / 3);
+  const t = targets(alpha);
+  for (const k in rows) {
+    const p = probs[k];
+    rows[k].fill.style.width = (p * 100).toFixed(1) + "%";
+    rows[k].target.style.left = (t[k] * 100).toFixed(1) + "%";
+    rows[k].pct.textContent = Math.round(p * 100) + "%";
+  }
+  $("scrub").value = String(state.frame);
+  $("r-iter").textContent = fr.iteration.toLocaleString();
+  const e = state.mode === "avg" ? fr.exploitability : fr.exploitability_current;
+  $("r-expl").textContent = sci(e);
+  $("r-val").textContent = fmt(fr.value, 4);
+}
+function step() {
+  const n = traces()[state.solver].frames.length;
+  if (state.frame >= n - 1) { stop(); return; }
+  state.frame += 1;
+  render();
+}
+function play() {
+  const n = traces()[state.solver].frames.length;
+  if (state.frame >= n - 1) state.frame = 0;
+  state.playing = true;
+  $("play").textContent = "❚❚ Pause";
+  state.timer = setInterval(step, 70);
+}
+function stop() {
+  state.playing = false;
+  $("play").textContent = "▶ Play";
+  clearInterval(state.timer);
+}
+
+/* ---------------- charts ---------------- */
+function logScale(d0, d1, r0, r1) {
+  const l0 = Math.log10(d0), l1 = Math.log10(d1);
+  const lo = Math.min(d0, d1), hi = Math.max(d0, d1);
+  return (v) => r0 + (Math.log10(Math.min(Math.max(v, lo), hi)) - l0) / (l1 - l0) * (r1 - r0);
+}
+function sci(v) {
+  if (v >= 0.01) return v.toFixed(v < 1 ? 3 : 2);
+  const [m, e] = v.toExponential(1).split("e");
+  return m + "×10" + String(+e).split("").map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] ?? "⁻").join("");
+}
+function decades(lo, hi) {
+  const out = [];
+  for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) out.push(10 ** e);
+  return out;
+}
+function tickLabel(v) {
+  const e = Math.round(Math.log10(v));
+  if (e >= -2 && e <= 2) return String(v >= 1 ? v : v.toFixed(-e));
+  return "10" + String(e).replace("-", "−").split("").map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"["0123456789".indexOf(c)] ?? "⁻").join("");
+}
+const race = { progress: 1, x: "nodes", timer: null };
+function drawRace() {
+  const svg = $("race");
+  const L = 64, R = 190, T = 18, B = 52, W = 900, H = 430;
+  const series = DATA.leduc;
+  const xk = race.x;
+  let xmin = Infinity, xmax = 0, ymin = Infinity, ymax = 0;
+  for (const s of series) for (const p of s.points) {
+    if (p[xk] > 0) { xmin = Math.min(xmin, p[xk]); xmax = Math.max(xmax, p[xk]); }
+    ymin = Math.min(ymin, p.lo); ymax = Math.max(ymax, p.hi);
+  }
+  ymin = Math.max(ymin, 1e-5);
+  const xs = logScale(xmin, xmax, L, W - R), ys = logScale(ymax * 1.3, ymin / 1.3, T, H - B);
+  const cut = race.progress >= 1 ? Infinity : 10 ** (Math.log10(xmin) + race.progress * (Math.log10(xmax) - Math.log10(xmin)));
+  let g = "";
+  for (const v of decades(ymin / 1.3, ymax * 1.3)) if (v >= ymin / 1.3 && v <= ymax * 1.3) {
+    g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}"/><text x="${L - 8}" y="${ys(v) + 4}" text-anchor="end">${tickLabel(v)}</text>`;
+  }
+  for (const v of decades(xmin, xmax)) if (v >= xmin && v <= xmax) {
+    g += `<line class="grid" y1="${T}" y2="${H - B}" x1="${xs(v)}" x2="${xs(v)}"/><text x="${xs(v)}" y="${H - B + 18}" text-anchor="middle">${tickLabel(v)}</text>`;
+  }
+  g += `<line class="axis" x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}"/><line class="axis" x1="${L}" x2="${L}" y1="${T}" y2="${H - B}"/>`;
+  g += `<text class="ttl" x="${(L + W - R) / 2}" y="${H - 12}" text-anchor="middle">${xk === "nodes" ? "game-tree nodes visited" : "training seconds (pure Python)"}</text>`;
+  g += `<text class="ttl" x="${L}" y="${T - 4}">exploitability (chips / hand)</text>`;
+  const labels = [];
+  for (const s of series) {
+    const col = css("--" + s.solver);
+    const pts = s.points.filter((p) => p[xk] > 0 && p[xk] <= cut);
+    if (!pts.length) continue;
+    if (s.seeds > 1) {
+      const up = pts.map((p) => `${xs(p[xk])},${ys(p.hi)}`), dn = pts.slice().reverse().map((p) => `${xs(p[xk])},${ys(p.lo)}`);
+      g += `<polygon points="${up.concat(dn).join(" ")}" fill="${col}" opacity="0.16"/>`;
+    }
+    const d = pts.map((p, i) => `${i ? "L" : "M"}${xs(p[xk]).toFixed(1)},${ys(p.mid).toFixed(1)}`).join("");
+    g += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.6" ${s.solver === "qlearning" ? 'stroke-dasharray="6 4"' : ""} stroke-linejoin="round"/>`;
+    const last = pts[pts.length - 1];
+    g += `<circle cx="${xs(last[xk])}" cy="${ys(last.mid)}" r="4" fill="${col}"/>`;
+    labels.push({ y: ys(last.mid), x: xs(last[xk]), text: `${s.label}  ${sci(last.mid)}`, col });
+  }
+  labels.sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labels.length; i++) labels[i].y = Math.max(labels[i].y, labels[i - 1].y + 17);
+  for (const l of labels) g += `<text class="lbl" x="${W - R + 12}" y="${l.y + 4}" style="fill:${l.col}">${l.text}</text>`;
+  svg.innerHTML = g;
+}
+function runRace() {
+  clearInterval(race.timer);
+  race.progress = 0;
+  race.timer = setInterval(() => {
+    race.progress = Math.min(1, race.progress + 0.012);
+    drawRace();
+    if (race.progress >= 1) clearInterval(race.timer);
+  }, 30);
+}
+
+/* ---------------- head-to-head ---------------- */
+function drawH2H() {
+  const h = DATA.h2h;
+  let html = `<tr><th>row vs column</th>${h.names.map((n) => `<th>${n}</th>`).join("")}</tr>`;
+  h.matrix.forEach((r, i) => {
+    html += `<tr><td><b>${h.names[i]}</b></td>${r.map((v, j) => i === j ? "<td>·</td>" :
+      `<td class="${v > 0.005 ? "pos" : v < -0.005 ? "neg" : ""}">${Math.abs(v) < 0.005 ? "0" : (v > 0 ? "+" : "−") + Math.abs(v).toFixed(2)}</td>`).join("")}</tr>`;
+  });
+  $("h2h").innerHTML = html;
+  $("h2h-note").innerHTML = h.note;
+}
+
+/* ---------------- boot ---------------- */
+function start() {
+  if (!DATA) return;
+  buildStrat();
+  const seg = $("solver-seg");
+  for (const s of Object.keys(DATA.kuhn)) {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.s = s; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = `<i class="swatch" style="background:var(--${s})"></i>${DATA.kuhn[s].label}`;
+    b.addEventListener("click", () => setSolver(s));
+    seg.appendChild(b);
+  }
+  state.frame = traces()[Object.keys(DATA.kuhn)[0]].frames.length - 1;
+  setSolver(Object.keys(DATA.kuhn)[0]);
+  $("play").addEventListener("click", () => (state.playing ? stop() : play()));
+  $("scrub").addEventListener("input", (e) => { stop(); state.frame = +e.target.value; render(); });
+  const setMode = (m) => { state.mode = m; $("mode-avg").setAttribute("aria-pressed", String(m === "avg")); $("mode-cur").setAttribute("aria-pressed", String(m === "cur")); render(); };
+  $("mode-avg").addEventListener("click", () => setMode("avg"));
+  $("mode-cur").addEventListener("click", () => setMode("cur"));
+  drawRace();
+  $("race-play").addEventListener("click", runRace);
+  const setX = (x) => { race.x = x; $("x-nodes").setAttribute("aria-pressed", String(x === "nodes")); $("x-secs").setAttribute("aria-pressed", String(x === "seconds")); drawRace(); };
+  $("x-nodes").addEventListener("click", () => setX("nodes"));
+  $("x-secs").addEventListener("click", () => setX("seconds"));
+  drawH2H();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawRace);
+  new MutationObserver(drawRace).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+}
+start();
+</script>

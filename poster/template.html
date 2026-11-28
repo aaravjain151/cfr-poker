@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teaching a Computer to Bluff — poster tiles</title>
+<style>
+  :root {
+    --paper: #F6F3EC; --ink: #14202B; --muted: #5C6670; --rule: #D9D3C7;
+    --felt: #0F5B44; --felt-dark: #0A4433; --gold: #C8A24A; --red: #B8323A;
+    --cfr: #2E5EAA; --cfrp: #0F8A63; --dcfr: #6E4AB0; --es: #E07B24; --os: #C23B3B; --ql: #8A8F98;
+  }
+  @page { size: 11in 8.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ddd; }
+  body { font-family: Inter, "DejaVu Sans", sans-serif; color: var(--ink);
+         -webkit-print-color-adjust: exact; print-color-adjust: exact; font-feature-settings: "tnum" 1, "cv11" 1; }
+  .tile { width: 11in; height: 8.5in; padding: 0.42in 0.55in 0.62in; background: var(--paper);
+          position: relative; overflow: hidden; display: flex; flex-direction: column;
+          page-break-after: always; break-after: page; }
+  .kicker { display: flex; justify-content: space-between; align-items: baseline;
+            font: 600 11pt Inter; letter-spacing: .16em; text-transform: uppercase; color: var(--felt);
+            border-bottom: 2.5px solid var(--felt); padding-bottom: .07in; }
+  .kicker .num { color: var(--gold); font-weight: 700; }
+  h2 { font: 700 33pt/1.08 "Inter Display", Inter, sans-serif; letter-spacing: -0.02em; margin: .2in 0 .08in; }
+  h2 em { font-style: normal; color: var(--felt); }
+  .lede { font: 400 16.5pt/1.38 Inter; color: var(--muted); margin: 0 0 .18in; max-width: 9.2in; }
+  .lede b { color: var(--ink); font-weight: 600; }
+  .footer { position: absolute; left: .55in; right: .55in; bottom: .27in; display: flex; justify-content: space-between;
+            font: 500 9.5pt Inter; color: var(--muted); letter-spacing: .02em; }
+  .footer .next { color: var(--felt); font-weight: 600; }
+  .grow { flex: 1; min-height: 0; }
+  .row { display: flex; gap: .3in; }
+  .col { flex: 1; min-width: 0; }
+  .card { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: .2in .24in; }
+  .card h3 { font: 700 15pt Inter; margin: 0 0 .06in; }
+  .card p { font: 400 13.5pt/1.38 Inter; color: var(--muted); margin: 0; }
+  .big { font: 700 46pt/1 "Inter Display"; letter-spacing: -0.02em; }
+  .label { font: 600 10.5pt Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .dot { display: inline-block; width: .17in; height: .17in; border-radius: 50%; vertical-align: -1px; margin-right: .08in; }
+  .fig { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .callout { border-left: 5px solid var(--gold); padding: .06in 0 .06in .18in; font: 500 15pt/1.35 Inter; color: var(--ink); border-radius: 0; }
+  .callout b { color: var(--felt); }
+  .mono { font-family: "DejaVu Sans Mono", monospace; }
+  .math { font-family: "Latin Modern Math", "DejaVu Serif", serif; font-size: 1.12em; }
+
+  /* playing cards */
+  .pc { width: 1.25in; height: 1.75in; background: #fff; border-radius: 12px; border: 1.5px solid #CFC8B8;
+        position: relative; box-shadow: 0 4px 12px rgba(0,0,0,.18); font-family: "DejaVu Serif", serif; }
+  .pc .r { position: absolute; top: .08in; left: .12in; font: 700 24pt/1 "DejaVu Serif"; }
+  .pc .s { position: absolute; bottom: .1in; right: .14in; font: 400 30pt/1 "DejaVu Sans"; }
+  .pc.red { color: var(--red); } .pc.blk { color: var(--ink); }
+  .mini .pc { width: 1.0in; height: 1.4in; border-radius: 10px; }
+  .mini .pc .r { font-size: 19pt; top: .06in; left: .09in; } .mini .pc .s { font-size: 24pt; }
+  .mini .pc.back::after { font-size: 30pt; }
+  .pc.back { background: repeating-linear-gradient(45deg, var(--felt) 0 8px, var(--felt-dark) 8px 16px); border: 5px solid #fff; }
+  .pc.back::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center;
+                    font: 700 40pt "Inter Display"; color: var(--gold); }
+
+  /* title tile */
+  .t-title { background: radial-gradient(ellipse at 30% 40%, #157357 0%, var(--felt) 45%, var(--felt-dark) 100%); color: #fff; }
+  .t-title .kicker { color: #CFE6DC; border-color: rgba(255,255,255,.35); }
+  .t-title h1 { font: 800 60pt/1.0 "Inter Display"; letter-spacing: -0.03em; margin: .35in 0 .16in; max-width: 6.3in; }
+  .t-title h1 span { color: var(--gold); }
+  .t-title .sub { font: 400 18pt/1.35 Inter; color: #DDEDE6; max-width: 5.9in; margin: 0; }
+  .t-title .byline { font: 500 13.5pt/1.5 Inter; color: #CFE6DC; margin-top: auto; }
+  .tstats { display: flex; gap: .38in; margin-top: .42in; }
+  .tstats div { display: flex; flex-direction: column; gap: .04in; }
+  .tstats b { font: 800 30pt/1 "Inter Display"; color: var(--gold); letter-spacing: -.02em; }
+  .tstats span { font: 500 10.5pt/1.3 Inter; color: #CFE6DC; }
+  .t-title .byline b { color: #fff; font-weight: 700; font-size: 16pt; }
+  .t-title .footer { color: #A9CDBF; }
+  .fan { position: absolute; right: .9in; top: 1.55in; width: 3.2in; height: 3in; }
+  .fan .pc { position: absolute; width: 1.55in; height: 2.15in; }
+  .fan .pc .r { font-size: 30pt; } .fan .pc .s { font-size: 38pt; }
+  .qr { position: absolute; right: .6in; bottom: .62in; background: #fff; border-radius: 12px; padding: .1in .1in .06in;
+        width: 1.75in; text-align: center; color: var(--ink); }
+  .qr img { width: 1.55in; height: 1.55in; display: block; }
+  .qr div { font: 700 9.5pt Inter; letter-spacing: .06em; text-transform: uppercase; margin-top: .03in; color: var(--felt); }
+
+  table.algos { width: 100%; border-collapse: collapse; font: 400 13pt/1.3 Inter; }
+  table.algos th { text-align: left; font: 600 10pt Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+                   padding: 0 .1in .08in 0; border-bottom: 1.5px solid var(--ink); }
+  table.algos td { padding: .11in .12in .11in 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--muted); }
+  table.algos td.name { color: var(--ink); font-weight: 700; white-space: nowrap; font-size: 14pt; }
+  table.algos td.num { text-align: right; color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+  .check { display: flex; gap: .16in; align-items: flex-start; padding: .13in 0; border-bottom: 1px solid var(--rule); }
+  .check .tick { flex: none; width: .38in; height: .38in; border-radius: 50%; background: var(--felt); color: #fff;
+                 display: grid; place-items: center; font: 700 15pt "DejaVu Sans"; }
+  .check h3 { font: 700 15pt Inter; margin: 0 0 .03in; }
+  .check p { font: 400 13pt/1.35 Inter; color: var(--muted); margin: 0; }
+  .check .val { margin-left: auto; font: 700 17pt "Inter Display"; color: var(--felt); white-space: nowrap; padding-left: .2in; }
+
+  .finding { display: flex; gap: .2in; padding: .14in 0; border-bottom: 1px solid var(--rule); align-items: flex-start; }
+  .finding .n { flex: none; font: 800 30pt/1 "Inter Display"; color: var(--gold); width: .45in; }
+  .finding h3 { font: 700 16pt Inter; margin: 0 0 .04in; }
+  .finding p { font: 400 13.5pt/1.38 Inter; color: var(--muted); margin: 0; }
+  .finding p b { color: var(--ink); }
+
+  .timeline { display: flex; flex-direction: column; gap: .12in; }
+  .tl { display: flex; gap: .16in; align-items: baseline; }
+  .tl .d { flex: none; width: 1.05in; font: 700 12pt Inter; color: var(--felt); }
+  .tl .w { font: 400 13.5pt/1.35 Inter; color: var(--ink); }
+  .tl.done .w { color: var(--muted); }
+  .tl.done .d::before { content: "✓ "; }
+  .refs { font: 400 9.5pt/1.4 Inter; color: var(--muted); }
+</style>
+</head>
+<body>
+
+{% macro footer(i) -%}
+<div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">{% if i < 12 %}{{ "%02d"|format(i) }} / 12 &nbsp;→{% else %}12 / 12{% endif %}</span></div>
+{%- endmacro %}
+
+<!-- 01 TITLE -->
+<section class="tile t-title">
+  <div class="kicker"><span>CS 5100 Final Project · Poster</span><span class="num">01 / 12</span></div>
+  <h1>Teaching a computer to <span>bluff</span></h1>
+  <p class="sub">Approximating Nash equilibria in poker with counterfactual regret minimization (CFR) and its variants, built from scratch and tested on Kuhn poker and Leduc Hold'em.</p>
+  <div class="fan">
+    <div class="pc blk" style="left:0; top:.35in; transform: rotate(-14deg)"><span class="r">J</span><span class="s">♠</span></div>
+    <div class="pc red" style="left:.85in; top:.05in; transform: rotate(0deg)"><span class="r">Q</span><span class="s">♥</span></div>
+    <div class="pc blk" style="left:1.7in; top:.35in; transform: rotate(14deg)"><span class="r">K</span><span class="s">♠</span></div>
+  </div>
+  <div class="tstats">
+    <div><b>5</b><span>CFR algorithms<br>built from scratch</span></div>
+    <div><b>2</b><span>poker games<br>Kuhn &amp; Leduc</span></div>
+    <div><b>10⁻¹³</b><span>agreement with<br>DeepMind's OpenSpiel</span></div>
+    <div><b>{{ tests }}</b><span>automated<br>tests passing</span></div>
+  </div>
+  <div class="byline"><b>Aarav Jain</b><br>MS Artificial Intelligence · Khoury College of Computer Sciences<br>Instructor: Prof. Christopher Amato</div>
+  <div class="qr"><img src="{{ qr }}" alt="QR code"><div>Watch it learn · live</div></div>
+  {{ footer(1) }}
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="tile">
+  <div class="kicker"><span>The problem</span><span class="num">02 / 12</span></div>
+  <h2>You can't see their cards.</h2>
+  <p class="lede">In chess both players see the whole board, so minimax search works. In poker your best move depends on what you <b>believe</b> the opponent holds. The best strategy is <b>random on purpose</b>: bluff with weak hands, sometimes check strong ones. Minimax can't produce that.</p>
+  <div class="row grow" style="align-items:stretch">
+    <div class="col card" style="display:flex; gap:.25in; align-items:center">
+      <div class="mini" style="position:relative; width:1.5in; height:1.6in; flex:none">
+        <div class="pc red" style="position:absolute; left:0; top:.1in; transform:rotate(-6deg)"><span class="r">Q</span><span class="s">♥</span></div>
+        <div class="pc back" style="position:absolute; left:.45in; top:.05in; transform:rotate(7deg)"></div>
+      </div>
+      <div>
+        <div class="label">Kuhn poker · 1950</div>
+        <h3 style="font-size:17pt; margin:.04in 0 .06in">3 cards, 1 betting round</h3>
+        <p>J, Q, K. Each player gets one card; bet or pass. Small enough to solve on paper, so the exact answer is known: player 1's value is <b style="color:var(--ink)">−1/18</b> chips per hand.</p>
+        <div class="row" style="gap:.35in; margin-top:.14in">
+          <div><div class="big" style="font-size:28pt">{{ kuhn.infosets }}</div><div class="label">decision points</div></div>
+          <div><div class="big" style="font-size:28pt">{{ kuhn.nodes }}</div><div class="label">tree nodes</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="col card" style="display:flex; gap:.25in; align-items:center">
+      <div class="mini" style="position:relative; width:1.5in; height:1.6in; flex:none">
+        <div class="pc blk" style="position:absolute; left:0; top:.1in; transform:rotate(-6deg)"><span class="r">K</span><span class="s">♠</span></div>
+        <div class="pc red" style="position:absolute; left:.45in; top:.05in; transform:rotate(7deg)"><span class="r">J</span><span class="s">♥</span></div>
+      </div>
+      <div>
+        <div class="label">Leduc Hold'em · 2005</div>
+        <h3 style="font-size:17pt; margin:.04in 0 .06in">6 cards, 2 rounds, a shared card</h3>
+        <p>Two suits of J, Q, K. A public card is revealed between rounds; pairing it wins. Raises of 2, then 4. Too big to solve by hand: a real test for the algorithms.</p>
+        <div class="row" style="gap:.35in; margin-top:.14in">
+          <div><div class="big" style="font-size:28pt">{{ leduc.infosets }}</div><div class="label">decision points</div></div>
+          <div><div class="big" style="font-size:28pt">{{ leduc.nodes }}</div><div class="label">tree nodes</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="callout" style="margin-top:.2in"><b>Goal:</b> compute a strategy no opponent can beat in the long run (a Nash equilibrium), and compare which algorithm gets there fastest.</p>
+  {{ footer(2) }}
+</section>
+
+<!-- 03 METRIC -->
+<section class="tile">
+  <div class="kicker"><span>The scoreboard</span><span class="num">03 / 12</span></div>
+  <h2>Exploitability: how much would a <em>perfect opponent</em> win?</h2>
+  <p class="lede">Give an all-knowing opponent your strategy and let them choose the best counter. The chips per hand they win is your <b>exploitability</b>. At <b>0</b> you are unbeatable: a Nash equilibrium.</p>
+  <div class="grow"><img class="fig" src="figs/exploit_scale.svg" alt=""></div>
+  <div class="row" style="margin-top:.12in; align-items:center">
+    <div class="col" style="font: 400 13.5pt/1.4 Inter; color: var(--muted)">
+      <span class="math">ε(σ) = ½ [ max<sub>σ′₁</sub> u₁(σ′₁, σ₂) + max<sub>σ′₂</sub> u₂(σ₁, σ′₂) ]</span><br>
+      Computed <b style="color:var(--ink)">exactly</b> with a best response over the full game tree. No sampling, so no noise in the score.
+    </div>
+  </div>
+  {{ footer(3) }}
+</section>
+
+<!-- 04 CORE IDEA -->
+<section class="tile">
+  <div class="kicker"><span>The core idea</span><span class="num">04 / 12</span></div>
+  <h2>Learn from <em>regret</em>, not from wins.</h2>
+  <p class="lede">After every round, ask at each decision point: <b>"how much better would each action have done?"</b> Then play the actions you regret not playing, in proportion to that regret.</p>
+  <div class="row grow">
+    <div class="col card">
+      <div class="label">Worked example · Kuhn poker</div>
+      <h3 style="font-size:17pt; margin:.06in 0 .1in">You hold the J. Opponent bets.</h3>
+      <img src="figs/regret_example.svg" alt="" style="width:100%; height:3.05in; object-fit:contain; margin:.06in 0 .1in">
+      <p>The J loses every showdown, so calling costs 2 and folding costs 1. Folding builds up positive regret, and the strategy shifts to always fold.</p>
+    </div>
+    <div class="col" style="display:flex; flex-direction:column; gap:.2in">
+      <div class="card">
+        <div class="label">Regret matching</div>
+        <p style="margin-top:.08in; font-size:20pt; color:var(--ink)" class="math">σ<sup>T+1</sup>(a) = R<sup>+</sup>(a) / Σ<sub>b</sub> R<sup>+</sup>(b)</p>
+        <p>R⁺ = positive part of the regret summed over all rounds so far.</p>
+      </div>
+      <div class="card">
+        <div class="label">Why "counterfactual"?</div>
+        <p style="margin-top:.06in">Each regret is weighted by how likely the <b style="color:var(--ink)">cards and the opponent</b> were to lead here: "what if I had played to reach this spot?" That lets every decision point learn on its own.</p>
+      </div>
+      <div class="card" style="background:var(--felt); border-color:var(--felt)">
+        <p style="color:#E7F2EE"><b style="color:var(--gold)">The guarantee.</b> In two-player zero-sum games the <b style="color:#fff">average</b> strategy converges to a Nash equilibrium; exploitability falls like 1/√T (Zinkevich et al., 2008).</p>
+      </div>
+    </div>
+  </div>
+  {{ footer(4) }}
+</section>
+
+<!-- 05 ALGORITHMS -->
+<section class="tile">
+  <div class="kicker"><span>The algorithms</span><span class="num">05 / 12</span></div>
+  <h2>Five ways to minimize regret</h2>
+  <p class="lede">All implemented <b>from scratch</b> in Python and NumPy. No game-solving libraries, no LLMs. Same game engine, same scorer, same budget.</p>
+  <table class="algos">
+    <tr><th style="width:2.5in">Algorithm</th><th>What one iteration does</th><th style="text-align:right; width:1.55in">Nodes / iteration<br>(Leduc)</th></tr>
+    <tr><td class="name"><span class="dot" style="background:var(--cfr)"></span>CFR</td><td>Walks the <b style="color:var(--ink)">whole</b> game tree, updates every regret. The original (2008).</td><td class="num">{{ cost.cfr }}</td></tr>
+    <tr><td class="name"><span class="dot" style="background:var(--cfrp)"></span>CFR+</td><td>Clips negative regret to 0, weights recent iterations more. Used to solve heads-up limit Texas Hold'em (2015).</td><td class="num">{{ cost.cfr_plus }}</td></tr>
+    <tr><td class="name"><span class="dot" style="background:var(--dcfr)"></span>Discounted CFR</td><td>Gradually forgets early, bad iterations (α=1.5, β=0, γ=2). State of the art, 2019.</td><td class="num">{{ cost.dcfr }}</td></tr>
+    <tr><td class="name"><span class="dot" style="background:var(--es)"></span>MCCFR · external</td><td><b style="color:var(--ink)">Samples</b> the cards and the opponent's moves, tries all of mine. Cheap, unbiased, noisy (2009).</td><td class="num">{{ cost.mccfr_es }}</td></tr>
+    <tr><td class="name"><span class="dot" style="background:var(--os)"></span>MCCFR · outcome</td><td>Samples <b style="color:var(--ink)">one</b> whole hand; importance weights keep it unbiased. Cheapest, noisiest.</td><td class="num">{{ cost.mccfr_os }}</td></tr>
+  </table>
+  <p class="callout" style="margin-top:auto"><b>The trade-off:</b> full traversal gives precise but expensive steps; sampling gives cheap but noisy ones. Which wins for a fixed amount of compute?</p>
+  {{ footer(5) }}
+</section>
+
+<!-- 06 BASELINES + VALIDATION -->
+<section class="tile">
+  <div class="kicker"><span>Baselines &amp; validation</span><span class="num">06 / 12</span></div>
+  <h2>What we compare against, and why you can trust it</h2>
+  <div class="row grow" style="margin-top:.12in">
+    <div class="col" style="display:flex; flex-direction:column; gap:.16in">
+      <div class="card" style="border-top:6px solid var(--ql)">
+        <div class="label">Learning baseline (from class)</div>
+        <h3 style="font-size:18pt; margin:.05in 0 .07in"><span class="dot" style="background:var(--ql)"></span>Self-play Q-learning</h3>
+        <p>Two ε-greedy Q-learners play each other; each treats the other as part of the environment. The target keeps moving, so there's no guarantee of an unbeatable strategy.</p>
+        <p style="margin-top:.08in">{{ ql_sentence }}</p>
+      </div>
+      <div class="card">
+        <div class="label" style="margin-bottom:.08in">Four fixed opponents</div>
+        <p><b style="color:var(--ink)">Random</b> · uniform over legal moves<br>
+           <b style="color:var(--ink)">Always call</b> · never folds, never raises<br>
+           <b style="color:var(--ink)">Always raise</b> · bets whenever allowed<br>
+           <b style="color:var(--ink)">Rule-based</b> · raise strong, call medium, fold weak</p>
+      </div>
+    </div>
+    <div class="col" style="flex:1.1">
+      <div class="label" style="margin-bottom:.02in">Every number checked against a known answer</div>
+      {% for c in checks %}
+      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">{{ c.title }}</h3><p style="font-size:11.5pt">{{ c.text }}</p></div><div class="val" style="font-size:15pt">{{ c.val }}</div></div>
+      {% endfor %}
+    </div>
+  </div>
+  {{ footer(6) }}
+</section>
+
+<!-- 08 HERO RESULT -->
+<section class="tile">
+  <div class="kicker"><span>Result 1 · Leduc Hold'em</span><span class="num">07 / 12</span></div>
+  <h2>{{ hero.title }}</h2>
+  <p class="lede">{{ hero.lede }}</p>
+  <div class="grow"><img class="fig" src="figs/leduc_convergence.svg" alt=""></div>
+  {{ footer(7) }}
+</section>
+
+<!-- 09 BLUFF -->
+<section class="tile">
+  <div class="kicker"><span>Result 2 · Kuhn poker</span><span class="num">08 / 12</span></div>
+  <h2>It <em>discovers</em> bluffing on its own.</h2>
+  <p class="lede">{{ bluff.lede }}</p>
+  <div class="grow"><img class="fig" src="figs/kuhn_bluff.svg" alt=""></div>
+  {{ footer(8) }}
+</section>
+
+<!-- 10 HEAD TO HEAD -->
+<section class="tile">
+  <div class="kicker"><span>Result 3 · Head-to-head</span><span class="num">09 / 12</span></div>
+  <h2>{{ h2h.title }}</h2>
+  <p class="lede">{{ h2h.lede }}</p>
+  <div class="grow"><img class="fig" src="figs/headtohead.svg" alt=""></div>
+  {{ footer(9) }}
+</section>
+
+<!-- 11 ANALYSIS -->
+<section class="tile">
+  <div class="kicker"><span>Analysis</span><span class="num">10 / 12</span></div>
+  <h2>Why the curves look like that</h2>
+  <div class="row grow" style="margin-top:.08in">
+    <div class="col" style="flex:1.25">
+      {% for f in findings %}
+      <div class="finding"><div class="n">{{ loop.index }}</div><div><h3>{{ f.title }}</h3><p>{{ f.text|safe }}</p></div></div>
+      {% endfor %}
+    </div>
+    <div class="col" style="display:flex; flex-direction:column">
+      <div class="label" style="margin-bottom:.06in">{{ analysis_fig_label }}</div>
+      <div class="grow"><img class="fig" src="figs/average_vs_current.svg" alt=""></div>
+    </div>
+  </div>
+  {{ footer(10) }}
+</section>
+
+<!-- 11 TEXAS HOLD'EM -->
+<section class="tile">
+  <div class="kicker"><span>Bonus · real Texas Hold'em</span><span class="num">11 / 12</span></div>
+  <h2>Real Texas Hold'em: the <em>push-or-fold</em> endgame</h2>
+  <p class="lede">{{ holdem.lede }}</p>
+  <div class="grow"><img class="fig" src="figs/pushfold_chart.svg" alt=""></div>
+  <p class="callout" style="margin-top:.1in">{{ holdem.callout }}</p>
+  {{ footer(11) }}
+</section>
+
+<!-- 12 PLAN -->
+<section class="tile">
+  <div class="kicker"><span>Takeaways &amp; next steps</span><span class="num">12 / 12</span></div>
+  <h2>What I learned, and what's left</h2>
+  <div class="row grow" style="margin-top:.1in">
+    <div class="col">
+      {% for t in takeaways %}
+      <p class="callout" style="margin:0 0 .17in">{{ t|safe }}</p>
+      {% endfor %}
+    </div>
+    <div class="col card" style="flex:.95">
+      <div class="label" style="margin-bottom:.12in">Plan to finish · report due Dec 15</div>
+      <div class="timeline">
+        {% for d, w, done in plan %}
+        <div class="tl {{ 'done' if done else '' }}"><div class="d">{{ d }}</div><div class="w">{{ w }}</div></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="refs" style="margin-top:.15in">
+    Zinkevich, Johanson, Bowling, Piccione. Regret minimization in games with incomplete information. NIPS 2008 · Lanctot, Waugh, Zinkevich, Bowling. Monte Carlo sampling for regret minimization in extensive games. NIPS 2009 · Tammelin. Solving large imperfect information games using CFR+. 2014 · Bowling et al. Heads-up limit hold'em poker is solved. Science 2015 · Brown &amp; Sandholm. Solving imperfect-information games via discounted regret minimization. AAAI 2019 · Kuhn 1950 · Southey et al. Bayes' bluff. UAI 2005 · Lanctot et al. OpenSpiel. 2019.
+  </div>
+  {{ footer(12) }}
+</section>
+
+</body>
+</html>
