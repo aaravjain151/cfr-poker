@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Teaching a computer to bluff</title>
+<style>
+@font-face { font-family: "Geist"; font-weight: 300; src: url("../poster/fonts/Geist-Light.ttf"); }
+@font-face { font-family: "Geist"; font-weight: 400; src: url("../poster/fonts/Geist-Regular.ttf"); }
+@font-face { font-family: "Geist"; font-weight: 500; src: url("../poster/fonts/Geist-Medium.ttf"); }
+@font-face { font-family: "Geist"; font-weight: 600; src: url("../poster/fonts/Geist-SemiBold.ttf"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url("../poster/fonts/InstrumentSerif-Italic.woff2"); }
+@font-face { font-family: "Card Serif"; src: url("file:///usr/share/fonts/truetype/google-fonts/ofl/crimsontext/CrimsonText-Regular.ttf"); }
+
+:root {
+  --bg: #0a0a0a; --panel: #1c1c1c; --hair: #2a2a2a;
+  --white: #ffffff; --body: #d2d2d2; --muted: #a4a4a4; --dim: #6b6b6b;
+  --red: #ef5a60;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; background: var(--bg); overflow: hidden; }
+body { font-family: "Geist", "DejaVu Sans", sans-serif; color: var(--white);
+       -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 0; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: var(--bg); overflow: hidden; }
+.abs { position: absolute; left: 0; top: 0; }
+.layer { position: absolute; inset: 0; }
+.num { font-variant-numeric: tabular-nums; }
+.bluff { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; color: var(--red);
+         letter-spacing: 0; }
+.eyebrow { font: 500 18px/1 "Geist"; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.display { font-weight: 300; letter-spacing: -0.03em; color: var(--white); }
+sup { font-size: .62em; vertical-align: .55em; line-height: 0; letter-spacing: 0; }
+
+/* cards */
+.card { position: absolute; left: 0; top: 0; width: 240px; height: 336px; transform-style: preserve-3d;
+        transform-origin: 50% 50%; }
+.card .face, .card .back { position: absolute; inset: 0; border-radius: 12px; backface-visibility: hidden;
+        -webkit-backface-visibility: hidden; overflow: hidden; }
+.card .face { background: #ffffff; color: #0a0a0a; }
+.card.red .face { color: var(--red); }
+.card .back { background: var(--panel); transform: rotateY(180deg); }
+.card .rank { position: absolute; left: 0; right: 0; top: 50%; text-align: center;
+        font: 400 168px/1 "Card Serif", "DejaVu Serif", serif; transform: translateY(-54%); }
+.card .idx { opacity: var(--idx, 1); position: absolute; width: 40px; text-align: center; font: 400 40px/1 "Card Serif", "DejaVu Serif", serif; }
+.card .idx svg { display: block; width: 22px; height: 22px; margin: 6px auto 0; }
+.card .idx.tl { left: 12px; top: 14px; }
+.card .idx.br { right: 12px; bottom: 14px; transform: rotate(180deg); }
+
+/* title */
+.tline { position: absolute; left: 140px; white-space: nowrap; font-size: 124px; line-height: 1; }
+.tline span { display: inline-block; }
+.tline .bluff { font-size: 1.12em; }
+
+/* bars */
+.track { position: absolute; height: 16px; background: var(--panel); border-radius: 2px; }
+.fill { position: absolute; height: 16px; border-radius: 2px; transform-origin: 0 50%; }
+.band { position: absolute; height: 16px; background: rgba(239, 90, 96, 0.16); }
+.tick { position: absolute; width: 2px; height: 34px; background: var(--red); }
+.ticklab { position: absolute; font: 400 19px/1 "Geist"; color: var(--red); white-space: nowrap; }
+.rowlab { position: absolute; font: 400 28px/1 "Geist"; color: var(--white); white-space: nowrap; }
+.rowlab em { font-style: normal; color: var(--muted); margin-left: 12px; font-size: 22px; }
+.val { position: absolute; font: 300 34px/1 "Geist"; letter-spacing: -0.01em; color: var(--white); white-space: nowrap; }
+
+/* chart */
+.axlab { position: absolute; font: 400 20px/1 "Geist"; color: var(--muted); white-space: nowrap; }
+.slab { position: absolute; white-space: nowrap; font: 400 24px/1 "Geist"; display: flex; align-items: center; gap: 12px; }
+.slab .v { color: var(--muted); font-size: 22px; font-variant-numeric: tabular-nums; }
+
+/* footer */
+#footer { position: absolute; left: 120px; right: 120px; top: 1022px; display: flex; justify-content: space-between;
+          font: 400 18px/1 "Geist"; color: var(--dim); }
+#footer .bluff { font-size: 21px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script src="data.js"></script>
+<script src="reel.js"></script>
+</body>
+</html>

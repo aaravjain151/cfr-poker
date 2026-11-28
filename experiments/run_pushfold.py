@@ -35,7 +35,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from cfrpoker.algorithms import get_solver  # noqa: E402
-from cfrpoker.eval import expected_values, exploitability  # noqa: E402
+from cfrpoker.eval import best_response, expected_values, exploitability  # noqa: E402
+from cfrpoker.policy import TabularPolicy  # noqa: E402
 from cfrpoker.games.pushfold import (  # noqa: E402
     CLASS_LABELS, COMBOS, RANKS, PushFoldHoldem, combo_weighted_pct, label_grid,
     label_to_class, load_equity_table, strategy_probs, to_grid,
@@ -85,8 +86,25 @@ def parse_range(text: str) -> set[int]:
     return out
 
 
-def published_comparison(sb: np.ndarray, bb: np.ndarray) -> dict:
-    res = {}
+def published_policy(game: PushFoldHoldem) -> TabularPolicy:
+    """The published 10 bb ranges as a pure TabularPolicy in our game."""
+    pol = TabularPolicy(game)
+    push, call = (parse_range(PUBLISHED_RANGES_10BB[k]) for k in ("sb_push", "bb_call"))
+    for i, lab in enumerate(CLASS_LABELS):
+        pol.probs[f"SB:{lab}"] = np.array([0.0, 1.0]) if i in push else np.array([1.0, 0.0])
+        pol.probs[f"BB:{lab}:shove"] = np.array([0.0, 1.0]) if i in call else np.array([1.0, 0.0])
+    return pol
+
+
+def published_comparison(game: PushFoldHoldem, sb: np.ndarray, bb: np.ndarray) -> dict:
+    pol = published_policy(game)
+    v0, v1 = expected_values(game, pol)
+    res = {"published_policy_in_our_game": {
+        "exploitability": exploitability(game, pol),
+        "sb_value_bb": v0,
+        "sb_best_response_gain": best_response(game, pol, 0)[0] - v0,
+        "bb_best_response_gain": best_response(game, pol, 1)[0] - v1,
+    }}
     for key, ours in (("sb_push", sb), ("bb_call", bb)):
         pub = parse_range(PUBLISHED_RANGES_10BB[key])
         pub_vec = np.array([1.0 if i in pub else 0.0 for i in range(169)])
@@ -138,7 +156,7 @@ def solve_stack(stack: float, target: float, check_every: int, max_iters: int) -
         "check_trace": trace,
     }
     if stack == 10:
-        row["published_comparison_10bb"] = published_comparison(sb, bb)
+        row["published_comparison_10bb"] = published_comparison(game, sb, bb)
     return row
 
 
