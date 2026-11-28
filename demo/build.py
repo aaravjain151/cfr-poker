@@ -66,11 +66,11 @@ def main() -> None:
     nash = h["names"].index("CFR+")
     wins = {n: h["matrix"][nash][j] for j, n in enumerate(h["names"]) if j != nash}
     best = max(wins, key=wins.get)
-    note = (f"Numbers are chips per hand for the row strategy against the column strategy on Leduc, "
-            f"computed exactly and averaged over both seats. <b>CFR+ never loses on average</b>; "
-            f"it wins most against {best} (+{wins[best]:.2f} per hand). "
-            f"Exploitability: CFR+ {F.fmt_e(h['exploitability']['CFR+'])}, Q-learning "
-            f"{h['exploitability']['Q-learning']:.2f}, rule-based {h['exploitability']['Rule-based']:.2f}.")
+    note = (f"Chips per hand for the row strategy against the column strategy on Leduc, computed exactly and "
+            f"averaged over both seats. <b>No strategy can beat CFR+ by more than "
+            f"{h['exploitability']['CFR+']:.5f} chips a hand</b>; it wins most against {best} "
+            f"(+{wins[best]:.2f} per hand). Exploitability: CFR+ {F.fmt_plain(h['exploitability']['CFR+'])}, "
+            f"Q-learning {h['exploitability']['Q-learning']:.2f}, rule-based {h['exploitability']['Rule-based']:.2f}.")
     data = {"kuhn": kuhn, "leduc": leduc,
             "h2h": {"names": h["names"], "matrix": [[r4(v) for v in row] for row in h["matrix"]], "note": note}}
     html = (ROOT / "demo" / "template.html").read_text().replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
