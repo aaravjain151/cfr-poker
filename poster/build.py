@@ -4,7 +4,7 @@ and the talk track + Q&A -> poster/speaker_notes.html.
 Every number on the poster is computed here from experiments/results/*,
 so the poster can be regenerated after any re-run.
 
-Usage: python poster/build.py --demo-url <demo-url> [--tests 131]
+Usage: python poster/build.py --demo-url <live-demo-url> [--tests 131]
 """
 
 from __future__ import annotations

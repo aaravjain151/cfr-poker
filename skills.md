@@ -93,6 +93,8 @@ python demo/build.py                                  # demo/index.html
 - Add a test with every new algorithm: it must drive Kuhn exploitability toward 0
   and recover the game value −1/18.
 - Small steps: change → `python -m pytest -q` → commit.
+- Commits are authored by Aarav Jain only: never add AI co-author or session
+  trailers; commit messages describe the change only.
 
 ## Dangerous areas
 - `eval/best_response.py`: a silent bug here invalidates every plot. Don't
