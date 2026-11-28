@@ -2,389 +2,379 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Teaching a Computer to Bluff — poster tiles</title>
+<title>Teaching a Computer to Bluff</title>
 <style>
-  :root {
-    --paper: #F6F3EC; --ink: #14202B; --muted: #5C6670; --rule: #D9D3C7;
-    --felt: #0F5B44; --felt-dark: #0A4433; --gold: #C8A24A; --red: #B8323A;
-    --cfr: #2E5EAA; --cfrp: #0F8A63; --dcfr: #6E4AB0; --es: #E07B24; --os: #C23B3B; --ql: #8A8F98;
-  }
-  @page { size: 11in 8.5in; margin: 0; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: #ddd; }
-  body { font-family: Inter, "DejaVu Sans", sans-serif; color: var(--ink);
-         -webkit-print-color-adjust: exact; print-color-adjust: exact; font-feature-settings: "tnum" 1, "cv11" 1; }
-  .tile { width: 11in; height: 8.5in; padding: 0.42in 0.55in 0.62in; background: var(--paper);
-          position: relative; overflow: hidden; display: flex; flex-direction: column;
-          page-break-after: always; break-after: page; }
-  .kicker { display: flex; justify-content: space-between; align-items: baseline;
-            font: 600 11pt Inter; letter-spacing: .16em; text-transform: uppercase; color: var(--felt);
-            border-bottom: 2.5px solid var(--felt); padding-bottom: .07in; }
-  .kicker .num { color: var(--gold); font-weight: 700; }
-  h2 { font: 700 33pt/1.08 "Inter Display", Inter, sans-serif; letter-spacing: -0.02em; margin: .2in 0 .08in; }
-  h2 em { font-style: normal; color: var(--felt); }
-  .lede { font: 400 16.5pt/1.38 Inter; color: var(--muted); margin: 0 0 .18in; max-width: 9.2in; }
-  .lede b { color: var(--ink); font-weight: 600; }
-  .footer { position: absolute; left: .55in; right: .55in; bottom: .27in; display: flex; justify-content: space-between;
-            font: 500 9.5pt Inter; color: var(--muted); letter-spacing: .02em; }
-  .footer .next { color: var(--felt); font-weight: 600; }
-  .grow { flex: 1; min-height: 0; }
-  .row { display: flex; gap: .3in; }
-  .col { flex: 1; min-width: 0; }
-  .card { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: .2in .24in; }
-  .card h3 { font: 700 15pt Inter; margin: 0 0 .06in; }
-  .card p { font: 400 13.5pt/1.38 Inter; color: var(--muted); margin: 0; }
-  .big { font: 700 46pt/1 "Inter Display"; letter-spacing: -0.02em; }
-  .label { font: 600 10.5pt Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .dot { display: inline-block; width: .17in; height: .17in; border-radius: 50%; vertical-align: -1px; margin-right: .08in; }
-  .fig { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .callout { border-left: 5px solid var(--gold); padding: .06in 0 .06in .18in; font: 500 15pt/1.35 Inter; color: var(--ink); border-radius: 0; }
-  .callout b { color: var(--felt); }
-  .mono { font-family: "DejaVu Sans Mono", monospace; }
-  .math { font-family: "Latin Modern Math", "DejaVu Serif", serif; font-size: 1.12em; }
+/* Style Library: neutral-monochrome-palette + kit-case-study + tracked-eyebrow-label
+   + stat-callout + radius-and-shadow-scale + dark-band-alternation (title tile) +
+   serif-italic-accent (one phrase). One accent: card red. */
+@font-face { font-family: "Geist"; font-weight: 300; src: url("fonts/Geist-Light.ttf"); }
+@font-face { font-family: "Geist"; font-weight: 400; src: url("fonts/Geist-Regular.ttf"); }
+@font-face { font-family: "Geist"; font-weight: 500; src: url("fonts/Geist-Medium.ttf"); }
+@font-face { font-family: "Geist"; font-weight: 600; src: url("fonts/Geist-SemiBold.ttf"); }
+@font-face { font-family: "Geist Mono"; font-weight: 400; src: url("fonts/GeistMono-Regular.ttf"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; src: url("fonts/InstrumentSerif-Italic.woff2"); }
+:root {
+  --bg: #ffffff; --surface: #fafafa; --well: #f5f5f5; --hair: #e5e5e5;
+  --title: #000000; --ink: #171717; --body: #404040; --sec: #525252; --muted: #6b6b6b;
+  --accent: #c62f36; --band: #1c1c1c; --band-body: #a4a4a4; --band-strong: #d2d2d2; --band-accent: #ef5a60;
+}
+@page { size: 11in 8.5in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #d4d4d4; }
+body { font-family: "Geist", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+       font-feature-settings: "tnum" 1; }
+.tile { width: 11in; height: 8.5in; padding: .46in .6in .66in; background: var(--bg); position: relative;
+        overflow: hidden; display: flex; flex-direction: column; break-after: page; page-break-after: always; }
+.eyebrow { display: flex; justify-content: space-between; align-items: baseline;
+           font: 500 10.5pt/1.3 "Geist"; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.eyebrow .idx { font: 400 10.5pt "Geist Mono"; letter-spacing: 0; color: var(--muted); }
+h2 { font: 400 33pt/1.06 "Geist"; letter-spacing: -.02em; color: var(--title); margin: .16in 0 .1in; text-wrap: balance; max-width: 9.6in; }
+h2 .acc { color: var(--accent); }
+.lede { font: 400 15pt/1.42 "Geist"; color: var(--body); margin: 0 0 .16in; max-width: 9.2in; }
+.lede b, p b { font-weight: 500; color: var(--ink); }
+.grow { flex: 1; min-height: 0; }
+.fig { width: 100%; height: 100%; object-fit: contain; display: block; }
+.row { display: flex; gap: .4in; }
+.col { flex: 1; min-width: 0; }
+.vrule { width: 1px; background: var(--hair); align-self: stretch; }
+.label { font: 500 10pt/1.3 "Geist"; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h3 { font: 500 17pt/1.2 "Geist"; letter-spacing: -.01em; margin: .05in 0 .07in; color: var(--title); }
+p { font: 400 13pt/1.45 "Geist"; color: var(--body); margin: 0 0 .08in; }
+.stats { display: flex; gap: .45in; }
+.stat .label { margin-bottom: .04in; }
+.stat .num { font: 300 34pt/1 "Geist"; letter-spacing: -.02em; color: var(--title); }
+.stat .num.acc { color: var(--accent); }
+.stat .cap { font: 400 10.5pt/1.3 "Geist"; color: var(--muted); margin-top: .04in; }
+.panel { background: var(--surface); border-radius: 12px; padding: .2in .24in; }
+.hairtop { border-top: 1px solid var(--hair); padding-top: .12in; }
+.math { font-family: "Latin Modern Math", "DejaVu Serif", serif; color: var(--ink); }
+.footer { position: absolute; left: .6in; right: .6in; bottom: .3in; display: flex; justify-content: space-between;
+          border-top: 1px solid var(--hair); padding-top: .08in; font: 400 9pt "Geist"; color: var(--muted); }
+.footer .next { font-family: "Geist Mono"; }
+.serif { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: 0; }
 
-  /* playing cards */
-  .pc { width: 1.25in; height: 1.75in; background: #fff; border-radius: 12px; border: 1.5px solid #CFC8B8;
-        position: relative; box-shadow: 0 4px 12px rgba(0,0,0,.18); font-family: "DejaVu Serif", serif; }
-  .pc .r { position: absolute; top: .08in; left: .12in; font: 700 24pt/1 "DejaVu Serif"; }
-  .pc .s { position: absolute; bottom: .1in; right: .14in; font: 400 30pt/1 "DejaVu Sans"; }
-  .pc.red { color: var(--red); } .pc.blk { color: var(--ink); }
-  .mini .pc { width: 1.0in; height: 1.4in; border-radius: 10px; }
-  .mini .pc .r { font-size: 19pt; top: .06in; left: .09in; } .mini .pc .s { font-size: 24pt; }
-  .mini .pc.back::after { font-size: 30pt; }
-  .pc.back { background: repeating-linear-gradient(45deg, var(--felt) 0 8px, var(--felt-dark) 8px 16px); border: 5px solid #fff; }
-  .pc.back::after { content: "?"; position: absolute; inset: 0; display: grid; place-items: center;
-                    font: 700 40pt "Inter Display"; color: var(--gold); }
+/* title tile: dark band */
+.t-title { background: var(--band); color: #fff; padding-top: .5in; }
+.t-title .eyebrow, .t-title .eyebrow .idx { color: var(--band-body); }
+.t-title h1 { font: 300 66pt/.98 "Geist"; letter-spacing: -.035em; margin: .55in 0 .2in; max-width: 7.4in; color: #fff; }
+.t-title h1 .serif { color: var(--band-accent); font-size: 1.12em; letter-spacing: -.01em; }
+.t-title .sub { font: 300 17pt/1.4 "Geist"; color: var(--band-strong); max-width: 6.6in; margin: 0; }
+.t-title .stats { margin-top: .5in; gap: .5in; max-width: 7.6in; }
+.t-title .stat .label { color: var(--band-body); }
+.t-title .stat .num { color: #fff; font-size: 38pt; }
+.t-title .stat .cap { color: var(--band-body); }
+.t-title .byline { margin-top: auto; font: 400 12.5pt/1.5 "Geist"; color: var(--band-body); }
+.t-title .byline b { color: #fff; font-weight: 500; font-size: 15pt; }
+.t-title .footer { border-color: #333; color: #8a8a8a; }
+.qr { position: absolute; right: .6in; bottom: .72in; width: 1.45in; text-align: left; }
+.qr img { width: 1.45in; height: 1.45in; display: block; border-radius: 8px; background: #fff; padding: .07in; }
+.qr .label { color: var(--band-body); margin-top: .08in; }
+.qr .label b { color: #fff; font-weight: 500; }
 
-  /* title tile */
-  .t-title { background: radial-gradient(ellipse at 30% 40%, #157357 0%, var(--felt) 45%, var(--felt-dark) 100%); color: #fff; }
-  .t-title .kicker { color: #CFE6DC; border-color: rgba(255,255,255,.35); }
-  .t-title h1 { font: 800 60pt/1.0 "Inter Display"; letter-spacing: -0.03em; margin: .35in 0 .16in; max-width: 6.3in; }
-  .t-title h1 span { color: var(--gold); }
-  .t-title .sub { font: 400 18pt/1.35 Inter; color: #DDEDE6; max-width: 5.9in; margin: 0; }
-  .t-title .byline { font: 500 13.5pt/1.5 Inter; color: #CFE6DC; margin-top: auto; }
-  .tstats { display: flex; gap: .38in; margin-top: .42in; }
-  .tstats div { display: flex; flex-direction: column; gap: .04in; }
-  .tstats b { font: 800 30pt/1 "Inter Display"; color: var(--gold); letter-spacing: -.02em; }
-  .tstats span { font: 500 10.5pt/1.3 Inter; color: #CFE6DC; }
-  .t-title .byline b { color: #fff; font-weight: 700; font-size: 16pt; }
-  .t-title .footer { color: #A9CDBF; }
-  .fan { position: absolute; right: .9in; top: 1.55in; width: 3.2in; height: 3in; }
-  .fan .pc { position: absolute; width: 1.55in; height: 2.15in; }
-  .fan .pc .r { font-size: 30pt; } .fan .pc .s { font-size: 38pt; }
-  .qr { position: absolute; right: .6in; bottom: .62in; background: #fff; border-radius: 12px; padding: .1in .1in .06in;
-        width: 1.75in; text-align: center; color: var(--ink); }
-  .qr img { width: 1.55in; height: 1.55in; display: block; }
-  .qr div { font: 700 9.5pt Inter; letter-spacing: .06em; text-transform: uppercase; margin-top: .03in; color: var(--felt); }
+/* playing-card glyph tiles */
+.deck { display: flex; gap: .08in; margin: .06in 0 .12in; }
+.cardg { width: .52in; height: .72in; border-radius: 8px; background: var(--well); display: grid; place-items: center;
+         font: 400 21pt "DejaVu Serif", serif; color: var(--ink); }
+.cardg.red { color: var(--accent); }
 
-  table.algos { width: 100%; border-collapse: collapse; font: 400 13pt/1.3 Inter; }
-  table.algos th { text-align: left; font: 600 10pt Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
-                   padding: 0 .1in .08in 0; border-bottom: 1.5px solid var(--ink); }
-  table.algos td { padding: .11in .12in .11in 0; border-bottom: 1px solid var(--rule); vertical-align: top; color: var(--muted); }
-  table.algos td.name { color: var(--ink); font-weight: 700; white-space: nowrap; font-size: 14pt; }
-  table.algos td.num { text-align: right; color: var(--ink); font-weight: 600; white-space: nowrap; }
+table.t { width: 100%; border-collapse: collapse; font: 400 12.5pt/1.35 "Geist"; }
+table.t th { text-align: left; font: 500 9.5pt "Geist"; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+             padding: 0 .12in .08in 0; border-bottom: 1px solid var(--ink); }
+table.t td { padding: .11in .12in .11in 0; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--body); }
+table.t td.nm { color: var(--title); font-weight: 500; white-space: nowrap; font-size: 13.5pt; }
+table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink); white-space: nowrap; }
+.swatch { display: inline-block; width: .34in; height: 0; border-top: 3px solid var(--ink); vertical-align: middle; margin-right: .1in; }
 
-  .check { display: flex; gap: .16in; align-items: flex-start; padding: .13in 0; border-bottom: 1px solid var(--rule); }
-  .check .tick { flex: none; width: .38in; height: .38in; border-radius: 50%; background: var(--felt); color: #fff;
-                 display: grid; place-items: center; font: 700 15pt "DejaVu Sans"; }
-  .check h3 { font: 700 15pt Inter; margin: 0 0 .03in; }
-  .check p { font: 400 13pt/1.35 Inter; color: var(--muted); margin: 0; }
-  .check .val { margin-left: auto; font: 700 17pt "Inter Display"; color: var(--felt); white-space: nowrap; padding-left: .2in; }
+.check { display: flex; gap: .16in; align-items: baseline; padding: .1in 0; border-bottom: 1px solid var(--hair); }
+.check .tick { flex: none; font: 500 13pt "Geist"; color: var(--accent); width: .2in; }
+.check h4 { font: 500 13pt/1.3 "Geist"; margin: 0; color: var(--title); }
+.check p { font-size: 11.5pt; margin: .02in 0 0; color: var(--muted); }
+.check .val { margin-left: auto; font: 400 13pt "Geist Mono"; color: var(--ink); white-space: nowrap; padding-left: .2in; }
 
-  .finding { display: flex; gap: .2in; padding: .14in 0; border-bottom: 1px solid var(--rule); align-items: flex-start; }
-  .finding .n { flex: none; font: 800 30pt/1 "Inter Display"; color: var(--gold); width: .45in; }
-  .finding h3 { font: 700 16pt Inter; margin: 0 0 .04in; }
-  .finding p { font: 400 13.5pt/1.38 Inter; color: var(--muted); margin: 0; }
-  .finding p b { color: var(--ink); }
-
-  .timeline { display: flex; flex-direction: column; gap: .12in; }
-  .tl { display: flex; gap: .16in; align-items: baseline; }
-  .tl .d { flex: none; width: 1.05in; font: 700 12pt Inter; color: var(--felt); }
-  .tl .w { font: 400 13.5pt/1.35 Inter; color: var(--ink); }
-  .tl.done .w { color: var(--muted); }
-  .tl.done .d::before { content: "✓ "; }
-  .refs { font: 400 9.5pt/1.4 Inter; color: var(--muted); }
+.finding { display: flex; gap: .16in; padding: .1in 0; border-top: 1px solid var(--hair); }
+.finding .k { flex: none; font: 400 11pt "Geist Mono"; color: var(--muted); width: .28in; padding-top: .03in; }
+.finding h4 { font: 500 13.5pt/1.3 "Geist"; margin: 0 0 .03in; color: var(--title); }
+.finding p { font-size: 12pt; margin: 0; }
+.caps { display: grid; grid-template-columns: 1fr 1fr; gap: .06in .4in; }
+.tl { display: flex; gap: .2in; padding: .09in 0; border-top: 1px solid var(--hair); }
+.tl .d { flex: none; width: 1in; font: 400 11pt "Geist Mono"; color: var(--muted); }
+.tl .w { font: 400 12.5pt/1.35 "Geist"; color: var(--ink); }
+.tl.done .w { color: var(--muted); }
+.tl.now .d, .tl.now .w { color: var(--accent); }
+.refs { font: 400 8.5pt/1.45 "Geist"; color: var(--muted); }
 </style>
 </head>
 <body>
 
 
-
-<!-- 01 TITLE -->
+<!-- 01 · TITLE -->
 <section class="tile t-title">
-  <div class="kicker"><span>CS 5100 Final Project · Poster</span><span class="num">01 / 12</span></div>
-  <h1>Teaching a computer to <span>bluff</span></h1>
-  <p class="sub">Approximating Nash equilibria in poker with counterfactual regret minimization (CFR) and its variants, built from scratch and tested on Kuhn poker and Leduc Hold'em.</p>
-  <div class="fan">
-    <div class="pc blk" style="left:0; top:.35in; transform: rotate(-14deg)"><span class="r">J</span><span class="s">♠</span></div>
-    <div class="pc red" style="left:.85in; top:.05in; transform: rotate(0deg)"><span class="r">Q</span><span class="s">♥</span></div>
-    <div class="pc blk" style="left:1.7in; top:.35in; transform: rotate(14deg)"><span class="r">K</span><span class="s">♠</span></div>
-  </div>
-  <div class="tstats">
-    <div><b>5</b><span>CFR algorithms<br>built from scratch</span></div>
-    <div><b>2</b><span>poker games<br>Kuhn &amp; Leduc</span></div>
-    <div><b>10⁻¹³</b><span>agreement with<br>DeepMind's OpenSpiel</span></div>
-    <div><b>131</b><span>automated<br>tests passing</span></div>
+  <div class="eyebrow"><span>CS 5100 · Final project poster</span><span class="idx">01 / 12</span></div>
+  <h1>Teaching a computer to <span class="serif">bluff</span></h1>
+  <p class="sub">Approximating Nash equilibria in poker with counterfactual regret minimization, built from scratch and tested on Kuhn poker, Leduc Hold'em and real Texas Hold'em.</p>
+  <div class="stats">
+    <div class="stat"><div class="label">Algorithms</div><div class="num">5</div><div class="cap">CFR variants, from scratch</div></div>
+    <div class="stat"><div class="label">Exploitability</div><div class="num">4.0×10⁻⁵</div><div class="cap">CFR+ on Leduc, from 2.37</div></div>
+    <div class="stat"><div class="label">vs OpenSpiel</div><div class="num">10⁻¹¹</div><div class="cap">agreement, step for step</div></div>
+    <div class="stat"><div class="label">Tests</div><div class="num">131</div><div class="cap">automated, all passing</div></div>
   </div>
   <div class="byline"><b>Aarav Jain</b><br>MS Artificial Intelligence · Khoury College of Computer Sciences<br>Instructor: Prof. Christopher Amato</div>
-  <div class="qr"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27280%27%20height%3D%27280%27%20class%3D%27segno%27%3E%3Cpath%20transform%3D%27scale%288%29%27%20class%3D%27qrline%27%20stroke%3D%27%2314202b%27%20d%3D%27M1%201.5h7m2%200h2m2%200h1m1%200h5m2%200h2m2%200h7m-33%201h1m5%200h1m1%200h1m1%200h1m1%200h1m1%200h2m2%200h2m3%200h1m2%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m2%200h3m2%200h2m7%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m2%200h9m1%200h3m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h3m1%200h1m1%200h2m2%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m4%200h1m1%200h1m1%200h3m1%200h5m2%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-24%201h2m1%200h4m1%200h3m1%200h2m-23%201h1m1%200h1m1%200h1m1%200h1m2%200h2m2%200h1m2%200h2m3%200h2m1%200h1m3%200h1m2%200h1m-27%201h1m1%200h2m1%200h1m1%200h3m1%200h2m2%200h2m2%200h4m-26%201h3m1%200h2m1%200h1m2%200h1m1%200h1m3%200h1m1%200h2m3%200h1m1%200h1m2%200h3m-33%201h6m4%200h1m1%200h7m2%200h4m1%200h1m1%200h1m3%200h1m-32%201h2m2%200h2m2%200h1m2%200h1m1%200h1m1%200h1m1%200h1m1%200h1m3%200h1m1%200h1m2%200h1m1%200h2m-32%201h1m2%200h2m1%200h2m1%200h1m1%200h1m1%200h7m2%200h2m1%200h1m5%200h1m-32%201h3m2%200h1m3%200h1m1%200h6m1%200h3m2%200h2m1%200h2m1%200h3m-31%201h1m1%200h1m4%200h2m2%200h1m2%200h2m2%200h2m1%200h1m2%200h1m4%200h1m-32%201h4m1%200h3m2%200h1m3%200h2m1%200h1m1%200h1m1%200h1m1%200h1m1%200h2m-25%201h4m3%200h1m1%200h6m3%200h2m2%200h4m3%200h2m-31%201h2m1%200h2m2%200h4m4%200h1m4%200h1m3%200h1m3%200h3m-33%201h1m1%200h2m1%200h1m2%200h2m1%200h2m3%200h1m2%200h1m1%200h3m2%200h3m2%200h2m-32%201h1m2%200h1m1%200h2m1%200h2m1%200h1m1%200h2m4%200h3m1%200h6m2%200h1m-32%201h1m1%200h3m4%200h1m4%200h1m1%200h1m1%200h1m1%200h2m1%200h3m2%200h4m-33%201h1m1%200h1m1%200h5m1%200h1m7%200h1m1%200h1m1%200h1m3%200h2m3%200h2m-32%201h4m2%200h3m1%200h1m1%200h1m1%200h1m1%200h3m1%200h2m3%200h2m-28%201h1m3%200h1m1%200h1m1%200h1m2%200h1m1%200h1m2%200h2m2%200h2m2%200h5m3%200h1m-25%201h1m1%200h5m2%200h1m2%200h2m1%200h2m3%200h2m2%200h1m-33%201h7m2%200h1m1%200h3m2%200h1m1%200h1m2%200h1m1%200h2m1%200h1m1%200h1m1%200h1m1%200h1m-33%201h1m5%200h1m3%200h4m1%200h4m1%200h3m1%200h1m3%200h1m3%200h1m-33%201h1m1%200h3m1%200h1m1%200h2m1%200h1m1%200h1m2%200h1m1%200h4m2%200h6m1%200h2m-33%201h1m1%200h3m1%200h1m2%200h1m3%200h7m2%200h2m4%200h1m3%200h1m-33%201h1m1%200h3m1%200h1m1%200h2m3%200h1m1%200h4m3%200h2m4%200h1m1%200h1m1%200h1m-33%201h1m5%200h1m2%200h1m1%200h1m1%200h1m2%200h4m1%200h2m1%200h1m1%200h1m1%200h1m2%200h1m-32%201h7m1%200h1m2%200h3m1%200h1m1%200h1m2%200h5m3%200h5%27%2F%3E%3C%2Fsvg%3E" alt="QR code"><div>Watch it learn · live</div></div>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">01 / 12 &nbsp;→</span></div>
+  <div class="qr"><img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27280%27%20height%3D%27280%27%20class%3D%27segno%27%3E%3Cpath%20transform%3D%27scale%288%29%27%20class%3D%27qrline%27%20stroke%3D%27%23171717%27%20d%3D%27M1%201.5h7m2%200h2m2%200h1m1%200h5m2%200h2m2%200h7m-33%201h1m5%200h1m1%200h1m1%200h1m1%200h1m1%200h2m2%200h2m3%200h1m2%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m2%200h3m2%200h2m7%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m2%200h9m1%200h3m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h3m1%200h1m1%200h2m2%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m4%200h1m1%200h1m1%200h3m1%200h5m2%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-24%201h2m1%200h4m1%200h3m1%200h2m-23%201h1m1%200h1m1%200h1m1%200h1m2%200h2m2%200h1m2%200h2m3%200h2m1%200h1m3%200h1m2%200h1m-27%201h1m1%200h2m1%200h1m1%200h3m1%200h2m2%200h2m2%200h4m-26%201h3m1%200h2m1%200h1m2%200h1m1%200h1m3%200h1m1%200h2m3%200h1m1%200h1m2%200h3m-33%201h6m4%200h1m1%200h7m2%200h4m1%200h1m1%200h1m3%200h1m-32%201h2m2%200h2m2%200h1m2%200h1m1%200h1m1%200h1m1%200h1m1%200h1m3%200h1m1%200h1m2%200h1m1%200h2m-32%201h1m2%200h2m1%200h2m1%200h1m1%200h1m1%200h7m2%200h2m1%200h1m5%200h1m-32%201h3m2%200h1m3%200h1m1%200h6m1%200h3m2%200h2m1%200h2m1%200h3m-31%201h1m1%200h1m4%200h2m2%200h1m2%200h2m2%200h2m1%200h1m2%200h1m4%200h1m-32%201h4m1%200h3m2%200h1m3%200h2m1%200h1m1%200h1m1%200h1m1%200h1m1%200h2m-25%201h4m3%200h1m1%200h6m3%200h2m2%200h4m3%200h2m-31%201h2m1%200h2m2%200h4m4%200h1m4%200h1m3%200h1m3%200h3m-33%201h1m1%200h2m1%200h1m2%200h2m1%200h2m3%200h1m2%200h1m1%200h3m2%200h3m2%200h2m-32%201h1m2%200h1m1%200h2m1%200h2m1%200h1m1%200h2m4%200h3m1%200h6m2%200h1m-32%201h1m1%200h3m4%200h1m4%200h1m1%200h1m1%200h1m1%200h2m1%200h3m2%200h4m-33%201h1m1%200h1m1%200h5m1%200h1m7%200h1m1%200h1m1%200h1m3%200h2m3%200h2m-32%201h4m2%200h3m1%200h1m1%200h1m1%200h1m1%200h3m1%200h2m3%200h2m-28%201h1m3%200h1m1%200h1m1%200h1m2%200h1m1%200h1m2%200h2m2%200h2m2%200h5m3%200h1m-25%201h1m1%200h5m2%200h1m2%200h2m1%200h2m3%200h2m2%200h1m-33%201h7m2%200h1m1%200h3m2%200h1m1%200h1m2%200h1m1%200h2m1%200h1m1%200h1m1%200h1m1%200h1m-33%201h1m5%200h1m3%200h4m1%200h4m1%200h3m1%200h1m3%200h1m3%200h1m-33%201h1m1%200h3m1%200h1m1%200h2m1%200h1m1%200h1m2%200h1m1%200h4m2%200h6m1%200h2m-33%201h1m1%200h3m1%200h1m2%200h1m3%200h7m2%200h2m4%200h1m3%200h1m-33%201h1m1%200h3m1%200h1m1%200h2m3%200h1m1%200h4m3%200h2m4%200h1m1%200h1m1%200h1m-33%201h1m5%200h1m2%200h1m1%200h1m1%200h1m2%200h4m1%200h2m1%200h1m1%200h1m1%200h1m2%200h1m-32%201h7m1%200h1m2%200h3m1%200h1m1%200h1m2%200h5m3%200h5%27%2F%3E%3C%2Fsvg%3E" alt="QR code to the live demo"><div class="label"><b>Scan:</b> watch it learn, live</div></div>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">01 / 12  →  the problem</span></div>
 </section>
 
-<!-- 02 PROBLEM -->
+<!-- 02 · PROBLEM -->
 <section class="tile">
-  <div class="kicker"><span>The problem</span><span class="num">02 / 12</span></div>
+  <div class="eyebrow"><span>The problem</span><span class="idx">02 / 12</span></div>
   <h2>You can't see their cards.</h2>
-  <p class="lede">In chess both players see the whole board, so minimax search works. In poker your best move depends on what you <b>believe</b> the opponent holds. The best strategy is <b>random on purpose</b>: bluff with weak hands, sometimes check strong ones. Minimax can't produce that.</p>
-  <div class="row grow" style="align-items:stretch">
-    <div class="col card" style="display:flex; gap:.25in; align-items:center">
-      <div class="mini" style="position:relative; width:1.5in; height:1.6in; flex:none">
-        <div class="pc red" style="position:absolute; left:0; top:.1in; transform:rotate(-6deg)"><span class="r">Q</span><span class="s">♥</span></div>
-        <div class="pc back" style="position:absolute; left:.45in; top:.05in; transform:rotate(7deg)"></div>
-      </div>
-      <div>
-        <div class="label">Kuhn poker · 1950</div>
-        <h3 style="font-size:17pt; margin:.04in 0 .06in">3 cards, 1 betting round</h3>
-        <p>J, Q, K. Each player gets one card; bet or pass. Small enough to solve on paper, so the exact answer is known: player 1's value is <b style="color:var(--ink)">−1/18</b> chips per hand.</p>
-        <div class="row" style="gap:.35in; margin-top:.14in">
-          <div><div class="big" style="font-size:28pt">12</div><div class="label">decision points</div></div>
-          <div><div class="big" style="font-size:28pt">58</div><div class="label">tree nodes</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="col card" style="display:flex; gap:.25in; align-items:center">
-      <div class="mini" style="position:relative; width:1.5in; height:1.6in; flex:none">
-        <div class="pc blk" style="position:absolute; left:0; top:.1in; transform:rotate(-6deg)"><span class="r">K</span><span class="s">♠</span></div>
-        <div class="pc red" style="position:absolute; left:.45in; top:.05in; transform:rotate(7deg)"><span class="r">J</span><span class="s">♥</span></div>
-      </div>
-      <div>
-        <div class="label">Leduc Hold'em · 2005</div>
-        <h3 style="font-size:17pt; margin:.04in 0 .06in">6 cards, 2 rounds, a shared card</h3>
-        <p>Two suits of J, Q, K. A public card is revealed between rounds; pairing it wins. Raises of 2, then 4. Too big to solve by hand: a real test for the algorithms.</p>
-        <div class="row" style="gap:.35in; margin-top:.14in">
-          <div><div class="big" style="font-size:28pt">288</div><div class="label">decision points</div></div>
-          <div><div class="big" style="font-size:28pt">9,457</div><div class="label">tree nodes</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="callout" style="margin-top:.2in"><b>Goal:</b> compute a strategy no opponent can beat in the long run (a Nash equilibrium), and compare which algorithm gets there fastest.</p>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">02 / 12 &nbsp;→</span></div>
-</section>
-
-<!-- 03 METRIC -->
-<section class="tile">
-  <div class="kicker"><span>The scoreboard</span><span class="num">03 / 12</span></div>
-  <h2>Exploitability: how much would a <em>perfect opponent</em> win?</h2>
-  <p class="lede">Give an all-knowing opponent your strategy and let them choose the best counter. The chips per hand they win is your <b>exploitability</b>. At <b>0</b> you are unbeatable: a Nash equilibrium.</p>
-  <div class="grow"><img class="fig" src="figs/exploit_scale.svg" alt=""></div>
-  <div class="row" style="margin-top:.12in; align-items:center">
-    <div class="col" style="font: 400 13.5pt/1.4 Inter; color: var(--muted)">
-      <span class="math">ε(σ) = ½ [ max<sub>σ′₁</sub> u₁(σ′₁, σ₂) + max<sub>σ′₂</sub> u₂(σ₁, σ′₂) ]</span><br>
-      Computed <b style="color:var(--ink)">exactly</b> with a best response over the full game tree. No sampling, so no noise in the score.
-    </div>
-  </div>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">03 / 12 &nbsp;→</span></div>
-</section>
-
-<!-- 04 CORE IDEA -->
-<section class="tile">
-  <div class="kicker"><span>The core idea</span><span class="num">04 / 12</span></div>
-  <h2>Learn from <em>regret</em>, not from wins.</h2>
-  <p class="lede">After every round, ask at each decision point: <b>"how much better would each action have done?"</b> Then play the actions you regret not playing, in proportion to that regret.</p>
-  <div class="row grow">
-    <div class="col card">
-      <div class="label">Worked example · Kuhn poker</div>
-      <h3 style="font-size:17pt; margin:.06in 0 .1in">You hold the J. Opponent bets.</h3>
-      <img src="figs/regret_example.svg" alt="" style="width:100%; height:3.05in; object-fit:contain; margin:.06in 0 .1in">
-      <p>The J loses every showdown, so calling costs 2 and folding costs 1. Folding builds up positive regret, and the strategy shifts to always fold.</p>
-    </div>
-    <div class="col" style="display:flex; flex-direction:column; gap:.2in">
-      <div class="card">
-        <div class="label">Regret matching</div>
-        <p style="margin-top:.08in; font-size:20pt; color:var(--ink)" class="math">σ<sup>T+1</sup>(a) = R<sup>+</sup>(a) / Σ<sub>b</sub> R<sup>+</sup>(b)</p>
-        <p>R⁺ = positive part of the regret summed over all rounds so far.</p>
-      </div>
-      <div class="card">
-        <div class="label">Why "counterfactual"?</div>
-        <p style="margin-top:.06in">Each regret is weighted by how likely the <b style="color:var(--ink)">cards and the opponent</b> were to lead here: "what if I had played to reach this spot?" That lets every decision point learn on its own.</p>
-      </div>
-      <div class="card" style="background:var(--felt); border-color:var(--felt)">
-        <p style="color:#E7F2EE"><b style="color:var(--gold)">The guarantee.</b> In two-player zero-sum games the <b style="color:#fff">average</b> strategy converges to a Nash equilibrium; exploitability falls like 1/√T (Zinkevich et al., 2008).</p>
-      </div>
-    </div>
-  </div>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">04 / 12 &nbsp;→</span></div>
-</section>
-
-<!-- 05 ALGORITHMS -->
-<section class="tile">
-  <div class="kicker"><span>The algorithms</span><span class="num">05 / 12</span></div>
-  <h2>Five ways to minimize regret</h2>
-  <p class="lede">All implemented <b>from scratch</b> in Python and NumPy. No game-solving libraries, no LLMs. Same game engine, same scorer, same budget.</p>
-  <table class="algos">
-    <tr><th style="width:2.5in">Algorithm</th><th>What one iteration does</th><th style="text-align:right; width:1.55in">Nodes / iteration<br>(Leduc)</th></tr>
-    <tr><td class="name"><span class="dot" style="background:var(--cfr)"></span>CFR</td><td>Walks the <b style="color:var(--ink)">whole</b> game tree, updates every regret. The original (2008).</td><td class="num">15,951</td></tr>
-    <tr><td class="name"><span class="dot" style="background:var(--cfrp)"></span>CFR+</td><td>Clips negative regret to 0, weights recent iterations more. Used to solve heads-up limit Texas Hold'em (2015).</td><td class="num">17,984</td></tr>
-    <tr><td class="name"><span class="dot" style="background:var(--dcfr)"></span>Discounted CFR</td><td>Gradually forgets early, bad iterations (α=1.5, β=0, γ=2). State of the art, 2019.</td><td class="num">17,957</td></tr>
-    <tr><td class="name"><span class="dot" style="background:var(--es)"></span>MCCFR · external</td><td><b style="color:var(--ink)">Samples</b> the cards and the opponent's moves, tries all of mine. Cheap, unbiased, noisy (2009).</td><td class="num">45</td></tr>
-    <tr><td class="name"><span class="dot" style="background:var(--os)"></span>MCCFR · outcome</td><td>Samples <b style="color:var(--ink)">one</b> whole hand; importance weights keep it unbiased. Cheapest, noisiest.</td><td class="num">16</td></tr>
-  </table>
-  <p class="callout" style="margin-top:auto"><b>The trade-off:</b> full traversal gives precise but expensive steps; sampling gives cheap but noisy ones. Which wins for a fixed amount of compute?</p>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">05 / 12 &nbsp;→</span></div>
-</section>
-
-<!-- 06 BASELINES + VALIDATION -->
-<section class="tile">
-  <div class="kicker"><span>Baselines &amp; validation</span><span class="num">06 / 12</span></div>
-  <h2>Baselines, and why the numbers hold up</h2>
-  <div class="row grow" style="margin-top:.12in">
-    <div class="col" style="display:flex; flex-direction:column; gap:.16in">
-      <div class="card" style="border-top:6px solid var(--ql)">
-        <div class="label">Learning baseline (from class)</div>
-        <h3 style="font-size:18pt; margin:.05in 0 .07in"><span class="dot" style="background:var(--ql)"></span>Self-play Q-learning</h3>
-        <p>Two ε-greedy Q-learners play each other; each treats the other as part of the environment. The target keeps moving, so there's no guarantee of an unbeatable strategy.</p>
-        <p style="margin-top:.08in">Result: after 7 million hands on Leduc it is still 0.69 chips/hand exploitable, and its greedy strategy keeps flip-flopping.</p>
-      </div>
-      <div class="card">
-        <div class="label" style="margin-bottom:.08in">Four fixed opponents</div>
-        <p><b style="color:var(--ink)">Random</b> · uniform over legal moves<br>
-           <b style="color:var(--ink)">Always call</b> · never folds, never raises<br>
-           <b style="color:var(--ink)">Always raise</b> · bets whenever allowed<br>
-           <b style="color:var(--ink)">Rule-based</b> · raise strong, call medium, fold weak</p>
-      </div>
-    </div>
-    <div class="col" style="flex:1.1">
-      <div class="label" style="margin-bottom:.02in">Every number checked against a known answer</div>
-      
-      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">Kuhn poker's exact answer</h3><p style="font-size:11.5pt">Every CFR variant lands on the known value, within 0.0001.</p></div><div class="val" style="font-size:15pt">−1/18</div></div>
-      
-      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">Rules and scorer match OpenSpiel</h3><p style="font-size:11.5pt">Same moves, card odds and payoffs at all 9,457 nodes; same exploitability.</p></div><div class="val" style="font-size:15pt">≤10⁻¹⁰</div></div>
-      
-      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">Solvers match OpenSpiel step for step</h3><p style="font-size:11.5pt">CFR, CFR+ and DCFR give identical strategies every iteration.</p></div><div class="val" style="font-size:15pt">≤10⁻¹³</div></div>
-      
-      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">Randomness under control</h3><p style="font-size:11.5pt">Sampling methods: median and best-to-worst band over 5 seeds.</p></div><div class="val" style="font-size:15pt">5 seeds</div></div>
-      
-      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">Automated test suite</h3><p style="font-size:11.5pt">Rules, scorer, every solver and every baseline, rerun on each change.</p></div><div class="val" style="font-size:15pt">131 ✓</div></div>
-      
-    </div>
-  </div>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">06 / 12 &nbsp;→</span></div>
-</section>
-
-<!-- 08 HERO RESULT -->
-<section class="tile">
-  <div class="kicker"><span>Result 1 · Leduc Hold'em</span><span class="num">07 / 12</span></div>
-  <h2>CFR+ ends 115× less exploitable than vanilla CFR</h2>
-  <p class="lede">Every algorithm gets the same compute: 5×10⁷ game-tree nodes. Bands span 5 random seeds. Lower is better; both axes are logarithmic, so each gridline is 10×.</p>
-  <div class="grow"><img class="fig" src="figs/leduc_convergence.svg" alt=""></div>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">07 / 12 &nbsp;→</span></div>
-</section>
-
-<!-- 09 BLUFF -->
-<section class="tile">
-  <div class="kicker"><span>Result 2 · Kuhn poker</span><span class="num">08 / 12</span></div>
-  <h2>It <em>discovers</em> bluffing on its own.</h2>
-  <p class="lede">Vanilla CFR, self-play only. With the worst card, the Jack, player 1 learns to bet 20% of the time: a bluff. With the King it bets 61%, 3.0× the bluff rate. Game theory says exactly 3×.</p>
-  <div class="grow"><img class="fig" src="figs/kuhn_bluff.svg" alt=""></div>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">08 / 12 &nbsp;→</span></div>
-</section>
-
-<!-- 10 HEAD TO HEAD -->
-<section class="tile">
-  <div class="kicker"><span>Result 3 · Head-to-head</span><span class="num">09 / 12</span></div>
-  <h2>The Nash strategy never loses on average</h2>
-  <p class="lede">Exact chips per hand for the row strategy against the column strategy, averaged over both seats. Green = row wins. Right: how exploitable each strategy is.</p>
-  <div class="grow"><img class="fig" src="figs/headtohead.svg" alt=""></div>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">09 / 12 &nbsp;→</span></div>
-</section>
-
-<!-- 11 ANALYSIS -->
-<section class="tile">
-  <div class="kicker"><span>Analysis</span><span class="num">10 / 12</span></div>
-  <h2>Why the curves look like that</h2>
-  <div class="row grow" style="margin-top:.08in">
-    <div class="col" style="flex:1.25">
-      
-      <div class="finding"><div class="n">1</div><div><h3>Smarter weighting wins on small games</h3><p>CFR+ (4.0×10⁻⁵) and Discounted CFR (1.9×10⁻⁵) leave vanilla CFR (4.6×10⁻³) far behind on the same budget: dropping negative regret and early iterations speeds convergence from roughly 1/√T to nearly 1/T.</p></div></div>
-      
-      <div class="finding"><div class="n">2</div><div><h3>Sampling is cheap but hits a noise floor</h3><p>At 10⁶ nodes, external-sampling MCCFR is ahead of vanilla CFR (<b>0.084</b> vs 0.121). Its noise then slows it down, ending at 0.012. Outcome sampling pays for even higher variance: 0.069.</p></div></div>
-      
-      <div class="finding"><div class="n">3</div><div><h3>Q-learning chases its own tail</h3><p>Its average strategy stalls at <b>0.69</b> and its latest strategy jumps around (1.78 at the end). A moving opponent breaks the MDP assumption, and a greedy policy can't bluff at a precise frequency.</p></div></div>
-      
-      <div class="finding"><div class="n">4</div><div><h3>Average, not latest</h3><p>Even CFR's latest strategy stays exploitable (0.691); the guarantee is for the <b>average</b> (4.6×10⁻³). That's exactly how a no-regret learner behaves.</p></div></div>
-      
-    </div>
-    <div class="col" style="display:flex; flex-direction:column">
-      <div class="label" style="margin-bottom:.06in">Latest vs average strategy · Leduc</div>
-      <div class="grow"><img class="fig" src="figs/average_vs_current.svg" alt=""></div>
-    </div>
-  </div>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">10 / 12 &nbsp;→</span></div>
-</section>
-
-<!-- 11 TEXAS HOLD'EM -->
-<section class="tile">
-  <div class="kicker"><span>Bonus · real Texas Hold'em</span><span class="num">11 / 12</span></div>
-  <h2>Real Texas Hold'em: the <em>push-or-fold</em> endgame</h2>
-  <p class="lede">Two experiments on the real 52-card game: an exact solve of the push-or-fold endgame, and limit Hold'em through the flop with hand-strength abstraction. Results are being computed now.</p>
-  <div class="grow"><img class="fig" src="figs/pushfold_chart.svg" alt=""></div>
-  <p class="callout" style="margin-top:.1in"><b>In progress:</b> this tile fills in automatically when the Hold'em runs finish.</p>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">11 / 12 &nbsp;→</span></div>
-</section>
-
-<!-- 12 PLAN -->
-<section class="tile">
-  <div class="kicker"><span>Takeaways &amp; next steps</span><span class="num">12 / 12</span></div>
-  <h2>What I learned, and what's left</h2>
+  <p class="lede">In chess both players see the whole board, so minimax works. In poker your best move depends on what you <b>believe</b> the opponent holds, and the best strategy is <b>random on purpose</b>: bluff with weak hands at a precise rate. We need a strategy no opponent can beat in the long run, a <b>Nash equilibrium</b>.</p>
   <div class="row grow" style="margin-top:.1in">
     <div class="col">
-      
-      <p class="callout" style="margin:0 0 .17in"><b>Regret beats reward</b> when you can't see the cards: CFR converges to an unbeatable strategy; self-play Q-learning does not.</p>
-      
-      <p class="callout" style="margin:0 0 .17in"><b>CFR+ is the practical winner</b> at this scale: 4.0×10⁻⁵ chips/hand exploitable on Leduc, starting from 2.37 for random play.</p>
-      
-      <p class="callout" style="margin:0 0 .17in"><b>Bluffing emerges</b> from the math alone, at exactly the frequency game theory predicts.</p>
-      
-      <p class="callout" style="margin:0 0 .17in"><b>Validate the scorer first.</b> Matching OpenSpiel to 10⁻¹³ is what makes every curve trustworthy.</p>
-      
+      <div class="label">Kuhn poker · 1950 · the answer key</div>
+      <div class="deck"><div class="cardg">J</div><div class="cardg red">Q</div><div class="cardg">K</div></div>
+      <h3>3 cards, 1 betting round</h3>
+      <p>Each player gets one card; bet or pass; high card wins. Solved on paper, so the exact answer is known: player 1 is worth <b>−1/18</b> chips per hand.</p>
+      <div class="stats" style="margin-top:.16in">
+        <div class="stat"><div class="label">Decision points</div><div class="num">12</div></div>
+        <div class="stat"><div class="label">Tree nodes</div><div class="num">58</div></div>
+      </div>
     </div>
-    <div class="col card" style="flex:.95">
-      <div class="label" style="margin-bottom:.12in">Plan to finish · report due Dec 15</div>
-      <div class="timeline">
-        
-        <div class="tl done"><div class="d">Oct 26</div><div class="w">Proposal: problem, algorithms, references</div></div>
-        
-        <div class="tl done"><div class="d">Nov 27</div><div class="w">5 CFR variants + Q-learning + 4 baselines, validated against OpenSpiel</div></div>
-        
-        <div class="tl "><div class="d">Dec 3</div><div class="w">Poster session (this poster)</div></div>
-        
-        <div class="tl "><div class="d">Dec 4–8</div><div class="w">Scale-up: larger Leduc decks to measure how cost grows with game size</div></div>
-        
-        <div class="tl "><div class="d">Dec 8–11</div><div class="w">Ablations: CFR+ delay, MCCFR exploration ε, exploit-vs-safety trade-off</div></div>
-        
-        <div class="tl "><div class="d">Dec 15</div><div class="w">AAAI-format report with code link</div></div>
-        
+    <div class="vrule"></div>
+    <div class="col">
+      <div class="label">Leduc Hold'em · 2005 · the benchmark</div>
+      <div class="deck"><div class="cardg">J</div><div class="cardg red">J</div><div class="cardg">Q</div><div class="cardg red">Q</div><div class="cardg">K</div><div class="cardg red">K</div></div>
+      <h3>6 cards, 2 rounds, a shared card</h3>
+      <p>One private card, bet, flip a public card, bet again; pairing the board wins. Raises of 2, then 4. Too big to solve by hand: the real test.</p>
+      <div class="stats" style="margin-top:.16in">
+        <div class="stat"><div class="label">Decision points</div><div class="num">288</div><div class="cap">suits merged (OpenSpiel: 936)</div></div>
+        <div class="stat"><div class="label">Tree nodes</div><div class="num">9,457</div></div>
       </div>
     </div>
   </div>
-  <div class="refs" style="margin-top:.15in">
-    Zinkevich, Johanson, Bowling, Piccione. Regret minimization in games with incomplete information. NIPS 2008 · Lanctot, Waugh, Zinkevich, Bowling. Monte Carlo sampling for regret minimization in extensive games. NIPS 2009 · Tammelin. Solving large imperfect information games using CFR+. 2014 · Bowling et al. Heads-up limit hold'em poker is solved. Science 2015 · Brown &amp; Sandholm. Solving imperfect-information games via discounted regret minimization. AAAI 2019 · Kuhn 1950 · Southey et al. Bayes' bluff. UAI 2005 · Lanctot et al. OpenSpiel. 2019.
-  </div>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">12 / 12</span></div>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">02 / 12  →  how we score it</span></div>
 </section>
 
+<!-- 03 · SCOREBOARD + CORE IDEA -->
+<section class="tile">
+  <div class="eyebrow"><span>The scoreboard and the core idea</span><span class="idx">03 / 12</span></div>
+  <h2>Score by <span class="acc">exploitability</span>. Learn from regret.</h2>
+  <div class="row grow" style="margin-top:.06in">
+    <div class="col" style="flex:.85">
+      <div class="label">Exploitability</div>
+      <p style="margin-top:.06in">Give an all-knowing opponent your strategy and let them pick the best counter. The chips per hand they win is your <b>exploitability</b>; <b>0</b> means unbeatable.</p>
+      <p class="math" style="font-size:13pt; margin:.1in 0">ε(σ) = ½ [ max<sub>σ′₁</sub> u₁(σ′₁, σ₂) + max<sub>σ′₂</sub> u₂(σ₁, σ′₂) ]</p>
+      <p>Computed <b>exactly</b> over the whole game tree (zero-sum, both seats), so the score has no noise.</p>
+      <div class="stats hairtop" style="margin-top:.16in">
+        <div class="stat"><div class="label">Random play</div><div class="num">2.37</div><div class="cap">chips / hand on Leduc</div></div>
+        <div class="stat"><div class="label">CFR+</div><div class="num acc">4.0×10⁻⁵</div><div class="cap">same game, 5×10⁷ nodes</div></div>
+      </div>
+    </div>
+    <div class="vrule"></div>
+    <div class="col" style="flex:1.15">
+      <div class="label">Counterfactual regret minimization</div>
+      <p style="margin-top:.06in">At every decision point ask: <b>how much better would each action have done?</b> Then play actions in proportion to that regret.</p>
+      <div class="panel" style="margin:.06in 0 .1in">
+        <div class="label">Worked example · you hold the J, opponent bets</div>
+        <img src="figs/regret_example.svg" alt="" style="width:100%; height:2.35in; object-fit:contain; margin-top:.04in">
+      </div>
+      <p><span class="math" style="font-size:14pt">σ<sup>T+1</sup>(a) = R<sup>+</sup>(a) / Σ<sub>b</sub> R<sup>+</sup>(b)</span> &nbsp; Regrets are weighted by how likely <b>cards and opponent</b> were to lead here. The <b>average</b> strategy converges to a Nash equilibrium, with exploitability bounded by O(1/√T) (Zinkevich et al., NIPS 2007).</p>
+    </div>
+  </div>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">03 / 12  →  the algorithms</span></div>
+</section>
+
+<!-- 04 · ALGORITHMS -->
+<section class="tile">
+  <div class="eyebrow"><span>The algorithms</span><span class="idx">04 / 12</span></div>
+  <h2>Five ways to minimize regret</h2>
+  <p class="lede">All implemented <b>from scratch</b> in Python and NumPy: no game-solving libraries, no LLMs. Same game engine, same scorer, same compute budget. Full-traversal methods use <b>alternating updates</b>.</p>
+  <table class="t">
+    <tr><th style="width:2.7in">Algorithm</th><th>What one iteration does</th><th style="text-align:right; width:1.4in">Nodes / iter (Leduc)</th></tr>
+    <tr><td class="nm"><span class="swatch" style="border-color:var(--muted)"></span>CFR</td><td>Walks the <b>whole</b> tree and updates every regret. Zinkevich et al., 2007.</td><td class="num">15,951</td></tr>
+    <tr><td class="nm"><span class="swatch" style="border-color:var(--accent); border-top-width:4px"></span>CFR+</td><td>Clips regret at 0 and weights recent iterations more. Used to solve heads-up limit Hold'em (Tammelin et al., 2015).</td><td class="num">17,984</td></tr>
+    <tr><td class="nm"><span class="swatch"></span>Discounted CFR</td><td>Discounts early iterations (α=1.5, β=0, γ=2); best variant in Brown &amp; Sandholm's 2019 tests.</td><td class="num">17,957</td></tr>
+    <tr><td class="nm"><span class="swatch" style="border-top-style:dashed"></span>MCCFR · external</td><td><b>Samples</b> cards and the opponent's moves, explores all of mine. Unbiased, cheap, noisy (Lanctot et al., 2009).</td><td class="num">45</td></tr>
+    <tr><td class="nm"><span class="swatch" style="border-top-style:dashed; border-color:var(--muted)"></span>MCCFR · outcome</td><td>Samples <b>one</b> whole hand; importance weights keep it unbiased. Cheapest per step, noisiest.</td><td class="num">16</td></tr>
+  </table>
+  <div class="hairtop" style="margin-top:auto"><p style="font-size:14pt; color:var(--ink)"><b>The question:</b> precise but expensive steps (full traversal) or cheap but noisy ones (sampling)? Which wins for a fixed amount of compute?</p></div>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">04 / 12  →  baselines</span></div>
+</section>
+
+<!-- 05 · BASELINES + VALIDATION -->
+<section class="tile">
+  <div class="eyebrow"><span>Baselines and validation</span><span class="idx">05 / 12</span></div>
+  <h2>What we compare against, and why the numbers hold up</h2>
+  <div class="row grow" style="margin-top:.08in">
+    <div class="col" style="flex:.9">
+      <div class="label">Learning baseline</div>
+      <h3><span class="swatch" style="border-color:#a3a3a3; border-top-style:dotted; border-top-width:4px"></span>Self-play Q-learning</h3>
+      <p>Two ε-greedy Q-learners play each other, as in class; each treats the other as part of the environment, so the target keeps moving and nothing guarantees an unbeatable strategy.</p>
+      <p>Result: after 7 million hands on Leduc it is still 0.70 chips/hand exploitable, and its greedy strategy keeps changing.</p>
+      <div class="label hairtop" style="margin-top:.16in">Fixed opponents</div>
+      <p style="margin-top:.06in"><b>Random</b> · uniform over legal moves<br><b>Always call</b> · never folds, never raises<br><b>Always raise</b> · bets whenever allowed<br><b>Rule-based</b> · raise strong, call medium, fold weak</p>
+    </div>
+    <div class="vrule"></div>
+    <div class="col" style="flex:1.1">
+      <div class="label">Every number checked against a known answer</div>
+      
+      <div class="check"><div class="tick">✓</div><div><h4>Kuhn poker's exact answer</h4><p>Every CFR variant lands on the known game value, within 0.0001.</p></div><div class="val">−1/18</div></div>
+      
+      <div class="check"><div class="tick">✓</div><div><h4>Rules and scorer match OpenSpiel</h4><p>Same moves, card odds and payoffs at all 9,457 nodes; same exploitability.</p></div><div class="val">≤10⁻¹⁰</div></div>
+      
+      <div class="check"><div class="tick">✓</div><div><h4>Solvers match OpenSpiel step for step</h4><p>CFR, CFR+ and Discounted CFR give the same strategies, iteration by iteration.</p></div><div class="val">≤10⁻¹¹</div></div>
+      
+      <div class="check"><div class="tick">✓</div><div><h4>Randomness under control</h4><p>Sampling methods: median and best-to-worst band over 5 seeds.</p></div><div class="val">5 seeds</div></div>
+      
+      <div class="check"><div class="tick">✓</div><div><h4>Independent audit</h4><p>Headline numbers recomputed from scratch by a separate review of the code.</p></div><div class="val">re-run</div></div>
+      
+      <div class="check"><div class="tick">✓</div><div><h4>Automated test suite</h4><p>Rules, scorer, every solver and baseline, rerun on each change.</p></div><div class="val">131 ✓</div></div>
+      
+    </div>
+  </div>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">05 / 12  →  result 1</span></div>
+</section>
+
+<!-- 06 · RESULT 1 -->
+<section class="tile">
+  <div class="eyebrow"><span>Result 1 · Leduc Hold'em</span><span class="idx">06 / 12</span></div>
+  <h2>CFR+ and Discounted CFR finish <span class='acc'>115×</span> below vanilla CFR</h2>
+  <p class="lede">Same compute for everyone: 5×10⁷ game-tree nodes. Bands span 5 random seeds. Lower is better; both axes are logarithmic, so each gridline is 10×.</p>
+  <div class="grow"><img class="fig" src="figs/leduc_convergence.svg" alt=""></div>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">06 / 12  →  result 2</span></div>
+</section>
+
+<!-- 07 · RESULT 2 -->
+<section class="tile">
+  <div class="eyebrow"><span>Result 2 · Kuhn poker</span><span class="idx">07 / 12</span></div>
+  <h2>It <span class="acc">discovers bluffing</span> on its own.</h2>
+  <div class="stats" style="margin:.04in 0 .14in">
+    <div class="stat"><div class="label">J bets (bluff)</div><div class="num acc">20%</div></div>
+    <div class="stat"><div class="label">K bets (value)</div><div class="num">61%</div></div>
+    <div class="stat"><div class="label">Ratio K : J</div><div class="num">3.00</div><div class="cap">theory requires exactly 3</div></div>
+    <div class="stat"><div class="label">Game value</div><div class="num">−0.0556</div><div class="cap">theory: −1/18 = −0.0556</div></div>
+  </div>
+  <div class="grow"><img class="fig" src="figs/kuhn_bluff.svg" alt=""></div>
+  <p style="margin:.06in 0 0; color:var(--muted); font-size:11.5pt">Vanilla CFR, self-play only, 20,000 iterations. Any bluff rate α ≤ ⅓ is optimal; what game theory fixes is K = 3α and Q calls α + ⅓ (0.536 here).</p>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">07 / 12  →  result 3</span></div>
+</section>
+
+<!-- 08 · RESULT 3 -->
+<section class="tile">
+  <div class="eyebrow"><span>Result 3 · Head-to-head on Leduc</span><span class="idx">08 / 12</span></div>
+  <h2>No opponent beats CFR+ by more than <span class='acc'>0.00004</span> chips a hand</h2>
+  <div class="grow"><img class="fig" src="figs/headtohead.svg" alt=""></div>
+  <div class="row hairtop" style="margin-top:.06in; align-items:flex-start">
+    <div class="col" style="flex:1.1"><div class="label">Exploit vs safety · against the rule-based player</div>
+      <p style="margin-top:.05in">A strategy tailored to it wins more, but becomes very exploitable itself. Nash is the safe choice when you don't know your opponent.</p></div>
+    <div class="stats" style="gap:.28in">
+      <div class="stat"><div class="label">Nash wins</div><div class="num" style="font-size:28pt">+0.08</div></div>
+      <div class="stat"><div class="label">Exploiter wins</div><div class="num" style="font-size:28pt">+0.97</div></div>
+      <div class="stat"><div class="label">Its own exploitability</div><div class="num acc" style="font-size:28pt">2.18</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">08 / 12  →  analysis</span></div>
+</section>
+
+<!-- 09 · ANALYSIS I -->
+<section class="tile">
+  <div class="eyebrow"><span>Analysis I · rates and cost</span><span class="idx">09 / 12</span></div>
+  <h2>How fast, and at what cost?</h2>
+  <div class="grow"><img class="fig" src="figs/rates.svg" alt=""></div>
+  <div class="caps" style="margin-top:.04in">
+    
+    <div class="finding"><div class="k">a</div><div><h4>The bound is loose here</h4><p>Fitting T ≥ 100: CFR+ ∝ T<sup>−1.8</sup>, Discounted CFR ∝ T<sup>−1.7</sup>, vanilla CFR ∝ T<sup>−0.9</sup>. All share the same O(1/√T) worst−case guarantee.</p></div></div>
+    
+    <div class="finding"><div class="k">b</div><div><h4>Sampling leads early, then hits its rate</h4><p>Up to 10⁵ nodes external−sampling MCCFR is best (<b>0.346</b> vs 0.860–1.183). After that its noise holds it to ≈ nodes<sup>−0.54</sup>, the 1/√T sampling rate.</p></div></div>
+    
+    <div class="finding"><div class="k">c</div><div><h4>The wall clock agrees</h4><p>Pure Python costs 0.53 µs per node for full traversal and 0.97 µs for MCCFR, so the ranking in seconds matches the ranking in nodes.</p></div></div>
+    
+    <div class="finding"><div class="k">d</div><div><h4>Q-learning chases its own tail</h4><p>Its average strategy stalls at <b>0.70</b>. A moving opponent breaks the MDP assumption, and it has no no-regret guarantee to make its average converge.</p></div></div>
+    
+  </div>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">09 / 12  →  ablations</span></div>
+</section>
+
+<!-- 10 · ANALYSIS II -->
+<section class="tile">
+  <div class="eyebrow"><span>Analysis II · ablations</span><span class="idx">10 / 12</span></div>
+  <h2>What each design choice buys</h2>
+  <div class="grow"><img class="fig" src="figs/ablations.svg" alt=""></div>
+  <div class="caps" style="margin-top:.04in">
+    
+    <div class="finding"><div class="k">a</div><div><p><b>Alternating updates</b> end 2.6× lower than simultaneous ones (4.6×10⁻³ vs 0.012) on the same compute.</p></div></div>
+    
+    <div class="finding"><div class="k">b</div><div><p><b>Exploration matters for outcome sampling:</b> ε = 0.6 works best (0.089); ε = 0.1 is 3.4× worse.</p></div></div>
+    
+    <div class="finding"><div class="k">c</div><div><p><b>Average, not latest:</b> CFR's latest strategy is still 0.691 exploitable while its average reaches 4.6×10⁻³. CFR+'s latest (3.7×10⁻³) is usable on its own.</p></div></div>
+    
+    <div class="finding"><div class="k">d</div><div><p><b>Tuning:</b> CFR+ delay changes the result by at most 1.4×. Discounted CFR needs α &gt; 1: α = 1 is 10× worse than the default 1.5, while α = 3 is within 1.1×.</p></div></div>
+    
+  </div>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">10 / 12  →  Texas Hold'em</span></div>
+</section>
+
+<!-- 11 · TEXAS HOLD'EM -->
+<section class="tile">
+  <div class="eyebrow"><span>Scaling up · real Texas Hold'em</span><span class="idx">11 / 12</span></div>
+  <h2>Real Texas Hold'em, two ways</h2>
+  <p class="lede">An exact solve of the push-or-fold endgame, and heads-up limit Hold'em through the flop with hand-strength abstraction and Monte Carlo CFR. Results are being computed now.</p>
+  <div class="grow"><img class="fig" src="figs/holdem.svg" alt=""></div>
+  
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">11 / 12  →  takeaways</span></div>
+</section>
+
+<!-- 12 · TAKEAWAYS + PLAN -->
+<section class="tile">
+  <div class="eyebrow"><span>Takeaways and plan</span><span class="idx">12 / 12</span></div>
+  <h2>What I learned, and what's left</h2>
+  <div class="row grow" style="margin-top:.06in">
+    <div class="col" style="flex:1.1">
+      
+      <div class="finding"><div class="k">01</div><div><h4>Regret beats reward under hidden information</h4><p>CFR converges to an unbeatable strategy; self-play Q-learning stalls at 0.70.</p></div></div>
+      
+      <div class="finding"><div class="k">02</div><div><h4>Weighting matters most at this scale</h4><p>CFR+ (4.0×10⁻⁵) and Discounted CFR (1.9×10⁻⁵) beat vanilla CFR 115×. CFR+ needs no tuning and its latest strategy is also strong.</p></div></div>
+      
+      <div class="finding"><div class="k">03</div><div><h4>Bluffing falls out of the math</h4><p>Nobody programs it. CFR bluffs the J 20% of the time and bets the K 3.00× as often, the 3:1 ratio game theory requires.</p></div></div>
+      
+      <div class="finding"><div class="k">04</div><div><h4>Validate the scorer first</h4><p>Matching OpenSpiel to 10⁻¹¹ is what makes the CFR, CFR+ and Discounted CFR curves trustworthy.</p></div></div>
+      
+    </div>
+    <div class="vrule"></div>
+    <div class="col" style="flex:.9">
+      <div class="label" style="margin-bottom:.06in">Plan to finish · report due Dec 15</div>
+      
+      <div class="tl done"><div class="d">Oct 26</div><div class="w">Proposal: problem, algorithms, references</div></div>
+      
+      <div class="tl done"><div class="d">Nov 27</div><div class="w">5 CFR variants, Q-learning, 4 baselines, validated against OpenSpiel</div></div>
+      
+      <div class="tl done"><div class="d">Nov 28</div><div class="w">Ablations, convergence-rate analysis, Texas Hold'em experiments</div></div>
+      
+      <div class="tl now"><div class="d">Dec 3</div><div class="w">Poster session</div></div>
+      
+      <div class="tl "><div class="d">Dec 4–9</div><div class="w">Hold'em: finer abstractions, local-best-response exploitability bound</div></div>
+      
+      <div class="tl "><div class="d">Dec 9–12</div><div class="w">Scale-up study on larger decks; write-up of ablations</div></div>
+      
+      <div class="tl "><div class="d">Dec 15</div><div class="w">AAAI-format report with code link</div></div>
+      
+    </div>
+  </div>
+  <div class="refs hairtop" style="margin-top:.12in">
+    Zinkevich, Johanson, Bowling, Piccione. Regret minimization in games with incomplete information. NIPS 2007 · Lanctot, Waugh, Zinkevich, Bowling. Monte Carlo sampling for regret minimization in extensive games. NIPS 2009 · Tammelin. Solving large imperfect information games using CFR+. 2014 · Tammelin, Burch, Johanson, Bowling. Solving heads-up limit Texas hold'em. IJCAI 2015 · Bowling, Burch, Johanson, Tammelin. Heads-up limit hold'em poker is solved. Science 2015 · Brown &amp; Sandholm. Solving imperfect-information games via discounted regret minimization. AAAI 2019 · Kuhn 1950 · Southey et al. Bayes' bluff. UAI 2005 · Lanctot et al. OpenSpiel. 2019.
+  </div>
+  <div class="footer"><span>Teaching a computer to bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">12 / 12</span></div>
+</section>
 </body>
 </html>

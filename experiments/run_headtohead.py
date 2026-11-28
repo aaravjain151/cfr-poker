@@ -35,16 +35,39 @@ NAMES = {"cfr_plus": "CFR+", "cfr": "CFR", "mccfr_es": "MCCFR", "qlearning": "Q-
          "random": "Random"}
 
 
-def best_response_policy(game, opponent: TabularPolicy) -> TabularPolicy:
-    """A full strategy (both seats) that best-responds to ``opponent``."""
+def best_response_policy(game, opponent: TabularPolicy, fill: TabularPolicy) -> TabularPolicy:
+    """A full strategy (both seats) that best-responds to ``opponent``.
+
+    Infosets the opponent never lets us reach are filled from ``fill`` (the Nash
+    strategy), so the exploiter's own exploitability isn't inflated by arbitrary
+    off-path play.
+    """
     infosets = enumerate_infosets(game)
-    pol = TabularPolicy.uniform(game)
+    pol = TabularPolicy(game, {k: v.copy() for k, v in fill.probs.items()})
     for seat in (0, 1):
         _, actions = best_response(game, opponent, seat)
         for key, a in actions.items():
             legal = infosets[key].actions
             pol.probs[key] = np.array([1.0 if x == a else 0.0 for x in legal])
     return pol
+
+
+def median_seed(game: str, solver: str) -> int:
+    """Seed whose final exploitability is the median across seeds in the
+    convergence runs, so head-to-head numbers match the convergence plot."""
+    import csv
+    finals = {}
+    for path in (ROOT / "experiments" / "results").glob(f"convergence_{game}*.csv"):
+        with open(path) as fh:
+            for r in csv.DictReader(fh):
+                if r["solver"] == solver:
+                    seed, n = int(r["seed"]), int(r["nodes"])
+                    if seed not in finals or n > finals[seed][0]:
+                        finals[seed] = (n, float(r["expl_avg"]))
+    if not finals:
+        return 0
+    ranked = sorted(finals, key=lambda k: finals[k][1])
+    return ranked[len(ranked) // 2]
 
 
 def main() -> None:
@@ -57,11 +80,12 @@ def main() -> None:
     expl: dict[str, float] = {}
     trained = {}
     for s in TRAIN:
-        solver = get_solver(s)(game, seed=0)
+        seed = median_seed(args.game, s)
+        solver = get_solver(s)(game, seed=seed)
         while solver.nodes_touched < BUDGET:
             solver.iterate()
         policies[NAMES[s]] = solver.average_policy()
-        trained[s] = {"iterations": solver.iterations, "nodes": solver.nodes_touched}
+        trained[s] = {"iterations": solver.iterations, "nodes": solver.nodes_touched, "seed": seed}
         print(f"trained {s}: {solver.iterations} iterations, {solver.nodes_touched:.2e} nodes", flush=True)
     for b in ["rule_based", "always_raise", "always_call", "random"]:
         policies[NAMES[b]] = BASELINES[b](game)
@@ -73,7 +97,7 @@ def main() -> None:
     exploit = []
     nash = policies["CFR+"]
     for b in ["Rule-based", "Always raise", "Always call", "Random", "Q-learning"]:
-        br = best_response_policy(game, policies[b])
+        br = best_response_policy(game, policies[b], nash)
         exploit.append({
             "opponent": b,
             "nash_wins": float(matrix[names.index("CFR+")][names.index(b)]),

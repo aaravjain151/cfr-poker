@@ -21,8 +21,6 @@ Infoset arrays (indexed by infoset id):
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from functools import lru_cache
-
 from .games.base import CHANCE, TERMINAL, Game
 
 
@@ -87,11 +85,18 @@ def _build(game: Game) -> GameTree:
     return tree
 
 
-@lru_cache(maxsize=None)
-def _cached(game_cls: type) -> GameTree:
-    return _build(game_cls())
+_TREES: dict[tuple, GameTree] = {}
 
 
 def compile_tree(game: Game) -> GameTree:
-    """Return the (cached) compiled tree for ``game``."""
-    return _cached(type(game))
+    """Return the (cached) compiled tree for ``game``.
+
+    Trees are cached per game class plus the game's optional ``cache_key``
+    attribute, which games with constructor parameters (e.g. the push/fold stack
+    size) must set so that differently parameterized instances never share a tree.
+    """
+    key = (type(game), getattr(game, "cache_key", None))
+    tree = _TREES.get(key)
+    if tree is None:
+        tree = _TREES[key] = _build(game)
+    return tree

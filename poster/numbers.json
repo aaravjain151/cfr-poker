@@ -10,6 +10,7 @@
  "bluff": {
   "j": 0.20260439010245246,
   "k": 0.6082574994745003,
+  "q_call": 0.5362712046922805,
   "ratio": 3.002193087558064,
   "expl": 7.213354484505996e-05,
   "value": -0.05555955975481369,
@@ -18,8 +19,8 @@
  "exploitability": {
   "CFR+": 3.9702822878531774e-05,
   "CFR": 0.004584077563799541,
-  "MCCFR": 0.013299274701914714,
-  "Q-learning": 0.6911526489031261,
+  "MCCFR": 0.011532744270156617,
+  "Q-learning": 0.6968843912293788,
   "Rule-based": 0.9666666666666668,
   "Always raise": 2.3666666666666663,
   "Always call": 1.4666666666666668,
@@ -30,21 +31,21 @@
    "opponent": "Rule-based",
    "nash_wins": 0.08215130583292948,
    "best_response_wins": 0.9666666666666668,
-   "best_response_exploitability": 2.8361111111111112,
+   "best_response_exploitability": 2.1839401155052727,
    "nash_exploitability": 3.9702822878531774e-05
   },
   {
    "opponent": "Always raise",
    "nash_wins": 0.3346372122067244,
    "best_response_wins": 2.3666666666666663,
-   "best_response_exploitability": 2.09375,
+   "best_response_exploitability": 1.0834940930850254,
    "nash_exploitability": 3.9702822878531774e-05
   },
   {
    "opponent": "Always call",
    "nash_wins": 0.6330572788513392,
    "best_response_wins": 1.4666666666666668,
-   "best_response_exploitability": 2.2935185185185185,
+   "best_response_exploitability": 1.3515086195325596,
    "nash_exploitability": 3.9702822878531774e-05
   },
   {
@@ -56,9 +57,9 @@
   },
   {
    "opponent": "Q-learning",
-   "nash_wins": 0.1803621047365342,
-   "best_response_wins": 0.6911526489031261,
-   "best_response_exploitability": 2.433333333333333,
+   "nash_wins": 0.18464300944409917,
+   "best_response_wins": 0.6968843912293788,
+   "best_response_exploitability": 2.7,
    "nash_exploitability": 3.9702822878531774e-05
   }
  ],
@@ -70,8 +71,51 @@
   "mccfr_os": -0.05547557747885967,
   "qlearning": -0.0445134448335211
  },
- "es_early": 0.08431787832904769,
- "cfr_early": 0.12133612571941382,
+ "slopes": {
+  "cfr_plus": -1.8154462726248097,
+  "dcfr": -1.6567580350838123,
+  "cfr": -0.8664723463422551,
+  "mccfr_es_nodes": -0.5383063475779389
+ },
+ "at_1e5_nodes": {
+  "mccfr_es": 0.3463467337242371,
+  "cfr": 0.9617541410503101,
+  "cfr_plus": 0.8598451188439121,
+  "dcfr": 1.1829993845231703
+ },
+ "us_per_node": {
+  "cfr": 0.5227697007229755,
+  "cfr_plus": 0.5339460924032541,
+  "dcfr": 0.5627112259110982,
+  "mccfr_es": 0.9714190091526107,
+  "mccfr_os": 0.862062,
+  "qlearning": 1.0488110923646394
+ },
+ "ablations": {
+  "cfr_alternating": 0.004584077563799541,
+  "cfr_simultaneous": 0.011795458456458963,
+  "os_eps": {
+   "0.1": 0.3054579512562815,
+   "0.3": 0.1962161038793752,
+   "0.6": 0.08935030700996915,
+   "0.9": 0.23416748072538054
+  },
+  "os_eps_best": 0.6,
+  "cfr_plus_latest": 0.0037422820134983548,
+  "cfr_plus_average": 3.9702822878531774e-05,
+  "cfr_latest": 0.6907511390916967,
+  "cfr_average": 0.004584077563799541,
+  "qlearning_latest": 1.7833333333333332,
+  "qlearning_average": 0.6911526489031261,
+  "hyper": {
+   "CFR+ d = 0": 0.0001915449432618177,
+   "CFR+ d = 50": 0.00017868183670471938,
+   "CFR+ d = 200": 0.00014112353156192636,
+   "DCFR \u03b1 = 1.0": 0.0013456520823607598,
+   "DCFR \u03b1 = 1.5": 0.00012955123388067036,
+   "DCFR \u03b1 = 3.0": 0.00014617713581459302
+  }
+ },
  "cost": {
   "cfr": "15,951",
   "cfr_plus": "17,984",
@@ -79,5 +123,6 @@
   "mccfr_es": "45",
   "mccfr_os": "16",
   "qlearning": "750"
- }
+ },
+ "holdem": null
 }

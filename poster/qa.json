@@ -1,15 +1,15 @@
 [
  {
   "q": "Why does the average strategy converge but not the current one?",
-  "a": "CFR is a no-regret learner. The theorem says the AVERAGE regret goes to zero, and in two-player zero-sum games average regret ε means the average strategy is a 2ε-Nash equilibrium. The current strategy can keep cycling, like players chasing each other in rock-paper-scissors. Tile 10 shows it: CFR's latest strategy stays at 0.691 while its average reaches 4.6×10⁻³."
+  "a": "CFR is a no-regret learner. The theorem says the AVERAGE regret goes to zero, and in two-player zero-sum games average regret ε means the average strategy is a 2ε-Nash equilibrium. The current strategy can keep cycling, like players chasing each other in rock-paper-scissors. Tile 10, panel c shows it: CFR's latest strategy stays at 0.691 while its average reaches 4.6×10⁻³."
  },
  {
   "q": "Why does Q-learning fail here when it works for MDPs?",
-  "a": "Q-learning assumes a stationary environment. In self-play the opponent IS the environment, and it keeps changing, so the target moves. Its greedy policy is also deterministic, but poker equilibria are mixed: you must bluff with some probability. So it ends up cycling between counter-strategies. It plateaus at 0.69 chips/hand exploitable on Leduc, versus 4.0×10⁻⁵ for CFR+."
+  "a": "Q-learning assumes a stationary environment. In self-play the opponent IS the environment, and it keeps changing, so the target moves. Its greedy policy is also deterministic, but poker equilibria are mixed: you must bluff with some probability. So it ends up cycling between counter-strategies. It plateaus at 0.70 chips/hand exploitable on Leduc, versus 4.0×10⁻⁵ for CFR+."
  },
  {
   "q": "Why exploitability instead of win rate?",
-  "a": "Win rate depends on who you play. Beating a random player says little. Exploitability is the worst case against the strongest possible opponent, it doesn't depend on any opponent, and I compute it exactly, so there's no sampling noise. Win rates are on tile 9 as a second view."
+  "a": "Win rate depends on who you play. Beating a random player says little. Exploitability is the worst case against the strongest possible opponent, it doesn't depend on any opponent, and I compute it exactly, so there's no sampling noise. Win rates are on tile 8 as a second view."
  },
  {
   "q": "How do you compute the best response exactly?",
@@ -21,7 +21,7 @@
  },
  {
   "q": "Why is CFR+ so much faster than vanilla CFR?",
-  "a": "Two changes. Clipping regrets at zero means an action that becomes good is played again right away, instead of waiting for a big negative regret to climb back. And linear averaging down-weights the bad early iterations. In theory it has the same bound, but empirically it's close to 1/T instead of 1/√T. Here: at the same budget CFR+ reaches 4.0×10⁻⁵ vs 4.6×10⁻³ for vanilla CFR."
+  "a": "Two changes. Clipping regrets at zero means an action that becomes good is played again right away, instead of waiting for a big negative regret to climb back. And linear averaging down-weights the bad early iterations. In theory it has the same O(1/√T) worst-case bound as CFR; the bound is just loose in practice: measured on Leduc, CFR+ falls like T to the minus 1.8 while vanilla CFR falls like T to the minus 0.9."
  },
  {
   "q": "Why measure compute in nodes touched?",
@@ -29,7 +29,7 @@
  },
  {
   "q": "Monte Carlo CFR is supposed to be faster. Why didn't it win?",
-  "a": "Sampling helps when the tree is too big to walk often. Leduc has about 9,500 nodes, so a full walk is cheap and exact. MCCFR wins early in the budget (at 10⁶ nodes it is at 0.084 while CFR is at 0.121 and CFR+ at 0.022), but its noise floor makes it lose late. In games with billions of nodes the balance flips. That's why Libratus and Pluribus used sampling."
+  "a": "Sampling helps when the tree is too big to walk often. Leduc has about 9,500 nodes, so a full walk is cheap and exact. MCCFR wins early in the budget (up to 10⁵ nodes it is the best method, 0.346 versus 0.860 or worse for full traversal), but its sampling noise limits it to about the 1/√T rate after that. In games with billions of nodes the balance flips. That's why Libratus and Pluribus used sampling."
  },
  {
   "q": "Would this work for real Texas Hold'em?",
@@ -37,7 +37,7 @@
  },
  {
   "q": "What about more than two players, or general-sum games?",
-  "a": "The guarantee breaks. With more than two players, CFR's average converges to a coarse correlated equilibrium, not necessarily a Nash equilibrium, and a Nash equilibrium no longer guarantees you won't lose. Pluribus used it for six-player poker anyway and it worked well in practice. Three-player Kuhn would be a nice extension to test exactly that."
+  "a": "The guarantee breaks. With more than two players, what converges is the empirical distribution of joint play across iterations, to a coarse correlated equilibrium, not necessarily a Nash equilibrium, and even a Nash equilibrium no longer guarantees you won't lose. Pluribus used it for six-player poker anyway and it worked well in practice. Three-player Kuhn would be a nice extension to test exactly that."
  },
  {
   "q": "Why does Kuhn have a whole family of equilibria?",
@@ -45,7 +45,7 @@
  },
  {
   "q": "You merged suits in Leduc. Does that change anything?",
-  "a": "Suits never matter strategically in Leduc, so merging them halves the table size without changing the game. I verified that CFR, CFR+ and DCFR produce exactly the same iterates as OpenSpiel's unmerged version, to 10^-15. The sampling methods actually learn about twice as fast per iteration, because each sample updates a merged entry."
+  "a": "Suits never matter strategically in Leduc, so merging them shrinks the table 3.25 times (288 decision points instead of OpenSpiel's 936) without changing the game. I verified that CFR, CFR+ and DCFR produce the same iterates as OpenSpiel's unmerged version, to about 10^-11. The sampling methods actually learn about twice as fast per iteration, because each sample updates a merged entry."
  },
  {
   "q": "How did you make sure the sampling results aren't luck?",
