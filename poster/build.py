@@ -43,8 +43,8 @@ def at_nodes(runs, budget, key="expl_avg"):
     return float(np.median(vals))
 
 
-def placeholder_figure(name: str, line1: str, line2: str) -> None:
-    fig, ax = S.new_figure(10.2, 4.6, scale=1.25)
+def placeholder_figure(name: str, line1: str, line2: str, dark: bool = False) -> None:
+    fig, ax = S.new_figure(10.2, 4.6, scale=1.25, dark=dark)
     ax.axis("off")
     ax.text(0.5, 0.56, line1, ha="center", va="center", fontsize=24, color=S.MUTED, transform=ax.transAxes)
     ax.text(0.5, 0.4, line2, ha="center", va="center", fontsize=15, color=S.MUTED, transform=ax.transAxes)
@@ -57,7 +57,7 @@ def holdem_context() -> dict:
     if p.exists():
         return json.loads(p.read_text())
     placeholder_figure("holdem", "Texas Hold'em results in progress",
-                       "exact push/fold chart (169 hands) + limit Hold'em through the flop")
+                       "exact push/fold chart (169 hands) + limit Hold'em through the flop", dark=True)
     return {"title": "Real Texas Hold'em, two ways",
             "lede": "An exact solve of the push-or-fold endgame, and heads-up limit Hold'em through the flop with "
                     "hand-strength abstraction and Monte Carlo CFR. Results are being computed now.",
@@ -73,6 +73,8 @@ def main() -> None:
     # ---- figures (each returns the numbers it plotted)
     F.regret_example()
     finals = F.leduc_convergence()
+    F.leduc_convergence(dark=True)
+    F.algo_trees()
     bluff = F.kuhn_bluff("cfr")
     h = F.headtohead("leduc")
     slopes = F.rates()
@@ -119,7 +121,8 @@ def main() -> None:
              "text": "Rules, scorer, every solver and baseline, rerun on each change."},
         ],
         "hero": {
-            "title": f"CFR+ and Discounted CFR finish <span class='acc'>{ratio_vs_cfr:,.0f}×</span> below vanilla CFR",
+            "big": f"{ratio_vs_cfr:,.0f}×",
+            "title": "lower exploitability than vanilla CFR, from CFR+ and Discounted CFR",
             "lede": (f"Same compute for everyone: {budget / 1e7:.0f}×10⁷ game-tree nodes. Bands span 5 random seeds. "
                      f"Lower is better; both axes are logarithmic, so each gridline is 10×."),
         },
@@ -127,11 +130,15 @@ def main() -> None:
                   "value": f"{bluff['value']:.4f}".replace("-", "−"), "q_call": f"{bluff['q_call']:.3f}",
                   "iters": f"{bluff['iters']:,}"},
         "h2h": {
-            "title": f"No opponent beats CFR+ by more than <span class='acc'>{ex['CFR+']:.5f}</span> chips a hand",
+            "big": f"{ex['CFR+']:.5f}".rstrip("0"),
+            "title": "chips a hand: the most any opponent can win against CFR+",
             "nash": f"+{ev['Rule-based']['nash_wins']:.2f}",
             "br": f"+{ev['Rule-based']['best_response_wins']:.2f}",
             "br_expl": f"{ev['Rule-based']['best_response_exploitability']:.2f}",
         },
+        "rates_big": f"{slopes['cfr_plus']:.1f}".replace("-", "−"),
+        "rates_lede": (f"CFR+'s measured log-log slope on Leduc, against −0.5 for the worst-case bound. "
+                       f"Discounted CFR {slopes['dcfr']:.1f}, vanilla CFR {slopes['cfr']:.1f}.").replace("-", "−"),
         "rates_findings": [
             {"k": "a", "title": "The bound is loose here",
              "text": f"Fitting T ≥ 100: CFR+ ∝ T<sup>{slopes['cfr_plus']:.1f}</sup>, Discounted CFR ∝ "
@@ -173,8 +180,12 @@ def main() -> None:
         "holdem": holdem_context(),
     }
 
+    ctx["ab_big"], ctx["ab_lede"] = "4", "ablations on Leduc, each at a fixed compute budget."
     if ab:
         alt, sim = ab["cfr_alternating"], ab["cfr_simultaneous"]
+        ctx["ab_big"] = f"{sim / alt:.1f}×"
+        ctx["ab_lede"] = ("lower exploitability from alternating updates alone. Four ablations on Leduc, "
+                          "each at a fixed compute budget.")
         eps = {float(k): v for k, v in ab["os_eps"].items()}
         best = ab["os_eps_best"]
         worst_e = max(eps, key=eps.get)

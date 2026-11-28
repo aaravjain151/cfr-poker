@@ -153,9 +153,9 @@ def regret_example() -> None:
 
 
 # ---------------------------------------------------------------- tile 6
-def leduc_convergence(uniform: float = 2.373611111111111) -> dict:
+def leduc_convergence(uniform: float = 2.373611111111111, dark: bool = False) -> dict:
     data = load_convergence("leduc")
-    fig, ax = S.new_figure(10.2, 5.3, scale=SCALE)
+    fig, ax = S.new_figure(10.2, 5.3, scale=SCALE, dark=dark)
     labels, finals = [], {}
     for s in ORDER:
         if s not in data:
@@ -175,8 +175,17 @@ def leduc_convergence(uniform: float = 2.373611111111111) -> dict:
     ax.set_ylabel("exploitability (chips / hand)")
     ax.set_ylim(top=uniform * 1.7)
     direct_labels(ax, labels, fontsize=14)
+    # annotation marks
+    xe = band(data["cfr_plus"])[0][-1]
+    ratio = finals["cfr"] / max(finals["cfr_plus"], finals["dcfr"])
+    S.note(ax, 140, 1.1e-4, f"{ratio:,.0f}× lower than vanilla CFR,\nsame compute", size=19, va="center")
+    S.arrow(ax, (2.2e4, 1.1e-4), (xe * 0.82, finals["cfr_plus"] * 1.05), rad=0.25)
+    xs, ms, _, _ = band(data["mccfr_es"])
+    i = int(np.argmin(np.abs(np.log(xs) - np.log(3e4))))
+    S.note(ax, 140, 0.035, "sampling leads early", size=17)
+    S.arrow(ax, (1.6e3, 0.045), (xs[i] * 0.95, ms[i] * 0.8), rad=-0.3)
     fig.get_layout_engine().set(rect=(0, 0, 0.78, 1))
-    save(fig, "leduc_convergence")
+    save(fig, "leduc_convergence_dark" if dark else "leduc_convergence")
     return finals
 
 
@@ -194,13 +203,16 @@ def kuhn_bluff(solver: str = "cfr") -> dict:
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.2, 5.0), constrained_layout=True,
                                  gridspec_kw={"width_ratios": [1.6, 1]})
     a1.axhspan(0, 1 / 3, color=S.WELL, lw=0, zorder=0)
-    a1.text(it[-1], 1 / 3 - 0.025, "any bluff rate from 0 to ⅓ is optimal", color=S.MUTED,
-            fontsize=12, va="top", ha="right")
+    a1.text(1.15, 0.015, "any bluff rate from 0 to ⅓ is optimal", color=S.MUTED, fontsize=11.5, va="bottom", ha="left")
     a1.plot(it, 3 * j, color=S.FAINT, lw=2.2, ls=(0, (5, 3)), label="3 × bluff rate")
     a1.plot(it, k, color=S.INK, lw=3, label="K: bet (value)")
     a1.plot(it, qc, color=S.MUTED, lw=2.2, label="Q: call after check, bet")
     a1.plot(it, j, color=S.ACCENT, lw=3.6, label="J: bet (the bluff)")
     a1.set_xscale("log"); a1.set_ylim(-0.02, 1.02)
+    S.ring(a1, 0.8, 0.215, 0.36, 0.12, coords="axes")
+    S.note(a1, 0.8, 0.105, f"the bluff · {j[-1]:.0%}", size=19, ha="center", coords="axes")
+    S.note(a1, 0.36, 0.71, f"K bets {k[-1] / j[-1]:.1f}× as often", size=17, ha="left", coords="axes")
+    S.arrow(a1, (0.69, 0.725), (0.8, 0.62), rad=-0.45, coords="axes")
     a1.set_xlabel("self-play iterations"); a1.set_ylabel("probability (average strategy)")
     a1.set_title("Player 1 (first to act) learns to bluff")
     a1.legend(loc="upper right", fontsize=11.5, borderaxespad=0.2, labelspacing=0.35, handlelength=1.8)
@@ -254,6 +266,7 @@ def headtohead(game: str = "leduc") -> dict:
     for sp in a1.spines.values():
         sp.set_visible(False)
     a1.set_title("chips / hand, row vs column (exact, both seats)", fontsize=13)
+    S.ring(a1, (n - 1) / 2, 0, n + 0.5, 1.25, angle=0, lw=2.2)
     ex = d["exploitability"]
     vals = [ex[nm] for nm in names]
     cols = [S.ACCENT if nm == "CFR+" else (S.INK if v < 0.05 else (S.FAINT if nm == "Q-learning" else S.HAIRLINE))
@@ -268,6 +281,41 @@ def headtohead(game: str = "leduc") -> dict:
     a2.set_ylim(n - 0.5, -0.5)
     save(fig, "headtohead")
     return d
+
+
+# ---------------------------------------------------------------- tile 4
+def algo_trees() -> None:
+    """What one iteration touches: full traversal vs external vs outcome sampling.
+    A toy tree: chance (2) -> me (2) -> opponent (2) -> me (2) -> leaves."""
+    S.apply(1.0)
+    kinds = [("cfr", "full"), ("cfr_plus", "full"), ("dcfr", "full"), ("mccfr_es", "external"), ("mccfr_os", "outcome")]
+    fig, axes = plt.subplots(1, 5, figsize=(10.2, 2.3), constrained_layout=True)
+    levels = ["chance", "me", "opp", "me"]
+    rng = np.random.default_rng(3)
+    for ax, (solver, kind) in zip(axes, kinds):
+        col = S.COLORS[solver]
+        sampled = {}
+        def visit(depth, idx, x0, x1, y, on):
+            xm = (x0 + x1) / 2
+            ax.plot(xm, y, "s" if (depth % 4 == 0 and depth < 4) else "o", ms=3.6 if depth == 4 else (6.5 if depth == 0 else 5.5),
+                    color=col if on else S.HAIRLINE, zorder=3, mec=col if on else S.FAINT, mew=0.6)
+            if depth == 4:
+                return
+            lvl = levels[depth]
+            if kind == "full" or (kind == "external" and lvl == "me"):
+                pick = {0, 1}
+            else:
+                pick = {int(rng.integers(2))}
+            for c in (0, 1):
+                cx0, cx1 = (x0, xm) if c == 0 else (xm, x1)
+                child_on = on and c in pick
+                ax.plot([xm, (cx0 + cx1) / 2], [y, y - 1], color=col if child_on else S.HAIRLINE,
+                        lw=2.2 if child_on else 1.0, zorder=2, solid_capstyle="round")
+                visit(depth + 1, idx * 2 + c, cx0, cx1, y - 1, child_on)
+        visit(0, 0, 0, 1, 4, True)
+        ax.set_xlim(-0.02, 1.02); ax.set_ylim(-0.4, 4.4)
+        ax.axis("off")
+    save(fig, "algo_trees", transparent=True)
 
 
 # ---------------------------------------------------------------- tile 9

@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-27T20:26:10.109543</dc:date>
+    <dc:date>2026-11-27T20:46:37.617491</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -26,14 +26,14 @@ L 734.4 331.2
 L 734.4 0 
 L 0 0 
 z
-" style="fill: #ffffff"/>
+" style="fill: #1c1c1c"/>
   </g>
   <g id="axes_1">
    <g id="text_1">
-    <text style="font-size: 24px; font-family: 'Geist', 'DejaVu Sans'; text-anchor: middle; fill: #6b6b6b" x="367.2" y="154.488029" transform="rotate(-0 367.2 154.488029)">Texas Hold'em results in progress</text>
+    <text style="font-size: 24px; font-family: 'Geist', 'DejaVu Sans'; text-anchor: middle; fill: #a4a4a4" x="367.2" y="154.488029" transform="rotate(-0 367.2 154.488029)">Texas Hold'em results in progress</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 15px; font-family: 'Geist', 'DejaVu Sans'; text-anchor: middle; fill: #6b6b6b" x="367.2" y="203.369952" transform="rotate(-0 367.2 203.369952)">exact push/fold chart (169 hands) + limit Hold'em through the flop</text>
+    <text style="font-size: 15px; font-family: 'Geist', 'DejaVu Sans'; text-anchor: middle; fill: #a4a4a4" x="367.2" y="203.369952" transform="rotate(-0 367.2 203.369952)">exact push/fold chart (169 hands) + limit Hold'em through the flop</text>
    </g>
   </g>
  </g>

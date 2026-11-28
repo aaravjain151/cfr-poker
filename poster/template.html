@@ -56,12 +56,12 @@ p { font: 400 13pt/1.45 "Geist"; color: var(--body); margin: 0 0 .08in; }
 /* title tile: dark band */
 .t-title { background: var(--band); color: #fff; padding-top: .5in; }
 .t-title .eyebrow, .t-title .eyebrow .idx { color: var(--band-body); }
-.t-title h1 { font: 300 66pt/.98 "Geist"; letter-spacing: -.035em; margin: .55in 0 .2in; max-width: 7.4in; color: #fff; }
+.t-title h1 { font: 300 60pt/.98 "Geist"; letter-spacing: -.035em; margin: .42in 0 .16in; max-width: 6.1in; color: #fff; position: relative; z-index: 2; }
 .t-title h1 .serif { color: var(--band-accent); font-size: 1.12em; letter-spacing: -.01em; }
-.t-title .sub { font: 300 17pt/1.4 "Geist"; color: var(--band-strong); max-width: 6.6in; margin: 0; }
-.t-title .stats { margin-top: .5in; gap: .5in; max-width: 7.6in; }
+.t-title .sub { font: 300 14.5pt/1.4 "Geist"; color: var(--band-strong); max-width: 5.7in; margin: 0; position: relative; z-index: 2; }
+.t-title .stats { margin-top: .34in; gap: .42in; max-width: 7.7in; }
 .t-title .stat .label { color: var(--band-body); }
-.t-title .stat .num { color: #fff; font-size: 38pt; }
+.t-title .stat .num { color: #fff; font-size: 32pt; }
 .t-title .stat .cap { color: var(--band-body); }
 .t-title .byline { margin-top: auto; font: 400 12.5pt/1.5 "Geist"; color: var(--band-body); }
 .t-title .byline b { color: #fff; font-weight: 500; font-size: 15pt; }
@@ -102,6 +102,47 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
 .tl.done .w { color: var(--muted); }
 .tl.now .d, .tl.now .w { color: var(--accent); }
 .refs { font: 400 8.5pt/1.45 "Geist"; color: var(--muted); }
+
+/* v3: hero numerals, dark diagonal tiles, oversized title cards */
+.hero { display: flex; gap: .42in; align-items: flex-end; margin: .14in 0 .14in; }
+.hero .big { font: 300 96pt/.86 "Geist"; letter-spacing: -.05em; color: var(--accent); flex: none; }
+.hero .big small { font-size: .42em; letter-spacing: -.02em; }
+.hero.md { margin: .08in 0 .06in; gap: .32in; } .hero.md .big { font-size: 64pt; } .hero.md .txt h2 { font-size: 24pt; } .hero.md .txt .lede { font-size: 12.5pt; }
+.hero .txt { min-width: 0; padding-bottom: .06in; }
+.hero .txt h2 { margin: 0 0 .06in; font-size: 27pt; }
+.hero .txt .lede { margin: 0; font-size: 13.5pt; }
+.tile.dark { background: var(--band); color: #fff; }
+.tile.dark .eyebrow, .tile.dark .eyebrow .idx, .tile.dark .label { color: var(--band-body); }
+.tile.dark h2 { color: #fff; } .tile.dark h2 .acc, .tile.dark .hero .big, .tile.dark .num.acc { color: var(--band-accent); }
+.tile.dark .lede, .tile.dark p { color: var(--band-strong); } .tile.dark .lede b, .tile.dark p b { color: #fff; }
+.tile.dark .footer { border-color: #333; color: #8a8a8a; }
+.tile.dark .stat .num { color: #fff; } .tile.dark .stat .cap { color: var(--band-body); }
+.tile.dark .hairtop { border-color: #333; }
+.bigcards { position: absolute; right: -.75in; top: .9in; width: 4.3in; height: 3.6in; pointer-events: none; }
+.bigcard { position: absolute; width: 1.95in; height: 2.73in; background: #fff; border-radius: 16px;
+           box-shadow: 0 18px 40px rgba(0,0,0,.45); font-family: "DejaVu Serif", serif; color: #171717; }
+.bigcard .r { position: absolute; top: .14in; left: .19in; font-size: 44pt; line-height: 1; }
+.bigcard .s { position: absolute; bottom: .16in; right: .2in; font-size: 50pt; line-height: 1; font-family: "DejaVu Sans"; }
+.bigcard.red { color: var(--accent); }
+.bigcard.back { background: #262626; border: 6px solid #fff;
+                background-image: repeating-linear-gradient(45deg, #262626 0 7px, #2f2f2f 7px 14px); }
+.algos { display: grid; grid-template-columns: repeat(5, 1fr); gap: .22in; margin-top: .06in; }
+.algo .nm { font: 500 13.5pt/1.25 "Geist"; color: var(--title); display: flex; align-items: center; }
+.algo .n { font: 300 30pt/1 "Geist"; letter-spacing: -.02em; margin: .08in 0 .02in; color: var(--title); }
+.algo .n.acc { color: var(--accent); }
+.algo .u { font: 400 9.5pt "Geist"; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .08in; }
+.algo p { font-size: 11.5pt; line-height: 1.38; }
+
+.iset { display: flex; align-items: center; gap: .18in; flex: none; }
+.pcard { width: .95in; height: 1.33in; border-radius: 10px; background: #fff; border: 1.5px solid var(--ink);
+         position: relative; font: 400 26pt "DejaVu Serif", serif; color: var(--ink); }
+.pcard .r { position: absolute; top: .06in; left: .1in; } .pcard .s { position: absolute; bottom: .04in; right: .1in; font: 30pt "DejaVu Sans"; }
+.pcard.red { color: var(--accent); border-color: var(--accent); }
+.pcard.back { background: var(--ink); background-image: repeating-linear-gradient(45deg, #171717 0 6px, #2a2a2a 6px 12px); }
+.pcard.ghost { border: 1.5px dashed var(--muted); color: var(--muted); background: transparent; }
+.iset .who { font: 500 9.5pt "Geist"; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-align: center; margin-top: .06in; }
+.iset .or { font: 400 18pt "Instrument Serif"; font-style: italic; color: var(--accent); }
+.iset .arrow { font: 300 26pt "Geist"; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -113,6 +154,11 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
 <!-- 01 · TITLE -->
 <section class="tile t-title">
   <div class="eyebrow"><span>CS 5100 · Final project poster</span><span class="idx">01 / 12</span></div>
+  <div class="bigcards">
+    <div class="bigcard back" style="left:0; top:.5in; transform: rotate(-17deg)"></div>
+    <div class="bigcard red" style="left:1.1in; top:.05in; transform: rotate(-3deg)"><span class="r">Q</span><span class="s">♥</span></div>
+    <div class="bigcard" style="left:2.25in; top:.45in; transform: rotate(12deg)"><span class="r">K</span><span class="s">♠</span></div>
+  </div>
   <h1>Teaching a computer to <span class="serif">bluff</span></h1>
   <p class="sub">Approximating Nash equilibria in poker with counterfactual regret minimization, built from scratch and tested on Kuhn poker, Leduc Hold'em and real Texas Hold'em.</p>
   <div class="stats">
@@ -130,13 +176,23 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
 <section class="tile">
   <div class="eyebrow"><span>The problem</span><span class="idx">02 / 12</span></div>
   <h2>You can't see their cards.</h2>
-  <p class="lede">In chess both players see the whole board, so minimax works. In poker your best move depends on what you <b>believe</b> the opponent holds, and the best strategy is <b>random on purpose</b>: bluff with weak hands at a precise rate. We need a strategy no opponent can beat in the long run, a <b>Nash equilibrium</b>.</p>
+  <div class="row" style="align-items:center; gap:.45in; margin:.06in 0 .18in">
+    <div class="iset">
+      <div><div class="pcard red"><span class="r">Q</span><span class="s">♥</span></div><div class="who">you</div></div>
+      <div><div class="pcard back"></div><div class="who">them</div></div>
+      <div class="arrow">→</div>
+      <div><div class="pcard ghost"><span class="r">J</span></div><div class="who">world 1</div></div>
+      <div class="or">or</div>
+      <div><div class="pcard ghost"><span class="r">K</span></div><div class="who">world 2</div></div>
+    </div>
+    <p class="lede" style="margin:0; font-size:14pt">Both worlds look identical from your seat: one <b>information set</b>. Minimax needs to see the board; here the best strategy is <b>random on purpose</b>, bluffing weak hands at a precise rate. The goal is a <b>Nash equilibrium</b>: a strategy no opponent can beat in the long run.</p>
+  </div>
   <div class="row grow" style="margin-top:.1in">
     <div class="col">
       <div class="label">Kuhn poker · 1950 · the answer key</div>
       <div class="deck"><div class="cardg">J</div><div class="cardg red">Q</div><div class="cardg">K</div></div>
       <h3>3 cards, 1 betting round</h3>
-      <p>Each player gets one card; bet or pass; high card wins. Solved on paper, so the exact answer is known: player 1 is worth <b>−1/18</b> chips per hand.</p>
+      <p>One card each; bet or pass; high card wins. Solved on paper: player 1 is worth exactly <b>−1/18</b> chips per hand.</p>
       <div class="stats" style="margin-top:.16in">
         <div class="stat"><div class="label">Decision points</div><div class="num">{{ kuhn.infosets }}</div></div>
         <div class="stat"><div class="label">Tree nodes</div><div class="num">{{ kuhn.nodes }}</div></div>
@@ -147,7 +203,7 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
       <div class="label">Leduc Hold'em · 2005 · the benchmark</div>
       <div class="deck"><div class="cardg">J</div><div class="cardg red">J</div><div class="cardg">Q</div><div class="cardg red">Q</div><div class="cardg">K</div><div class="cardg red">K</div></div>
       <h3>6 cards, 2 rounds, a shared card</h3>
-      <p>One private card, bet, flip a public card, bet again; pairing the board wins. Raises of 2, then 4. Too big to solve by hand: the real test.</p>
+      <p>One private card, bet, flip a shared card, bet again; pairing it wins. Too big to solve by hand.</p>
       <div class="stats" style="margin-top:.16in">
         <div class="stat"><div class="label">Decision points</div><div class="num">{{ leduc.infosets }}</div><div class="cap">suits merged (OpenSpiel: 936)</div></div>
         <div class="stat"><div class="label">Tree nodes</div><div class="num">{{ leduc.nodes }}</div></div>
@@ -191,14 +247,15 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
   <div class="eyebrow"><span>The algorithms</span><span class="idx">04 / 12</span></div>
   <h2>Five ways to minimize regret</h2>
   <p class="lede">All implemented <b>from scratch</b> in Python and NumPy: no game-solving libraries, no LLMs. Same game engine, same scorer, same compute budget. Full-traversal methods use <b>alternating updates</b>.</p>
-  <table class="t">
-    <tr><th style="width:2.7in">Algorithm</th><th>What one iteration does</th><th style="text-align:right; width:1.4in">Nodes / iter (Leduc)</th></tr>
-    <tr><td class="nm"><span class="swatch" style="border-color:var(--muted)"></span>CFR</td><td>Walks the <b>whole</b> tree and updates every regret. Zinkevich et al., 2007.</td><td class="num">{{ cost.cfr }}</td></tr>
-    <tr><td class="nm"><span class="swatch" style="border-color:var(--accent); border-top-width:4px"></span>CFR+</td><td>Clips regret at 0 and weights recent iterations more. Used to solve heads-up limit Hold'em (Tammelin et al., 2015).</td><td class="num">{{ cost.cfr_plus }}</td></tr>
-    <tr><td class="nm"><span class="swatch"></span>Discounted CFR</td><td>Discounts early iterations (α=1.5, β=0, γ=2); best variant in Brown &amp; Sandholm's 2019 tests.</td><td class="num">{{ cost.dcfr }}</td></tr>
-    <tr><td class="nm"><span class="swatch" style="border-top-style:dashed"></span>MCCFR · external</td><td><b>Samples</b> cards and the opponent's moves, explores all of mine. Unbiased, cheap, noisy (Lanctot et al., 2009).</td><td class="num">{{ cost.mccfr_es }}</td></tr>
-    <tr><td class="nm"><span class="swatch" style="border-top-style:dashed; border-color:var(--muted)"></span>MCCFR · outcome</td><td>Samples <b>one</b> whole hand; importance weights keep it unbiased. Cheapest per step, noisiest.</td><td class="num">{{ cost.mccfr_os }}</td></tr>
-  </table>
+  <div class="label">What one iteration touches · ■ chance · ● decision</div>
+  <img src="figs/algo_trees.svg" alt="" style="width:100%; height:2.05in; object-fit:fill; margin:.08in 0 .06in">
+  <div class="algos">
+    <div class="algo"><div class="nm"><span class="swatch" style="border-color:var(--muted)"></span>CFR</div><div class="n">{{ cost.cfr }}</div><div class="u">nodes / iteration</div><p>Walks the whole tree, updates every regret. Zinkevich et al., 2007.</p></div>
+    <div class="algo"><div class="nm"><span class="swatch" style="border-color:var(--accent); border-top-width:4px"></span>CFR+</div><div class="n acc">{{ cost.cfr_plus }}</div><div class="u">nodes / iteration</div><p>Clips regret at 0, weights recent iterations. Solved limit Hold'em (2015).</p></div>
+    <div class="algo"><div class="nm"><span class="swatch"></span>Discounted</div><div class="n">{{ cost.dcfr }}</div><div class="u">nodes / iteration</div><p>Discounts early iterations (α 1.5, β 0, γ 2). Brown &amp; Sandholm, 2019.</p></div>
+    <div class="algo"><div class="nm"><span class="swatch" style="border-top-style:dashed"></span>MCCFR · ext.</div><div class="n">{{ cost.mccfr_es }}</div><div class="u">nodes / iteration</div><p>Samples cards and the opponent, explores all my moves. Lanctot et al., 2009.</p></div>
+    <div class="algo"><div class="nm"><span class="swatch" style="border-top-style:dashed; border-color:var(--muted)"></span>MCCFR · out.</div><div class="n">{{ cost.mccfr_os }}</div><div class="u">nodes / iteration</div><p>Samples one whole hand; importance weights keep it unbiased.</p></div>
+  </div>
   <div class="hairtop" style="margin-top:auto"><p style="font-size:14pt; color:var(--ink)"><b>The question:</b> precise but expensive steps (full traversal) or cheap but noisy ones (sampling)? Which wins for a fixed amount of compute?</p></div>
   {{ footer(4, "baselines") }}
 </section>
@@ -228,24 +285,18 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
 </section>
 
 <!-- 06 · RESULT 1 -->
-<section class="tile">
+<section class="tile dark">
   <div class="eyebrow"><span>Result 1 · Leduc Hold'em</span><span class="idx">06 / 12</span></div>
-  <h2>{{ hero.title|safe }}</h2>
-  <p class="lede">{{ hero.lede }}</p>
-  <div class="grow"><img class="fig" src="figs/leduc_convergence.svg" alt=""></div>
+  <div class="hero"><div class="big">{{ hero.big }}</div><div class="txt"><h2>{{ hero.title|safe }}</h2><p class="lede">{{ hero.lede }}</p></div></div>
+  <div class="grow"><img class="fig" src="figs/leduc_convergence_dark.svg" alt=""></div>
   {{ footer(6, "result 2") }}
 </section>
 
 <!-- 07 · RESULT 2 -->
 <section class="tile">
   <div class="eyebrow"><span>Result 2 · Kuhn poker</span><span class="idx">07 / 12</span></div>
-  <h2>It <span class="acc">discovers bluffing</span> on its own.</h2>
-  <div class="stats" style="margin:.04in 0 .14in">
-    <div class="stat"><div class="label">J bets (bluff)</div><div class="num acc">{{ bluff.j }}</div></div>
-    <div class="stat"><div class="label">K bets (value)</div><div class="num">{{ bluff.k }}</div></div>
-    <div class="stat"><div class="label">Ratio K : J</div><div class="num">{{ bluff.ratio }}</div><div class="cap">theory requires exactly 3</div></div>
-    <div class="stat"><div class="label">Game value</div><div class="num">{{ bluff.value }}</div><div class="cap">theory: −1/18 = −0.0556</div></div>
-  </div>
+  <div class="hero"><div class="big">{{ bluff.j }}</div><div class="txt"><h2>It discovers bluffing on its own.</h2>
+    <p class="lede">With the worst card, the Jack, player 1 bets {{ bluff.j }} of the time. With the King it bets {{ bluff.k }}: <b>{{ bluff.ratio }}×</b> the bluff, where theory requires exactly 3. Game value {{ bluff.value }} (theory −1/18).</p></div></div>
   <div class="grow"><img class="fig" src="figs/kuhn_bluff.svg" alt=""></div>
   <p style="margin:.06in 0 0; color:var(--muted); font-size:11.5pt">Vanilla CFR, self-play only, {{ bluff.iters }} iterations. Any bluff rate α ≤ ⅓ is optimal; what game theory fixes is K = 3α and Q calls α + ⅓ ({{ bluff.q_call }} here).</p>
   {{ footer(7, "result 3") }}
@@ -254,7 +305,7 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
 <!-- 08 · RESULT 3 -->
 <section class="tile">
   <div class="eyebrow"><span>Result 3 · Head-to-head on Leduc</span><span class="idx">08 / 12</span></div>
-  <h2>{{ h2h.title|safe }}</h2>
+  <div class="hero md"><div class="big">{{ h2h.big }}</div><div class="txt"><h2>{{ h2h.title|safe }}</h2><p class="lede">Exact chips per hand, both seats averaged. Ink = row wins, red = row loses.</p></div></div>
   <div class="grow"><img class="fig" src="figs/headtohead.svg" alt=""></div>
   <div class="row hairtop" style="margin-top:.06in; align-items:flex-start">
     <div class="col" style="flex:1.1"><div class="label">Exploit vs safety · against the rule-based player</div>
@@ -271,7 +322,7 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
 <!-- 09 · ANALYSIS I -->
 <section class="tile">
   <div class="eyebrow"><span>Analysis I · rates and cost</span><span class="idx">09 / 12</span></div>
-  <h2>How fast, and at what cost?</h2>
+  <div class="hero md"><div class="big">{{ rates_big }}</div><div class="txt"><h2>How fast, and at what cost?</h2><p class="lede">{{ rates_lede|safe }}</p></div></div>
   <div class="grow"><img class="fig" src="figs/rates.svg" alt=""></div>
   <div class="caps" style="margin-top:.04in">
     {% for f in rates_findings %}
@@ -284,7 +335,7 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
 <!-- 10 · ANALYSIS II -->
 <section class="tile">
   <div class="eyebrow"><span>Analysis II · ablations</span><span class="idx">10 / 12</span></div>
-  <h2>What each design choice buys</h2>
+  <div class="hero md"><div class="big">{{ ab_big }}</div><div class="txt"><h2>What each design choice buys</h2><p class="lede">{{ ab_lede|safe }}</p></div></div>
   <div class="grow"><img class="fig" src="figs/ablations.svg" alt=""></div>
   <div class="caps" style="margin-top:.04in">
     {% for f in ablation_findings %}
@@ -295,7 +346,7 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
 </section>
 
 <!-- 11 · TEXAS HOLD'EM -->
-<section class="tile">
+<section class="tile dark">
   <div class="eyebrow"><span>Scaling up · real Texas Hold'em</span><span class="idx">11 / 12</span></div>
   <h2>{{ holdem.title|safe }}</h2>
   <p class="lede">{{ holdem.lede|safe }}</p>

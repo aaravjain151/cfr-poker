@@ -22,7 +22,7 @@ space make a best response intractable here); every Hold'em number below is a
 simulated win rate against a specific opponent.
 
 Usage:
-    python experiments/run_flop_holdem.py                       # full run (~20 min on 2 cores)
+    python experiments/run_flop_holdem.py                       # full run (~25 min on 2 cores)
     python experiments/run_flop_holdem.py --iters 20000 --pairs 5000 --tag smoke
 """
 
@@ -51,12 +51,18 @@ from cfrpoker.holdem.players import BASELINES, StrategyPlayer  # noqa: E402
 from cfrpoker.holdem.simulate import duplicate_match  # noqa: E402
 
 RESULTS = ROOT / "experiments" / "results"
-CONFIGS = [(3, 3), (8, 8), (16, 16), (169, 8)]
-MAIN = (16, 16)
+# (K_pre, K_flop, linear averaging). Same iterations for all: equal compute.
+CONFIGS = [(3, 3, False), (8, 8, False), (16, 16, False), (169, 8, False), (16, 16, True)]
+MAIN = (16, 16, False)
 
 
 def _name(cfg):
-    return f"{cfg[0]}x{cfg[1]}"
+    return f"{cfg[0]}x{cfg[1]}" + ("_linear" if len(cfg) > 2 and cfg[2] else "")
+
+
+def _parse(name):
+    kp, kf = name.split("_")[0].split("x")
+    return int(kp), int(kf)
 
 
 # ---------------------------------------------------------------------------
@@ -103,8 +109,8 @@ def checkpoints(total: int) -> list[int]:
 
 def train(args):
     cfg, iters, seed = args
-    game = FlopHoldem(*cfg)
-    solver = SampledMCCFR(game, seed=seed)
+    game = FlopHoldem(cfg[0], cfg[1])
+    solver = SampledMCCFR(game, seed=seed, linear=cfg[2])
     snaps, log = {}, []
     t_train, done = 0.0, 0
     for T in checkpoints(iters):
@@ -128,9 +134,7 @@ def _player(spec, strategies):
     if spec in BASELINES:
         return BASELINES[spec]()
     key, T = spec
-    cfg = tuple(int(x) for x in key.split("x"))
-    p = StrategyPlayer(strategies[key][T], *cfg, name=f"cfr_{key}@{T}")
-    return p
+    return StrategyPlayer(strategies[key][T], *_parse(key), name=f"cfr_{key}@{T}")
 
 
 _STRATS = {}
@@ -155,9 +159,9 @@ def match(job):
 # 4. Strategy facts
 # ---------------------------------------------------------------------------
 def strategy_facts(strat: np.ndarray, visit: np.ndarray, cfg) -> dict:
-    g = FlopHoldem(*cfg)
+    kp, kf = cfg[0], cfg[1]
+    g = FlopHoldem(kp, kf)
     a = g.abs
-    kp, kf = cfg
     facts = {}
 
     def pre_probs(history, label):
@@ -205,7 +209,7 @@ def strategy_facts(strat: np.ndarray, visit: np.ndarray, cfg) -> dict:
 # ---------------------------------------------------------------------------
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--iters", type=int, default=1_500_000)
+    ap.add_argument("--iters", type=int, default=4_000_000)
     ap.add_argument("--pairs", type=int, default=100_000, help="duplicate pairs per matchup")
     ap.add_argument("--curve-pairs", type=int, default=40_000)
     ap.add_argument("--leduc-iters", type=int, nargs="+", default=[1_000, 10_000, 100_000])
@@ -236,7 +240,8 @@ def main() -> None:
         final = r["snaps"][r["iterations"]]
         np.savez_compressed(RESULTS / f"flop_holdem_strategy_{_name(r['cfg'])}{suffix}.npz",
                             average_strategy=final, visit_weight=r["visit"].astype(np.float32),
-                            k_pre=r["cfg"][0], k_flop=r["cfg"][1], iterations=r["iterations"])
+                            k_pre=r["cfg"][0], k_flop=r["cfg"][1], linear=r["cfg"][2],
+                            iterations=r["iterations"])
         print(f"   {_name(r['cfg'])}: {r['train_seconds']:.0f}s, {r['nodes_per_iteration']:.1f} nodes/it, "
               f"{r['log'][-1]['infosets_visited']}/{r['num_infosets']} infosets visited", flush=True)
 
