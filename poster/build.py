@@ -26,6 +26,7 @@ sys.path.insert(0, str(ROOT / "poster"))
 sys.path.insert(0, str(ROOT / "src"))
 
 import figures as F  # noqa: E402
+sys.path.insert(0, str(ROOT / "experiments"))
 from cfrpoker.games import load_game  # noqa: E402
 from cfrpoker.policy import enumerate_infosets  # noqa: E402
 from cfrpoker.tree import compile_tree  # noqa: E402
@@ -91,18 +92,15 @@ def main() -> None:
                         f"{ex['Q-learning']:.2f} chips/hand exploitable, and its greedy strategy keeps flip-flopping."),
         "checks": [
             {"title": "Kuhn poker's exact answer", "val": "−1/18",
-             "text": f"Every CFR variant converges to player 1's known game value of −1/18 = −0.0556, "
-                     f"all within {worst_val_err:.4f}."},
-            {"title": "Scorer matches DeepMind's OpenSpiel", "val": "≤10⁻¹⁰",
-             "text": "Exploitability of random strategies equals OpenSpiel's reference implementation on both games."},
+             "text": f"Every CFR variant lands on the known value, within {worst_val_err:.4f}."},
+            {"title": "Rules and scorer match OpenSpiel", "val": "≤10⁻¹⁰",
+             "text": "Same moves, card odds and payoffs at all 9,457 nodes; same exploitability."},
             {"title": "Solvers match OpenSpiel step for step", "val": "≤10⁻¹³",
-             "text": "CFR, CFR+ and Discounted CFR reproduce OpenSpiel's strategies at every decision point, every iteration."},
-            {"title": "Same rules at every node", "val": f"{compile_tree(lg).num_nodes:,}",
-             "text": "Both game trees are walked in lockstep with OpenSpiel's: identical moves, card odds and payoffs."},
+             "text": "CFR, CFR+ and DCFR give identical strategies every iteration."},
             {"title": "Randomness under control", "val": "5 seeds",
-             "text": "Sampling methods run on 5 random seeds; plots show the median and the best-to-worst band."},
+             "text": "Sampling methods: median and best-to-worst band over 5 seeds."},
             {"title": "Automated test suite", "val": f"{args.tests} ✓",
-             "text": "Every change reruns the whole suite: rules, scorer, every solver, baselines and head-to-head."},
+             "text": "Rules, scorer, every solver and every baseline, rerun on each change."},
         ],
         "hero": {
             "title": f"CFR+ ends {cfr_run[-1]['expl_avg'] / finals['cfr_plus']:,.0f}× less exploitable than vanilla CFR",
@@ -137,6 +135,8 @@ def main() -> None:
                      f"is for the <b>average</b> ({sci(cfr_run[-1]['expl_avg'])}). That's exactly how a no-regret learner behaves."},
         ],
         "analysis_fig_label": "Latest vs average strategy · Leduc",
+        "holdem": {"lede": "Two experiments on the real 52-card game: an exact solve of the push-or-fold endgame, and limit Hold'em through the flop with hand-strength abstraction. Results are being computed now.",
+                   "callout": "<b>In progress:</b> this tile fills in automatically when the Hold'em runs finish."},
         "takeaways": [
             "<b>Regret beats reward</b> when you can't see the cards: CFR converges to an unbeatable strategy; self-play Q-learning does not.",
             f"<b>CFR+ is the practical winner</b> at this scale: {sci(finals['cfr_plus'])} chips/hand exploitable on Leduc, starting from 2.37 for random play.",
@@ -152,6 +152,18 @@ def main() -> None:
             ("Dec 15", "AAAI-format report with code link", False),
         ],
     }
+
+    holdem_fig = ROOT / "poster" / "figs" / "pushfold_chart.svg"
+    if not holdem_fig.exists():
+        import matplotlib.pyplot as plt
+        import style as S
+        fig, ax = S.new_figure(10.2, 4.6, scale=1.25)
+        ax.axis("off")
+        ax.text(0.5, 0.55, "Texas Hold'em results in progress", ha="center", va="center", fontsize=26,
+                color=S.MUTED, fontweight="bold", transform=ax.transAxes)
+        ax.text(0.5, 0.38, "push/fold chart (169 hands) + limit Hold'em head-to-head", ha="center",
+                va="center", fontsize=16, color=S.MUTED, transform=ax.transAxes)
+        F.save(fig, "pushfold_chart")
 
     # ---- QR code to the live demo
     qr = segno.make(args.demo_url, error="m")

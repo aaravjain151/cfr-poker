@@ -1,7 +1,7 @@
 [
  {
   "q": "Why does the average strategy converge but not the current one?",
-  "a": "CFR is a no-regret learner. The theorem says the AVERAGE regret goes to zero, and in two-player zero-sum games average regret ε means the average strategy is a 2ε-Nash equilibrium. The current strategy can keep cycling, like players chasing each other in rock-paper-scissors. Tile 11 shows it: CFR's latest strategy stays at 0.691 while its average reaches 4.6×10⁻³."
+  "a": "CFR is a no-regret learner. The theorem says the AVERAGE regret goes to zero, and in two-player zero-sum games average regret ε means the average strategy is a 2ε-Nash equilibrium. The current strategy can keep cycling, like players chasing each other in rock-paper-scissors. Tile 10 shows it: CFR's latest strategy stays at 0.691 while its average reaches 4.6×10⁻³."
  },
  {
   "q": "Why does Q-learning fail here when it works for MDPs?",
@@ -9,7 +9,7 @@
  },
  {
   "q": "Why exploitability instead of win rate?",
-  "a": "Win rate depends on who you play. Beating a random player says little. Exploitability is the worst case against the strongest possible opponent, it doesn't depend on any opponent, and I compute it exactly, so there's no sampling noise. Win rates are on tile 10 as a second view."
+  "a": "Win rate depends on who you play. Beating a random player says little. Exploitability is the worst case against the strongest possible opponent, it doesn't depend on any opponent, and I compute it exactly, so there's no sampling noise. Win rates are on tile 9 as a second view."
  },
  {
   "q": "How do you compute the best response exactly?",
@@ -58,5 +58,13 @@
  {
   "q": "How does this connect to the course?",
   "a": "It extends three course topics. Adversarial search: minimax breaks without perfect information. Reinforcement learning: Q-learning is the baseline, and it fails here. Multi-agent learning: self-play dynamics and equilibria. Regret matching is basically learning from counterfactual rewards at every decision point."
+ },
+ {
+  "q": "How is the push/fold Hold'em tile real Texas Hold'em?",
+  "a": "It's the real game at a real decision point: two private cards from a 52-card deck, five board cards, real hand rankings. Late in a tournament with about 10 big blinds, the small blind's only sensible options are to shove all-in or fold, and the big blind calls or folds. I group the 1,326 starting hands into the 169 strategically distinct types, precompute each matchup's all-in equity, and run my CFR+ on it. "
+ },
+ {
+  "q": "Why can't you just solve all of Texas Hold'em the same way?",
+  "a": "Size. Push/fold has 338 decision points; full heads-up limit Hold'em has about 3×10^14. The algorithm is the same, but the full game needs abstraction, sampling and serious compute: the 2015 limit Hold'em solution used CFR+ on a large cluster for about two months."
  }
 ]

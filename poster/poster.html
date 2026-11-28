@@ -239,91 +239,78 @@
 <span class="next">05 / 12 &nbsp;→</span></div>
 </section>
 
-<!-- 06 BASELINES -->
+<!-- 06 BASELINES + VALIDATION -->
 <section class="tile">
-  <div class="kicker"><span>Baselines</span><span class="num">06 / 12</span></div>
-  <h2>What we compare against</h2>
-  <p class="lede">A learning baseline from class, plus four fixed opponents that are easy to understand.</p>
-  <div class="row grow">
-    <div class="col card" style="flex:1.15; border-top:6px solid var(--ql)">
-      <div class="label">Learning baseline</div>
-      <h3 style="font-size:21pt; margin:.06in 0 .1in"><span class="dot" style="background:var(--ql)"></span>Self-play Q-learning</h3>
-      <p>Two tabular Q-learners play each other, each treating the other as part of the environment (ε-greedy, as in class).</p>
-      <p style="margin-top:.12in"><b style="color:var(--ink)">The catch:</b> the opponent keeps changing, so the target keeps moving. There is no guarantee it ever settles on an unbeatable strategy.</p>
-      <p style="margin-top:.12in">Result: after 7 million hands on Leduc it is still 0.69 chips/hand exploitable, and its greedy strategy keeps flip-flopping.</p>
+  <div class="kicker"><span>Baselines &amp; validation</span><span class="num">06 / 12</span></div>
+  <h2>Baselines, and why the numbers hold up</h2>
+  <div class="row grow" style="margin-top:.12in">
+    <div class="col" style="display:flex; flex-direction:column; gap:.16in">
+      <div class="card" style="border-top:6px solid var(--ql)">
+        <div class="label">Learning baseline (from class)</div>
+        <h3 style="font-size:18pt; margin:.05in 0 .07in"><span class="dot" style="background:var(--ql)"></span>Self-play Q-learning</h3>
+        <p>Two ε-greedy Q-learners play each other; each treats the other as part of the environment. The target keeps moving, so there's no guarantee of an unbeatable strategy.</p>
+        <p style="margin-top:.08in">Result: after 7 million hands on Leduc it is still 0.69 chips/hand exploitable, and its greedy strategy keeps flip-flopping.</p>
+      </div>
+      <div class="card">
+        <div class="label" style="margin-bottom:.08in">Four fixed opponents</div>
+        <p><b style="color:var(--ink)">Random</b> · uniform over legal moves<br>
+           <b style="color:var(--ink)">Always call</b> · never folds, never raises<br>
+           <b style="color:var(--ink)">Always raise</b> · bets whenever allowed<br>
+           <b style="color:var(--ink)">Rule-based</b> · raise strong, call medium, fold weak</p>
+      </div>
     </div>
-    <div class="col" style="display:grid; grid-template-columns:1fr 1fr; gap:.18in">
-      <div class="card"><h3>Random</h3><p>Uniform over legal actions.</p></div>
-      <div class="card"><h3>Always call</h3><p>Never folds, never raises. A "calling station".</p></div>
-      <div class="card"><h3>Always raise</h3><p>Bets and raises whenever allowed. A maniac.</p></div>
-      <div class="card"><h3>Rule-based</h3><p>Plays by hand strength: raise strong, call medium, fold weak.</p></div>
+    <div class="col" style="flex:1.1">
+      <div class="label" style="margin-bottom:.02in">Every number checked against a known answer</div>
+      
+      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">Kuhn poker's exact answer</h3><p style="font-size:11.5pt">Every CFR variant lands on the known value, within 0.0001.</p></div><div class="val" style="font-size:15pt">−1/18</div></div>
+      
+      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">Rules and scorer match OpenSpiel</h3><p style="font-size:11.5pt">Same moves, card odds and payoffs at all 9,457 nodes; same exploitability.</p></div><div class="val" style="font-size:15pt">≤10⁻¹⁰</div></div>
+      
+      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">Solvers match OpenSpiel step for step</h3><p style="font-size:11.5pt">CFR, CFR+ and DCFR give identical strategies every iteration.</p></div><div class="val" style="font-size:15pt">≤10⁻¹³</div></div>
+      
+      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">Randomness under control</h3><p style="font-size:11.5pt">Sampling methods: median and best-to-worst band over 5 seeds.</p></div><div class="val" style="font-size:15pt">5 seeds</div></div>
+      
+      <div class="check" style="padding:.1in 0"><div class="tick">✓</div><div><h3 style="font-size:13.5pt">Automated test suite</h3><p style="font-size:11.5pt">Rules, scorer, every solver and every baseline, rerun on each change.</p></div><div class="val" style="font-size:15pt">131 ✓</div></div>
+      
     </div>
-  </div>
-  <div class="row" style="margin-top:.2in">
-    <div class="col callout"><b>Metric 1</b> · exploitability (tile 3) vs nodes touched and seconds</div>
-    <div class="col callout"><b>Metric 2</b> · chips per hand head-to-head, computed exactly, both seats</div>
   </div>
   <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
 <span class="next">06 / 12 &nbsp;→</span></div>
 </section>
 
-<!-- 07 VALIDATION -->
-<section class="tile">
-  <div class="kicker"><span>Validation</span><span class="num">07 / 12</span></div>
-  <h2>Can you trust the numbers?</h2>
-  <p class="lede">A bug in the scorer would quietly invalidate every plot, so every number is checked against something known to be right.</p>
-  <div class="grow">
-    
-    <div class="check"><div class="tick">✓</div><div><h3>Kuhn poker's exact answer</h3><p>Every CFR variant converges to player 1's known game value of −1/18 = −0.0556, all within 0.0001.</p></div><div class="val">−1/18</div></div>
-    
-    <div class="check"><div class="tick">✓</div><div><h3>Scorer matches DeepMind's OpenSpiel</h3><p>Exploitability of random strategies equals OpenSpiel's reference implementation on both games.</p></div><div class="val">≤10⁻¹⁰</div></div>
-    
-    <div class="check"><div class="tick">✓</div><div><h3>Solvers match OpenSpiel step for step</h3><p>CFR, CFR+ and Discounted CFR reproduce OpenSpiel's strategies at every decision point, every iteration.</p></div><div class="val">≤10⁻¹³</div></div>
-    
-    <div class="check"><div class="tick">✓</div><div><h3>Same rules at every node</h3><p>Both game trees are walked in lockstep with OpenSpiel's: identical moves, card odds and payoffs.</p></div><div class="val">9,457</div></div>
-    
-    <div class="check"><div class="tick">✓</div><div><h3>Randomness under control</h3><p>Sampling methods run on 5 random seeds; plots show the median and the best-to-worst band.</p></div><div class="val">5 seeds</div></div>
-    
-    <div class="check"><div class="tick">✓</div><div><h3>Automated test suite</h3><p>Every change reruns the whole suite: rules, scorer, every solver, baselines and head-to-head.</p></div><div class="val">131 ✓</div></div>
-    
-  </div>
-  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">07 / 12 &nbsp;→</span></div>
-</section>
-
 <!-- 08 HERO RESULT -->
 <section class="tile">
-  <div class="kicker"><span>Result 1 · Leduc Hold'em</span><span class="num">08 / 12</span></div>
+  <div class="kicker"><span>Result 1 · Leduc Hold'em</span><span class="num">07 / 12</span></div>
   <h2>CFR+ ends 115× less exploitable than vanilla CFR</h2>
   <p class="lede">Every algorithm gets the same compute: 5×10⁷ game-tree nodes. Bands span 5 random seeds. Lower is better; both axes are logarithmic, so each gridline is 10×.</p>
   <div class="grow"><img class="fig" src="figs/leduc_convergence.svg" alt=""></div>
   <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">08 / 12 &nbsp;→</span></div>
+<span class="next">07 / 12 &nbsp;→</span></div>
 </section>
 
 <!-- 09 BLUFF -->
 <section class="tile">
-  <div class="kicker"><span>Result 2 · Kuhn poker</span><span class="num">09 / 12</span></div>
+  <div class="kicker"><span>Result 2 · Kuhn poker</span><span class="num">08 / 12</span></div>
   <h2>It <em>discovers</em> bluffing on its own.</h2>
   <p class="lede">Vanilla CFR, self-play only. With the worst card, the Jack, player 1 learns to bet 20% of the time: a bluff. With the King it bets 61%, 3.0× the bluff rate. Game theory says exactly 3×.</p>
   <div class="grow"><img class="fig" src="figs/kuhn_bluff.svg" alt=""></div>
   <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">09 / 12 &nbsp;→</span></div>
+<span class="next">08 / 12 &nbsp;→</span></div>
 </section>
 
 <!-- 10 HEAD TO HEAD -->
 <section class="tile">
-  <div class="kicker"><span>Result 3 · Head-to-head</span><span class="num">10 / 12</span></div>
+  <div class="kicker"><span>Result 3 · Head-to-head</span><span class="num">09 / 12</span></div>
   <h2>The Nash strategy never loses on average</h2>
   <p class="lede">Exact chips per hand for the row strategy against the column strategy, averaged over both seats. Green = row wins. Right: how exploitable each strategy is.</p>
   <div class="grow"><img class="fig" src="figs/headtohead.svg" alt=""></div>
   <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
-<span class="next">10 / 12 &nbsp;→</span></div>
+<span class="next">09 / 12 &nbsp;→</span></div>
 </section>
 
 <!-- 11 ANALYSIS -->
 <section class="tile">
-  <div class="kicker"><span>Analysis</span><span class="num">11 / 12</span></div>
+  <div class="kicker"><span>Analysis</span><span class="num">10 / 12</span></div>
   <h2>Why the curves look like that</h2>
   <div class="row grow" style="margin-top:.08in">
     <div class="col" style="flex:1.25">
@@ -342,6 +329,17 @@
       <div class="grow"><img class="fig" src="figs/average_vs_current.svg" alt=""></div>
     </div>
   </div>
+  <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
+<span class="next">10 / 12 &nbsp;→</span></div>
+</section>
+
+<!-- 11 TEXAS HOLD'EM -->
+<section class="tile">
+  <div class="kicker"><span>Bonus · real Texas Hold'em</span><span class="num">11 / 12</span></div>
+  <h2>Real Texas Hold'em: the <em>push-or-fold</em> endgame</h2>
+  <p class="lede">Two experiments on the real 52-card game: an exact solve of the push-or-fold endgame, and limit Hold'em through the flop with hand-strength abstraction. Results are being computed now.</p>
+  <div class="grow"><img class="fig" src="figs/pushfold_chart.svg" alt=""></div>
+  <p class="callout" style="margin-top:.1in"><b>In progress:</b> this tile fills in automatically when the Hold'em runs finish.</p>
   <div class="footer"><span>Teaching a Computer to Bluff · Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026</span>
 <span class="next">11 / 12 &nbsp;→</span></div>
 </section>

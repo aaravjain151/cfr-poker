@@ -132,7 +132,11 @@ ORDER = ["cfr_plus", "dcfr", "cfr", "mccfr_es", "mccfr_os", "qlearning"]
 
 
 def fmt_e(v: float) -> str:
-    return f"{v:.3f}" if v >= 0.01 else f"{v:.1e}".replace("e-0", "e-").replace("-", "−")
+    """0.012 or 4.0×10⁻⁵ (superscripts read better than e-notation on a poster)."""
+    if v >= 0.01:
+        return f"{v:.3f}"
+    m, e = f"{v:.1e}".split("e")
+    return f"{m}×10" + str(int(e)).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
 
 
 # ---------------------------------------------------------------- tile 8
