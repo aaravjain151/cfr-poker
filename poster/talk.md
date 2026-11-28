@@ -23,10 +23,10 @@ I implemented five versions from scratch: vanilla CFR, which walks the whole tre
 
 **Tile 7** is my favorite. Nobody tells the bot to bluff, but with the worst card, the Jack, it learns to bet 20% of the time, and with the King it bets about three times as often. That's exactly the ratio the theory says it should be.
 
-**Tile 8**: head to head, the Nash strategy never loses on average against anyone, and it beats the rule-based player by +0.08 chips a hand. A strategy tailored to exploit that player wins +0.97, but is itself 2.2 chips a hand exploitable, so Nash is the safe choice when you don't know your opponent."
+**Tile 8**: head to head, no opponent can beat the CFR+ strategy by more than 0.00004 chips a hand, and it beats the rule-based player by +0.08 chips a hand. A strategy tailored to exploit that player wins +0.97, but is itself 2.2 chips a hand exploitable, so Nash is the safe choice when you don't know your opponent."
 
 ## Real Hold'em: tile 11 (20 s)
-"And because everyone asks about real poker: **tile 11** is actual Texas Hold'em. With 10 big blinds left, the small blind's only move is to go all-in or fold. My same CFR+ code solves all 169 starting hands in seconds, and the chart matches published Nash push/fold charts."
+"And because everyone asks about real poker: **tile 11** is actual Texas Hold'em. With 10 big blinds left, the small blind's only move is to go all-in or fold. My same CFR+ code solves all 169 starting hands in about thirty seconds: at 10 big blinds the small blind should shove 58% of hands, within two points of published Nash charts. And in limit Hold'em through the flop, with hands grouped into strength buckets, it beats a hand-strength rule player by about 7 big blinds per 100 hands."
 
 ## Analysis and close: tiles 9, 10, 12 (25 s)
 "Tiles 9 and 10 are the analysis Professor Amato asked for: the measured convergence rates, far better than the worst-case bound, and four ablations. The main lessons: regret minimization works where plain RL fails, smarter weighting matters most at this scale, and validating the scorer first is what makes the results trustworthy. Before the report I'm adding finer Hold'em abstractions with an exploitability bound, and a scale-up study. Happy to take questions."

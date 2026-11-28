@@ -71,7 +71,18 @@ def main() -> None:
             f"{h['exploitability']['CFR+']:.5f} chips a hand</b>; it wins most against {best} "
             f"(+{wins[best]:.2f} per hand). Exploitability: CFR+ {F.fmt_plain(h['exploitability']['CFR+'])}, "
             f"Q-learning {h['exploitability']['Q-learning']:.2f}, rule-based {h['exploitability']['Rule-based']:.2f}.")
-    data = {"kuhn": kuhn, "leduc": leduc,
+    pf_path = F.RESULTS / "pushfold.json"
+    holdem = None
+    if pf_path.exists():
+        pf = json.loads(pf_path.read_text())
+        pub = pf["published"]["pct_by_stack"]
+        holdem = {"labels": pf["labels_grid"], "stacks": [
+            {"stack": st["stack_bb"], "shove": [[round(v, 3) for v in row] for row in st["sb_shove_grid"]],
+             "call": [[round(v, 3) for v in row] for row in st["bb_call_grid"]],
+             "shove_pct": st["sb_shove_pct"], "call_pct": st["bb_call_pct"],
+             "pub": pub.get(str(int(st["stack_bb"])) if float(st["stack_bb"]).is_integer() else "x")}
+            for st in pf["stacks"]]}
+    data = {"kuhn": kuhn, "leduc": leduc, "holdem": holdem,
             "h2h": {"names": h["names"], "matrix": [[r4(v) for v in row] for row in h["matrix"]], "note": note}}
     html = (ROOT / "demo" / "template.html").read_text().replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
     out = ROOT / "demo" / "index.html"

@@ -23,7 +23,7 @@ I implemented five versions from scratch: vanilla CFR, which walks the whole tre
 
 **Tile 7** is my favorite. Nobody tells the bot to bluff, but with the worst card, the Jack, it learns to bet {{ j_bluff }} of the time, and with the King it bets about three times as often. That's exactly the ratio the theory says it should be.
 
-**Tile 8**: head to head, the Nash strategy never loses on average against anyone, {{ h2h_sentence }}"
+**Tile 8**: head to head, no opponent can beat the CFR+ strategy by more than 0.00004 chips a hand, {{ h2h_sentence }}"
 
 ## Real Hold'em: tile 11 (20 s)
 "And because everyone asks about real poker: **tile 11** is actual Texas Hold'em. With 10 big blinds left, the small blind's only move is to go all-in or fold. My same CFR+ code solves all 169 starting hands {{ holdem_sentence }}"

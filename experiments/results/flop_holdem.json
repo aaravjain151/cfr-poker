@@ -1,0 +1,1803 @@
+{
+ "game": "flop_holdem",
+ "args": {
+  "iters": 4000000,
+  "pairs": 100000,
+  "curve_pairs": 40000,
+  "leduc_iters": [
+   1000,
+   10000,
+   100000
+  ],
+  "workers": 2,
+  "seed": 0,
+  "tag": ""
+ },
+ "python": "3.13.18",
+ "leduc_check": {
+  "rows": [
+   {
+    "solver": "sampled",
+    "seed": 0,
+    "iterations": 1000,
+    "exploitability": 0.7536471768079012,
+    "nodes_touched": 40952,
+    "seconds": 0.28123073799997655
+   },
+   {
+    "solver": "sampled",
+    "seed": 0,
+    "iterations": 10000,
+    "exploitability": 0.1955729583965218,
+    "nodes_touched": 460544,
+    "seconds": 2.005199403000006
+   },
+   {
+    "solver": "sampled",
+    "seed": 0,
+    "iterations": 100000,
+    "exploitability": 0.043745247436690005,
+    "nodes_touched": 4481926,
+    "seconds": 39.82277950400021
+   },
+   {
+    "solver": "sampled",
+    "seed": 1,
+    "iterations": 1000,
+    "exploitability": 0.7726195776685119,
+    "nodes_touched": 44555,
+    "seconds": 1.4003375319998668
+   },
+   {
+    "solver": "sampled",
+    "seed": 1,
+    "iterations": 10000,
+    "exploitability": 0.1561672790426801,
+    "nodes_touched": 447824,
+    "seconds": 8.04911497500052
+   },
+   {
+    "solver": "sampled",
+    "seed": 1,
+    "iterations": 100000,
+    "exploitability": 0.035388028659664145,
+    "nodes_touched": 4419506,
+    "seconds": 59.5157789699997
+   },
+   {
+    "solver": "sampled",
+    "seed": 2,
+    "iterations": 1000,
+    "exploitability": 0.6081632661683022,
+    "nodes_touched": 44093,
+    "seconds": 1.272010663000401
+   },
+   {
+    "solver": "sampled",
+    "seed": 2,
+    "iterations": 10000,
+    "exploitability": 0.17145902622621112,
+    "nodes_touched": 448011,
+    "seconds": 10.316978468999878
+   },
+   {
+    "solver": "sampled",
+    "seed": 2,
+    "iterations": 100000,
+    "exploitability": 0.039611318447956234,
+    "nodes_touched": 4425511,
+    "seconds": 26.631649384999946
+   },
+   {
+    "solver": "sampled_rm+",
+    "seed": 0,
+    "iterations": 1000,
+    "exploitability": 0.781364400656855,
+    "nodes_touched": 45446,
+    "seconds": 0.2857482899999013
+   },
+   {
+    "solver": "sampled_rm+",
+    "seed": 0,
+    "iterations": 10000,
+    "exploitability": 0.29115473158326477,
+    "nodes_touched": 444491,
+    "seconds": 1.9302895259997968
+   },
+   {
+    "solver": "sampled_rm+",
+    "seed": 0,
+    "iterations": 100000,
+    "exploitability": 0.07521122528782698,
+    "nodes_touched": 4391149,
+    "seconds": 17.929234561000158
+   },
+   {
+    "solver": "sampled_linear",
+    "seed": 0,
+    "iterations": 1000,
+    "exploitability": 0.8299554880067057,
+    "nodes_touched": 40952,
+    "seconds": 0.34898437399988325
+   },
+   {
+    "solver": "sampled_linear",
+    "seed": 0,
+    "iterations": 10000,
+    "exploitability": 0.25932627681379633,
+    "nodes_touched": 460544,
+    "seconds": 2.114150325999617
+   },
+   {
+    "solver": "sampled_linear",
+    "seed": 0,
+    "iterations": 100000,
+    "exploitability": 0.09039354594573681,
+    "nodes_touched": 4481926,
+    "seconds": 29.220001831000445
+   },
+   {
+    "solver": "tree_mccfr_es",
+    "seed": 0,
+    "iterations": 1000,
+    "exploitability": 0.7388290747124047,
+    "nodes_touched": 40628,
+    "seconds": 0.3421399520002524
+   },
+   {
+    "solver": "tree_mccfr_es",
+    "seed": 0,
+    "iterations": 10000,
+    "exploitability": 0.1843018390756931,
+    "nodes_touched": 446932,
+    "seconds": 1.1437491149999914
+   },
+   {
+    "solver": "tree_mccfr_es",
+    "seed": 0,
+    "iterations": 100000,
+    "exploitability": 0.04798684838346834,
+    "nodes_touched": 4461943,
+    "seconds": 7.341180440000244
+   },
+   {
+    "solver": "tree_mccfr_es",
+    "seed": 1,
+    "iterations": 1000,
+    "exploitability": 0.7287994183847479,
+    "nodes_touched": 44479,
+    "seconds": 0.31814603300063027
+   },
+   {
+    "solver": "tree_mccfr_es",
+    "seed": 1,
+    "iterations": 10000,
+    "exploitability": 0.135302180687973,
+    "nodes_touched": 438322,
+    "seconds": 1.2040826290003679
+   },
+   {
+    "solver": "tree_mccfr_es",
+    "seed": 1,
+    "iterations": 100000,
+    "exploitability": 0.03145227813422541,
+    "nodes_touched": 4389805,
+    "seconds": 8.04798306199973
+   },
+   {
+    "solver": "tree_mccfr_es",
+    "seed": 2,
+    "iterations": 1000,
+    "exploitability": 0.5916905038662248,
+    "nodes_touched": 44100,
+    "seconds": 0.32591021999996883
+   },
+   {
+    "solver": "tree_mccfr_es",
+    "seed": 2,
+    "iterations": 10000,
+    "exploitability": 0.1519223648397588,
+    "nodes_touched": 439759,
+    "seconds": 1.1673178459996052
+   },
+   {
+    "solver": "tree_mccfr_es",
+    "seed": 2,
+    "iterations": 100000,
+    "exploitability": 0.04033704077285283,
+    "nodes_touched": 4506530,
+    "seconds": 7.411056723999536
+   }
+  ],
+  "mean_exploitability": {
+   "sampled": {
+    "1000": 0.7114766735482384,
+    "10000": 0.17439975455513768,
+    "100000": 0.039581531514770125
+   },
+   "sampled_rm+": {
+    "1000": 0.781364400656855,
+    "10000": 0.29115473158326477,
+    "100000": 0.07521122528782698
+   },
+   "sampled_linear": {
+    "1000": 0.8299554880067057,
+    "10000": 0.25932627681379633,
+    "100000": 0.09039354594573681
+   },
+   "tree_mccfr_es": {
+    "1000": 0.6864396656544591,
+    "10000": 0.15717546153447498,
+    "100000": 0.03992538909684886
+   }
+  }
+ },
+ "training": {
+  "3x3": {
+   "log": [
+    {
+     "iterations": 1000,
+     "train_seconds": 0.14870007899935445,
+     "nodes_touched": 49284,
+     "infosets_visited": 643
+    },
+    {
+     "iterations": 2820,
+     "train_seconds": 0.35323201199935284,
+     "nodes_touched": 135018,
+     "infosets_visited": 652
+    },
+    {
+     "iterations": 7953,
+     "train_seconds": 0.9409841629994844,
+     "nodes_touched": 378935,
+     "infosets_visited": 653
+    },
+    {
+     "iterations": 22427,
+     "train_seconds": 2.667225840998981,
+     "nodes_touched": 1058440,
+     "infosets_visited": 654
+    },
+    {
+     "iterations": 63246,
+     "train_seconds": 7.301440711999021,
+     "nodes_touched": 2891324,
+     "infosets_visited": 654
+    },
+    {
+     "iterations": 178356,
+     "train_seconds": 21.942916777999017,
+     "nodes_touched": 8265877,
+     "infosets_visited": 654
+    },
+    {
+     "iterations": 502973,
+     "train_seconds": 80.84310706799897,
+     "nodes_touched": 23651668,
+     "infosets_visited": 654
+    },
+    {
+     "iterations": 1418412,
+     "train_seconds": 207.67075641099927,
+     "nodes_touched": 65701938,
+     "infosets_visited": 654
+    },
+    {
+     "iterations": 4000000,
+     "train_seconds": 504.45954170799905,
+     "nodes_touched": 184938540,
+     "infosets_visited": 654
+    }
+   ],
+   "num_infosets": 654,
+   "nodes_per_iteration": 46.234635,
+   "train_seconds": 504.45954170799905,
+   "iterations": 4000000
+  },
+  "8x8": {
+   "log": [
+    {
+     "iterations": 1000,
+     "train_seconds": 0.15341645799981052,
+     "nodes_touched": 47104,
+     "infosets_visited": 3301
+    },
+    {
+     "iterations": 2820,
+     "train_seconds": 0.3736437530005787,
+     "nodes_touched": 133572,
+     "infosets_visited": 3824
+    },
+    {
+     "iterations": 7953,
+     "train_seconds": 1.0045147650007493,
+     "nodes_touched": 370261,
+     "infosets_visited": 4072
+    },
+    {
+     "iterations": 22427,
+     "train_seconds": 2.9554813210006614,
+     "nodes_touched": 1017537,
+     "infosets_visited": 4261
+    },
+    {
+     "iterations": 63246,
+     "train_seconds": 8.279563324000264,
+     "nodes_touched": 2835575,
+     "infosets_visited": 4304
+    },
+    {
+     "iterations": 178356,
+     "train_seconds": 24.384202721000293,
+     "nodes_touched": 7923038,
+     "infosets_visited": 4366
+    },
+    {
+     "iterations": 502973,
+     "train_seconds": 88.00362817700079,
+     "nodes_touched": 22206740,
+     "infosets_visited": 4410
+    },
+    {
+     "iterations": 1418412,
+     "train_seconds": 219.97294644000067,
+     "nodes_touched": 62798994,
+     "infosets_visited": 4427
+    },
+    {
+     "iterations": 4000000,
+     "train_seconds": 545.8217337470014,
+     "nodes_touched": 178858836,
+     "infosets_visited": 4439
+    }
+   ],
+   "num_infosets": 4544,
+   "nodes_per_iteration": 44.714709,
+   "train_seconds": 545.8217337470014,
+   "iterations": 4000000
+  },
+  "16x16": {
+   "log": [
+    {
+     "iterations": 1000,
+     "train_seconds": 0.17061120800008212,
+     "nodes_touched": 48301,
+     "infosets_visited": 8011
+    },
+    {
+     "iterations": 2820,
+     "train_seconds": 0.44990830200003984,
+     "nodes_touched": 141058,
+     "infosets_visited": 11885
+    },
+    {
+     "iterations": 7953,
+     "train_seconds": 1.4323438779993012,
+     "nodes_touched": 394465,
+     "infosets_visited": 14252
+    },
+    {
+     "iterations": 22427,
+     "train_seconds": 3.5143850459990063,
+     "nodes_touched": 1057244,
+     "infosets_visited": 15653
+    },
+    {
+     "iterations": 63246,
+     "train_seconds": 9.128528238999024,
+     "nodes_touched": 2870872,
+     "infosets_visited": 16310
+    },
+    {
+     "iterations": 178356,
+     "train_seconds": 25.252372653999373,
+     "nodes_touched": 7886275,
+     "infosets_visited": 16712
+    },
+    {
+     "iterations": 502973,
+     "train_seconds": 73.50528822199976,
+     "nodes_touched": 22018408,
+     "infosets_visited": 16920
+    },
+    {
+     "iterations": 1418412,
+     "train_seconds": 216.4521586689998,
+     "nodes_touched": 61766322,
+     "infosets_visited": 17031
+    },
+    {
+     "iterations": 4000000,
+     "train_seconds": 623.9049908329998,
+     "nodes_touched": 174698054,
+     "infosets_visited": 17148
+    }
+   ],
+   "num_infosets": 18048,
+   "nodes_per_iteration": 43.6745135,
+   "train_seconds": 623.9049908329998,
+   "iterations": 4000000
+  },
+  "169x8": {
+   "log": [
+    {
+     "iterations": 1000,
+     "train_seconds": 0.17002844899980118,
+     "nodes_touched": 42540,
+     "infosets_visited": 13416
+    },
+    {
+     "iterations": 2820,
+     "train_seconds": 0.4668884350003282,
+     "nodes_touched": 130521,
+     "infosets_visited": 27600
+    },
+    {
+     "iterations": 7953,
+     "train_seconds": 1.4983608290003758,
+     "nodes_touched": 393048,
+     "infosets_visited": 47596
+    },
+    {
+     "iterations": 22427,
+     "train_seconds": 4.536240576000637,
+     "nodes_touched": 1129502,
+     "infosets_visited": 65806
+    },
+    {
+     "iterations": 63246,
+     "train_seconds": 13.290082483001243,
+     "nodes_touched": 3077767,
+     "infosets_visited": 77190
+    },
+    {
+     "iterations": 178356,
+     "train_seconds": 34.564765895001074,
+     "nodes_touched": 8296176,
+     "infosets_visited": 82647
+    },
+    {
+     "iterations": 502973,
+     "train_seconds": 96.42920093600151,
+     "nodes_touched": 22641505,
+     "infosets_visited": 85732
+    },
+    {
+     "iterations": 1418412,
+     "train_seconds": 283.1224650030008,
+     "nodes_touched": 62753503,
+     "infosets_visited": 86977
+    },
+    {
+     "iterations": 4000000,
+     "train_seconds": 827.159225753001,
+     "nodes_touched": 176211118,
+     "infosets_visited": 87692
+    }
+   ],
+   "num_infosets": 95992,
+   "nodes_per_iteration": 44.0527795,
+   "train_seconds": 827.159225753001,
+   "iterations": 4000000
+  },
+  "16x16_linear": {
+   "log": [
+    {
+     "iterations": 1000,
+     "train_seconds": 0.19788927900026465,
+     "nodes_touched": 48301,
+     "infosets_visited": 8011
+    },
+    {
+     "iterations": 2820,
+     "train_seconds": 0.47465352499966684,
+     "nodes_touched": 141058,
+     "infosets_visited": 11885
+    },
+    {
+     "iterations": 7953,
+     "train_seconds": 1.2494443259993204,
+     "nodes_touched": 394465,
+     "infosets_visited": 14252
+    },
+    {
+     "iterations": 22427,
+     "train_seconds": 3.530824959999336,
+     "nodes_touched": 1057244,
+     "infosets_visited": 15653
+    },
+    {
+     "iterations": 63246,
+     "train_seconds": 8.93754570100009,
+     "nodes_touched": 2870872,
+     "infosets_visited": 16310
+    },
+    {
+     "iterations": 178356,
+     "train_seconds": 25.160194751000745,
+     "nodes_touched": 7886275,
+     "infosets_visited": 16712
+    },
+    {
+     "iterations": 502973,
+     "train_seconds": 73.63397776500096,
+     "nodes_touched": 22018408,
+     "infosets_visited": 16920
+    },
+    {
+     "iterations": 1418412,
+     "train_seconds": 247.21556572100144,
+     "nodes_touched": 61766322,
+     "infosets_visited": 17031
+    },
+    {
+     "iterations": 4000000,
+     "train_seconds": 565.8146521070021,
+     "nodes_touched": 174698054,
+     "infosets_visited": 17148
+    }
+   ],
+   "num_infosets": 18048,
+   "nodes_per_iteration": 43.6745135,
+   "train_seconds": 565.8146521070021,
+   "iterations": 4000000
+  }
+ },
+ "vs_baselines": [
+  {
+   "a": "cfr_3x3@4000000",
+   "b": "random",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1000,
+   "chips_per_hand": 1.15719,
+   "ci95_chips": 0.022762361228605203,
+   "bb_per_100": 57.8595,
+   "ci95_bb100": 1.1381180614302602,
+   "sd_pair": 3.6724952247908726,
+   "sd_single_hand": 6.873625473123441,
+   "seconds": 1.323730138999963,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('3x3', 4000000)",
+   "b_spec": "random"
+  },
+  {
+   "a": "cfr_3x3@4000000",
+   "b": "always_call",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1001,
+   "chips_per_hand": 0.385715,
+   "ci95_chips": 0.012466211548673644,
+   "bb_per_100": 19.28575,
+   "ci95_bb100": 0.6233105774336822,
+   "sd_pair": 2.0113072595563124,
+   "sd_single_hand": 6.079339296960064,
+   "seconds": 1.6265056290003486,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('3x3', 4000000)",
+   "b_spec": "always_call"
+  },
+  {
+   "a": "cfr_3x3@4000000",
+   "b": "always_raise",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1002,
+   "chips_per_hand": 1.236325,
+   "ci95_chips": 0.03196330293632458,
+   "bb_per_100": 61.81625,
+   "ci95_bb100": 1.598165146816229,
+   "sd_pair": 5.1569815724864085,
+   "sd_single_hand": 11.420221476560151,
+   "seconds": 1.635891193000134,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('3x3', 4000000)",
+   "b_spec": "always_raise"
+  },
+  {
+   "a": "cfr_3x3@4000000",
+   "b": "rule_based",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1003,
+   "chips_per_hand": 0.04906,
+   "ci95_chips": 0.012979184476380598,
+   "bb_per_100": 2.453,
+   "ci95_bb100": 0.6489592238190299,
+   "sd_pair": 2.0940706692276834,
+   "sd_single_hand": 6.820395744960931,
+   "seconds": 1.5238072219999594,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('3x3', 4000000)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_8x8@4000000",
+   "b": "random",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1004,
+   "chips_per_hand": 1.068965,
+   "ci95_chips": 0.021887690456422203,
+   "bb_per_100": 53.448249999999994,
+   "ci95_bb100": 1.0943845228211102,
+   "sd_pair": 3.531375232807376,
+   "sd_single_hand": 6.774148201599856,
+   "seconds": 1.5403787429995646,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('8x8', 4000000)",
+   "b_spec": "random"
+  },
+  {
+   "a": "cfr_8x8@4000000",
+   "b": "always_call",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1005,
+   "chips_per_hand": 0.48544,
+   "ci95_chips": 0.01158222845975779,
+   "bb_per_100": 24.272,
+   "ci95_bb100": 0.5791114229878895,
+   "sd_pair": 1.868684811900943,
+   "sd_single_hand": 6.060857150625974,
+   "seconds": 1.303386151000268,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('8x8', 4000000)",
+   "b_spec": "always_call"
+  },
+  {
+   "a": "cfr_8x8@4000000",
+   "b": "always_raise",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1006,
+   "chips_per_hand": 1.010275,
+   "ci95_chips": 0.028600372688130635,
+   "bb_per_100": 50.51375,
+   "ci95_bb100": 1.4300186344065318,
+   "sd_pair": 4.614404062457417,
+   "sd_single_hand": 10.979252705853881,
+   "seconds": 1.5204434110000875,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('8x8', 4000000)",
+   "b_spec": "always_raise"
+  },
+  {
+   "a": "cfr_8x8@4000000",
+   "b": "rule_based",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1007,
+   "chips_per_hand": 0.131845,
+   "ci95_chips": 0.013482159883421009,
+   "bb_per_100": 6.59225,
+   "ci95_bb100": 0.6741079941710504,
+   "sd_pair": 2.1752210719469685,
+   "sd_single_hand": 6.635515538544433,
+   "seconds": 1.8961509020000449,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('8x8', 4000000)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_16x16@4000000",
+   "b": "random",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1008,
+   "chips_per_hand": 1.05454,
+   "ci95_chips": 0.02165437453911198,
+   "bb_per_100": 52.727000000000004,
+   "ci95_bb100": 1.0827187269555991,
+   "sd_pair": 3.493731880099631,
+   "sd_single_hand": 6.640104697781804,
+   "seconds": 1.670183014000031,
+   "unseen_frac_a": 5.648616512600652e-06,
+   "a_spec": "('16x16', 4000000)",
+   "b_spec": "random"
+  },
+  {
+   "a": "cfr_16x16@4000000",
+   "b": "always_call",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1009,
+   "chips_per_hand": 0.4809,
+   "ci95_chips": 0.01219741230703094,
+   "bb_per_100": 24.044999999999998,
+   "ci95_bb100": 0.609870615351547,
+   "sd_pair": 1.967939002570755,
+   "sd_single_hand": 6.026886611976563,
+   "seconds": 1.2679397579995566,
+   "unseen_frac_a": 2.6169241720051918e-06,
+   "a_spec": "('16x16', 4000000)",
+   "b_spec": "always_call"
+  },
+  {
+   "a": "cfr_16x16@4000000",
+   "b": "always_raise",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1010,
+   "chips_per_hand": 1.056785,
+   "ci95_chips": 0.028647726087396182,
+   "bb_per_100": 52.83925000000001,
+   "ci95_bb100": 1.432386304369809,
+   "sd_pair": 4.622044092897748,
+   "sd_single_hand": 10.971391714448151,
+   "seconds": 1.5479325229998722,
+   "unseen_frac_a": 9.543699806103833e-06,
+   "a_spec": "('16x16', 4000000)",
+   "b_spec": "always_raise"
+  },
+  {
+   "a": "cfr_16x16@4000000",
+   "b": "rule_based",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1011,
+   "chips_per_hand": 0.141705,
+   "ci95_chips": 0.012860774521020902,
+   "bb_per_100": 7.08525,
+   "ci95_bb100": 0.6430387260510451,
+   "sd_pair": 2.074966324504443,
+   "sd_single_hand": 6.608990778227116,
+   "seconds": 1.4894604720002462,
+   "unseen_frac_a": 5.441791873228017e-06,
+   "a_spec": "('16x16', 4000000)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_169x8@4000000",
+   "b": "random",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1012,
+   "chips_per_hand": 1.08022,
+   "ci95_chips": 0.021928011821286713,
+   "bb_per_100": 54.010999999999996,
+   "ci95_bb100": 1.0964005910643357,
+   "sd_pair": 3.5378807099164855,
+   "sd_single_hand": 6.698227044439102,
+   "seconds": 1.4979563369997777,
+   "unseen_frac_a": 1.6797735665232327e-05,
+   "a_spec": "('169x8', 4000000)",
+   "b_spec": "random"
+  },
+  {
+   "a": "cfr_169x8@4000000",
+   "b": "always_call",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1013,
+   "chips_per_hand": 0.464815,
+   "ci95_chips": 0.012003127085414478,
+   "bb_per_100": 23.24075,
+   "ci95_bb100": 0.6001563542707239,
+   "sd_pair": 1.9365928895085815,
+   "sd_single_hand": 5.9847708349375806,
+   "seconds": 1.4102029870000479,
+   "unseen_frac_a": 1.5624959310001795e-05,
+   "a_spec": "('169x8', 4000000)",
+   "b_spec": "always_call"
+  },
+  {
+   "a": "cfr_169x8@4000000",
+   "b": "always_raise",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1014,
+   "chips_per_hand": 1.03056,
+   "ci95_chips": 0.029619695132099843,
+   "bb_per_100": 51.528,
+   "ci95_bb100": 1.480984756604992,
+   "sd_pair": 4.778862255981502,
+   "sd_single_hand": 11.078959091437493,
+   "seconds": 1.6896722780002165,
+   "unseen_frac_a": 6.582253281895432e-05,
+   "a_spec": "('169x8', 4000000)",
+   "b_spec": "always_raise"
+  },
+  {
+   "a": "cfr_169x8@4000000",
+   "b": "rule_based",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1015,
+   "chips_per_hand": 0.11251,
+   "ci95_chips": 0.013759752508241173,
+   "bb_per_100": 5.6255,
+   "ci95_bb100": 0.6879876254120587,
+   "sd_pair": 2.2200080595029026,
+   "sd_single_hand": 6.738247460377837,
+   "seconds": 1.7492364190002263,
+   "unseen_frac_a": 2.9718324318774956e-05,
+   "a_spec": "('169x8', 4000000)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_16x16_linear@4000000",
+   "b": "random",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1016,
+   "chips_per_hand": 1.05776,
+   "ci95_chips": 0.021669952719218996,
+   "bb_per_100": 52.888000000000005,
+   "ci95_bb100": 1.0834976359609498,
+   "sd_pair": 3.496245274535269,
+   "sd_single_hand": 6.675375135251349,
+   "seconds": 1.3880967200002488,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('16x16_linear', 4000000)",
+   "b_spec": "random"
+  },
+  {
+   "a": "cfr_16x16_linear@4000000",
+   "b": "always_call",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1017,
+   "chips_per_hand": 0.47309,
+   "ci95_chips": 0.012168481900636087,
+   "bb_per_100": 23.6545,
+   "ci95_bb100": 0.6084240950318043,
+   "sd_pair": 1.9632713506400388,
+   "sd_single_hand": 6.015156118724711,
+   "seconds": 1.2408717980006259,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('16x16_linear', 4000000)",
+   "b_spec": "always_call"
+  },
+  {
+   "a": "cfr_16x16_linear@4000000",
+   "b": "always_raise",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1018,
+   "chips_per_hand": 1.035935,
+   "ci95_chips": 0.028549449310961,
+   "bb_per_100": 51.79675,
+   "ci95_bb100": 1.42747246554805,
+   "sd_pair": 4.606188049293955,
+   "sd_single_hand": 10.964777640727016,
+   "seconds": 1.5302791739995882,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('16x16_linear', 4000000)",
+   "b_spec": "always_raise"
+  },
+  {
+   "a": "cfr_16x16_linear@4000000",
+   "b": "rule_based",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1019,
+   "chips_per_hand": 0.139345,
+   "ci95_chips": 0.012590130954320931,
+   "bb_per_100": 6.96725,
+   "ci95_bb100": 0.6295065477160465,
+   "sd_pair": 2.031300502828749,
+   "sd_single_hand": 6.5809714124092125,
+   "seconds": 1.54055429500022,
+   "unseen_frac_a": 0.0,
+   "a_spec": "('16x16_linear', 4000000)",
+   "b_spec": "rule_based"
+  }
+ ],
+ "ablation": [
+  {
+   "a": "cfr_8x8@4000000",
+   "b": "cfr_3x3@4000000",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1020,
+   "chips_per_hand": 0.065965,
+   "ci95_chips": 0.013242272279205394,
+   "bb_per_100": 3.29825,
+   "ci95_bb100": 0.6621136139602697,
+   "sd_pair": 2.136517438693787,
+   "sd_single_hand": 7.4380756148878,
+   "seconds": 1.6127753319997282,
+   "unseen_frac_a": 0.0,
+   "unseen_frac_b": 0.0,
+   "a_spec": "('8x8', 4000000)",
+   "b_spec": "('3x3', 4000000)"
+  },
+  {
+   "a": "cfr_16x16@4000000",
+   "b": "cfr_3x3@4000000",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1021,
+   "chips_per_hand": 0.06779,
+   "ci95_chips": 0.013032966510544518,
+   "bb_per_100": 3.3895,
+   "ci95_bb100": 0.651648325527226,
+   "sd_pair": 2.1027479001029374,
+   "sd_single_hand": 7.366306340343918,
+   "seconds": 1.6354965140008062,
+   "unseen_frac_a": 6.994702678504812e-06,
+   "unseen_frac_b": 0.0,
+   "a_spec": "('16x16', 4000000)",
+   "b_spec": "('3x3', 4000000)"
+  },
+  {
+   "a": "cfr_169x8@4000000",
+   "b": "cfr_3x3@4000000",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1022,
+   "chips_per_hand": 0.04655,
+   "ci95_chips": 0.014170251523309045,
+   "bb_per_100": 2.3275,
+   "ci95_bb100": 0.7085125761654523,
+   "sd_pair": 2.2862382566901607,
+   "sd_single_hand": 7.445854790924657,
+   "seconds": 1.9501971310000954,
+   "unseen_frac_a": 1.8672828700137714e-05,
+   "unseen_frac_b": 0.0,
+   "a_spec": "('169x8', 4000000)",
+   "b_spec": "('3x3', 4000000)"
+  },
+  {
+   "a": "cfr_16x16_linear@4000000",
+   "b": "cfr_3x3@4000000",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1023,
+   "chips_per_hand": 0.08202,
+   "ci95_chips": 0.012898402493488193,
+   "bb_per_100": 4.101,
+   "ci95_bb100": 0.6449201246744096,
+   "sd_pair": 2.0810372478070325,
+   "sd_single_hand": 7.371042755120403,
+   "seconds": 1.7414965629996004,
+   "unseen_frac_a": 0.0,
+   "unseen_frac_b": 0.0,
+   "a_spec": "('16x16_linear', 4000000)",
+   "b_spec": "('3x3', 4000000)"
+  },
+  {
+   "a": "cfr_16x16@4000000",
+   "b": "cfr_8x8@4000000",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1024,
+   "chips_per_hand": -0.000955,
+   "ci95_chips": 0.01003084031082247,
+   "bb_per_100": -0.04775,
+   "ci95_bb100": 0.5015420155411234,
+   "sd_pair": 1.6183827667158337,
+   "sd_single_hand": 7.176954790292371,
+   "seconds": 1.8481280810001408,
+   "unseen_frac_a": 0.0,
+   "unseen_frac_b": 0.0,
+   "a_spec": "('16x16', 4000000)",
+   "b_spec": "('8x8', 4000000)"
+  },
+  {
+   "a": "cfr_169x8@4000000",
+   "b": "cfr_8x8@4000000",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1025,
+   "chips_per_hand": -0.01693,
+   "ci95_chips": 0.011370740343319828,
+   "bb_per_100": -0.8465,
+   "ci95_bb100": 0.5685370171659914,
+   "sd_pair": 1.8345631717987563,
+   "sd_single_hand": 7.247496583901737,
+   "seconds": 2.0477725880000435,
+   "unseen_frac_a": 2.981740281246918e-05,
+   "unseen_frac_b": 0.0,
+   "a_spec": "('169x8', 4000000)",
+   "b_spec": "('8x8', 4000000)"
+  },
+  {
+   "a": "cfr_16x16_linear@4000000",
+   "b": "cfr_8x8@4000000",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1026,
+   "chips_per_hand": 0.010145,
+   "ci95_chips": 0.009709291070373494,
+   "bb_per_100": 0.50725,
+   "ci95_bb100": 0.4854645535186747,
+   "sd_pair": 1.5665037881588997,
+   "sd_single_hand": 7.159087394551293,
+   "seconds": 1.7821925260004718,
+   "unseen_frac_a": 0.0,
+   "unseen_frac_b": 0.0,
+   "a_spec": "('16x16_linear', 4000000)",
+   "b_spec": "('8x8', 4000000)"
+  },
+  {
+   "a": "cfr_169x8@4000000",
+   "b": "cfr_16x16@4000000",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1027,
+   "chips_per_hand": -0.017065,
+   "ci95_chips": 0.011467525209724928,
+   "bb_per_100": -0.8532500000000001,
+   "ci95_bb100": 0.5733762604862463,
+   "sd_pair": 1.8501785095985128,
+   "sd_single_hand": 7.216951751468609,
+   "seconds": 1.9442288560003362,
+   "unseen_frac_a": 2.8346813818126843e-05,
+   "unseen_frac_b": 9.39595738933324e-06,
+   "a_spec": "('169x8', 4000000)",
+   "b_spec": "('16x16', 4000000)"
+  },
+  {
+   "a": "cfr_16x16_linear@4000000",
+   "b": "cfr_16x16@4000000",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1028,
+   "chips_per_hand": 0.00914,
+   "ci95_chips": 0.0072390500579277515,
+   "bb_per_100": 0.457,
+   "ci95_bb100": 0.3619525028963876,
+   "sd_pair": 1.167953381582936,
+   "sd_single_hand": 7.115651201177597,
+   "seconds": 1.7660795970004983,
+   "unseen_frac_a": 0.0,
+   "unseen_frac_b": 9.438080294468104e-06,
+   "a_spec": "('16x16_linear', 4000000)",
+   "b_spec": "('16x16', 4000000)"
+  },
+  {
+   "a": "cfr_16x16_linear@4000000",
+   "b": "cfr_169x8@4000000",
+   "pairs": 100000,
+   "hands": 200000,
+   "seed": 1029,
+   "chips_per_hand": 0.042815,
+   "ci95_chips": 0.01137589312402398,
+   "bb_per_100": 2.14075,
+   "ci95_bb100": 0.568794656201199,
+   "sd_pair": 1.8353945250287813,
+   "sd_single_hand": 7.135714260098985,
+   "seconds": 1.8952566739999384,
+   "unseen_frac_a": 0.0,
+   "unseen_frac_b": 4.233620592330561e-05,
+   "a_spec": "('16x16_linear', 4000000)",
+   "b_spec": "('169x8', 4000000)"
+  }
+ ],
+ "learning_curve": [
+  {
+   "a": "cfr_16x16@1000",
+   "b": "rule_based",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1030,
+   "chips_per_hand": -1.18305,
+   "ci95_chips": 0.03976843366761896,
+   "bb_per_100": -59.152499999999996,
+   "ci95_bb100": 1.988421683380948,
+   "sd_pair": 4.058003435471322,
+   "sd_single_hand": 7.365030163964565,
+   "seconds": 0.5903707050001685,
+   "unseen_frac_a": 0.06828980980239037,
+   "a_spec": "('16x16', 1000)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_16x16@1000",
+   "b": "cfr_16x16@4000000",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1031,
+   "chips_per_hand": -0.937675,
+   "ci95_chips": 0.037018564174426234,
+   "bb_per_100": -46.88375,
+   "ci95_bb100": 1.8509282087213117,
+   "sd_pair": 3.7774045075945137,
+   "sd_single_hand": 7.280857012190997,
+   "seconds": 0.7213758379994033,
+   "unseen_frac_a": 0.06972490623903042,
+   "unseen_frac_b": 5.748910581444816e-06,
+   "a_spec": "('16x16', 1000)",
+   "b_spec": "('16x16', 4000000)"
+  },
+  {
+   "a": "cfr_16x16@2820",
+   "b": "rule_based",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1032,
+   "chips_per_hand": -1.1206625,
+   "ci95_chips": 0.03948421414713245,
+   "bb_per_100": -56.033125,
+   "ci95_bb100": 1.9742107073566224,
+   "sd_pair": 4.029001443584944,
+   "sd_single_hand": 7.916218305498308,
+   "seconds": 0.6393618600004629,
+   "unseen_frac_a": 0.018062610137866694,
+   "a_spec": "('16x16', 2820)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_16x16@2820",
+   "b": "cfr_16x16@4000000",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1033,
+   "chips_per_hand": -0.838475,
+   "ci95_chips": 0.03566577793655804,
+   "bb_per_100": -41.92375,
+   "ci95_bb100": 1.7832888968279021,
+   "sd_pair": 3.6393650955671473,
+   "sd_single_hand": 7.76352872467356,
+   "seconds": 0.7286175259996526,
+   "unseen_frac_a": 0.018161227834897927,
+   "unseen_frac_b": 1.1154676319179908e-05,
+   "a_spec": "('16x16', 2820)",
+   "b_spec": "('16x16', 4000000)"
+  },
+  {
+   "a": "cfr_16x16@7953",
+   "b": "rule_based",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1034,
+   "chips_per_hand": -0.8907125,
+   "ci95_chips": 0.0363878792554418,
+   "bb_per_100": -44.535625,
+   "ci95_bb100": 1.8193939627720899,
+   "sd_pair": 3.71304890361651,
+   "sd_single_hand": 7.959243578904575,
+   "seconds": 0.6630089170002975,
+   "unseen_frac_a": 0.0050933562917737365,
+   "a_spec": "('16x16', 7953)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_16x16@7953",
+   "b": "cfr_16x16@4000000",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1035,
+   "chips_per_hand": -0.63355,
+   "ci95_chips": 0.0328638189655558,
+   "bb_per_100": -31.6775,
+   "ci95_bb100": 1.64319094827779,
+   "sd_pair": 3.3534509148526324,
+   "sd_single_hand": 7.8502390802026145,
+   "seconds": 0.7545056319995638,
+   "unseen_frac_a": 0.005167849583617254,
+   "unseen_frac_b": 5.718729984445054e-06,
+   "a_spec": "('16x16', 7953)",
+   "b_spec": "('16x16', 4000000)"
+  },
+  {
+   "a": "cfr_16x16@22427",
+   "b": "rule_based",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1036,
+   "chips_per_hand": -0.5004,
+   "ci95_chips": 0.030757165485693214,
+   "bb_per_100": -25.019999999999996,
+   "ci95_bb100": 1.5378582742846607,
+   "sd_pair": 3.138486274050328,
+   "sd_single_hand": 7.58978290582899,
+   "seconds": 0.6711223140000584,
+   "unseen_frac_a": 0.001408564612004475,
+   "a_spec": "('16x16', 22427)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_16x16@22427",
+   "b": "cfr_16x16@4000000",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1037,
+   "chips_per_hand": -0.4248625,
+   "ci95_chips": 0.028699948811553452,
+   "bb_per_100": -21.243125,
+   "ci95_bb100": 1.4349974405776726,
+   "sd_pair": 2.9285662052605566,
+   "sd_single_hand": 7.605105545956224,
+   "seconds": 0.7122520919992894,
+   "unseen_frac_a": 0.0013502682039583205,
+   "unseen_frac_b": 5.962282600270687e-06,
+   "a_spec": "('16x16', 22427)",
+   "b_spec": "('16x16', 4000000)"
+  },
+  {
+   "a": "cfr_16x16@63246",
+   "b": "rule_based",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1038,
+   "chips_per_hand": -0.163475,
+   "ci95_chips": 0.026468180441642987,
+   "bb_per_100": -8.17375,
+   "ci95_bb100": 1.3234090220821493,
+   "sd_pair": 2.7008347389431617,
+   "sd_single_hand": 7.142281834198366,
+   "seconds": 0.6267422689998057,
+   "unseen_frac_a": 0.00048066182394237473,
+   "a_spec": "('16x16', 63246)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_16x16@63246",
+   "b": "cfr_16x16@4000000",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1039,
+   "chips_per_hand": -0.214125,
+   "ci95_chips": 0.023728772100237498,
+   "bb_per_100": -10.70625,
+   "ci95_bb100": 1.186438605011875,
+   "sd_pair": 2.421303275534439,
+   "sd_single_hand": 7.364919123467506,
+   "seconds": 0.68951796500005,
+   "unseen_frac_a": 0.0005048999628928943,
+   "unseen_frac_b": 5.989422679547918e-06,
+   "a_spec": "('16x16', 63246)",
+   "b_spec": "('16x16', 4000000)"
+  },
+  {
+   "a": "cfr_16x16@178356",
+   "b": "rule_based",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1040,
+   "chips_per_hand": 0.03115,
+   "ci95_chips": 0.023350639574459483,
+   "bb_per_100": 1.5575,
+   "ci95_bb100": 1.167531978722974,
+   "sd_pair": 2.382718323924437,
+   "sd_single_hand": 6.803997507269309,
+   "seconds": 0.5816042950000337,
+   "unseen_frac_a": 0.0001895298306415585,
+   "a_spec": "('16x16', 178356)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_16x16@178356",
+   "b": "cfr_16x16@4000000",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1041,
+   "chips_per_hand": -0.08355,
+   "ci95_chips": 0.01993992467264605,
+   "bb_per_100": -4.1775,
+   "ci95_bb100": 0.9969962336323026,
+   "sd_pair": 2.034686191086332,
+   "sd_single_hand": 7.249497060499491,
+   "seconds": 0.7274794759996439,
+   "unseen_frac_a": 0.00016124793960966055,
+   "unseen_frac_b": 0.0,
+   "a_spec": "('16x16', 178356)",
+   "b_spec": "('16x16', 4000000)"
+  },
+  {
+   "a": "cfr_16x16@502973",
+   "b": "rule_based",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1042,
+   "chips_per_hand": 0.0937375,
+   "ci95_chips": 0.021950266231208545,
+   "bb_per_100": 4.686875,
+   "ci95_bb100": 1.0975133115604272,
+   "sd_pair": 2.2398230848171985,
+   "sd_single_hand": 6.671181791419145,
+   "seconds": 0.6469964580001033,
+   "unseen_frac_a": 4.080883103103512e-05,
+   "a_spec": "('16x16', 502973)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_16x16@502973",
+   "b": "cfr_16x16@4000000",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1043,
+   "chips_per_hand": -0.0422,
+   "ci95_chips": 0.016504172012516877,
+   "bb_per_100": -2.11,
+   "ci95_bb100": 0.8252086006258439,
+   "sd_pair": 1.6840991849507019,
+   "sd_single_hand": 7.091122888863978,
+   "seconds": 0.9223666119996778,
+   "unseen_frac_a": 6.55307994757536e-05,
+   "unseen_frac_b": 1.1892515445404435e-05,
+   "a_spec": "('16x16', 502973)",
+   "b_spec": "('16x16', 4000000)"
+  },
+  {
+   "a": "cfr_16x16@1418412",
+   "b": "rule_based",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1044,
+   "chips_per_hand": 0.137975,
+   "ci95_chips": 0.0208007176463299,
+   "bb_per_100": 6.89875,
+   "ci95_bb100": 1.040035882316495,
+   "sd_pair": 2.1225222088091735,
+   "sd_single_hand": 6.621772436006455,
+   "seconds": 0.7611216369996328,
+   "unseen_frac_a": 3.4220089930396335e-05,
+   "a_spec": "('16x16', 1418412)",
+   "b_spec": "rule_based"
+  },
+  {
+   "a": "cfr_16x16@1418412",
+   "b": "cfr_16x16@4000000",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1045,
+   "chips_per_hand": -0.0106625,
+   "ci95_chips": 0.014109641282359791,
+   "bb_per_100": -0.533125,
+   "ci95_bb100": 0.7054820641179895,
+   "sd_pair": 1.4397593145265093,
+   "sd_single_hand": 7.152599694485897,
+   "seconds": 0.6793692789997294,
+   "unseen_frac_a": 1.7719500310091256e-05,
+   "unseen_frac_b": 0.0,
+   "a_spec": "('16x16', 1418412)",
+   "b_spec": "('16x16', 4000000)"
+  },
+  {
+   "a": "cfr_16x16@4000000",
+   "b": "rule_based",
+   "pairs": 40000,
+   "hands": 80000,
+   "seed": 1046,
+   "chips_per_hand": 0.1440875,
+   "ci95_chips": 0.02030919051678771,
+   "bb_per_100": 7.204375000000001,
+   "ci95_bb100": 1.0154595258393855,
+   "sd_pair": 2.072366379264052,
+   "sd_single_hand": 6.599820550602683,
+   "seconds": 0.6164669779991527,
+   "unseen_frac_a": 2.0410662530105728e-05,
+   "a_spec": "('16x16', 4000000)",
+   "b_spec": "rule_based"
+  }
+ ],
+ "strategy_facts": {
+  "3x3": {
+   "SB open AA (bucket 2): fold/call/raise": [
+    0.0,
+    0.0258,
+    0.9742
+   ],
+   "BB vs SB raise AA: fold/call/raise": [
+    0.0,
+    0.0519,
+    0.9481
+   ],
+   "BB vs SB limp AA: check/raise": [
+    0.0001,
+    0.9999
+   ],
+   "SB open KK (bucket 2): fold/call/raise": [
+    0.0,
+    0.0258,
+    0.9742
+   ],
+   "BB vs SB raise KK: fold/call/raise": [
+    0.0,
+    0.0519,
+    0.9481
+   ],
+   "BB vs SB limp KK: check/raise": [
+    0.0001,
+    0.9999
+   ],
+   "SB open AKs (bucket 2): fold/call/raise": [
+    0.0,
+    0.0258,
+    0.9742
+   ],
+   "BB vs SB raise AKs: fold/call/raise": [
+    0.0,
+    0.0519,
+    0.9481
+   ],
+   "BB vs SB limp AKs: check/raise": [
+    0.0001,
+    0.9999
+   ],
+   "SB open 72o (bucket 0): fold/call/raise": [
+    0.565,
+    0.0728,
+    0.3622
+   ],
+   "BB vs SB raise 72o: fold/call/raise": [
+    0.0005,
+    0.9994,
+    0.0001
+   ],
+   "BB vs SB limp 72o: check/raise": [
+    0.9149,
+    0.0851
+   ],
+   "SB open 32o (bucket 0): fold/call/raise": [
+    0.565,
+    0.0728,
+    0.3622
+   ],
+   "BB vs SB raise 32o: fold/call/raise": [
+    0.0005,
+    0.9994,
+    0.0001
+   ],
+   "BB vs SB limp 32o: check/raise": [
+    0.9149,
+    0.0851
+   ],
+   "SB open overall (combo-weighted): fold/call/raise": [
+    0.1875,
+    0.0603,
+    0.7522
+   ],
+   "Flop, limped pot, BB first: bet with strongest bucket": 0.3821,
+   "Flop, limped pot, BB first: bet with weakest bucket": 0.1031,
+   "Flop, limped pot, BB checks, SB: bet (bluff) with weakest bucket": 0.4164,
+   "Flop, limped pot, BB checks, SB: bet with strongest bucket": 0.9988,
+   "Flop, raised pot, BB first: check with strongest bucket (trap)": 0.6924,
+   "Flop, raised pot, BB checks, SB: bet with weakest bucket (c-bet bluff)": 0.3751,
+   "Flop, raised pot, BB checks, SB: bet with strongest bucket": 1.0,
+   "Flop, raised pot, BB check, SB bet: BB folds weakest bucket": 0.959,
+   "Flop, raised pot, BB check, SB bet: BB check-raises strongest bucket": 1.0
+  },
+  "8x8": {
+   "SB open AA (bucket 7): fold/call/raise": [
+    0.0,
+    0.0052,
+    0.9948
+   ],
+   "BB vs SB raise AA: fold/call/raise": [
+    0.0,
+    0.0006,
+    0.9994
+   ],
+   "BB vs SB limp AA: check/raise": [
+    0.0001,
+    0.9999
+   ],
+   "SB open KK (bucket 7): fold/call/raise": [
+    0.0,
+    0.0052,
+    0.9948
+   ],
+   "BB vs SB raise KK: fold/call/raise": [
+    0.0,
+    0.0006,
+    0.9994
+   ],
+   "BB vs SB limp KK: check/raise": [
+    0.0001,
+    0.9999
+   ],
+   "SB open AKs (bucket 7): fold/call/raise": [
+    0.0,
+    0.0052,
+    0.9948
+   ],
+   "BB vs SB raise AKs: fold/call/raise": [
+    0.0,
+    0.0006,
+    0.9994
+   ],
+   "BB vs SB limp AKs: check/raise": [
+    0.0001,
+    0.9999
+   ],
+   "SB open 72o (bucket 0): fold/call/raise": [
+    0.9995,
+    0.0005,
+    0.0
+   ],
+   "BB vs SB raise 72o: fold/call/raise": [
+    0.0008,
+    0.9992,
+    0.0
+   ],
+   "BB vs SB limp 72o: check/raise": [
+    1.0,
+    0.0
+   ],
+   "SB open 32o (bucket 0): fold/call/raise": [
+    0.9995,
+    0.0005,
+    0.0
+   ],
+   "BB vs SB raise 32o: fold/call/raise": [
+    0.0008,
+    0.9992,
+    0.0
+   ],
+   "BB vs SB limp 32o: check/raise": [
+    1.0,
+    0.0
+   ],
+   "SB open overall (combo-weighted): fold/call/raise": [
+    0.1244,
+    0.1766,
+    0.699
+   ],
+   "Flop, limped pot, BB first: bet with strongest bucket": 0.3739,
+   "Flop, limped pot, BB first: bet with weakest bucket": 0.0099,
+   "Flop, limped pot, BB checks, SB: bet (bluff) with weakest bucket": 0.7389,
+   "Flop, limped pot, BB checks, SB: bet with strongest bucket": 0.9997,
+   "Flop, raised pot, BB first: check with strongest bucket (trap)": 0.9138,
+   "Flop, raised pot, BB checks, SB: bet with weakest bucket (c-bet bluff)": 0.8997,
+   "Flop, raised pot, BB checks, SB: bet with strongest bucket": 1.0,
+   "Flop, raised pot, BB check, SB bet: BB folds weakest bucket": 0.9996,
+   "Flop, raised pot, BB check, SB bet: BB check-raises strongest bucket": 1.0
+  },
+  "16x16": {
+   "SB open AA (bucket 15): fold/call/raise": [
+    0.0,
+    0.0118,
+    0.9882
+   ],
+   "BB vs SB raise AA: fold/call/raise": [
+    0.0,
+    0.0007,
+    0.9993
+   ],
+   "BB vs SB limp AA: check/raise": [
+    0.0004,
+    0.9996
+   ],
+   "SB open KK (bucket 15): fold/call/raise": [
+    0.0,
+    0.0118,
+    0.9882
+   ],
+   "BB vs SB raise KK: fold/call/raise": [
+    0.0,
+    0.0007,
+    0.9993
+   ],
+   "BB vs SB limp KK: check/raise": [
+    0.0004,
+    0.9996
+   ],
+   "SB open AKs (bucket 15): fold/call/raise": [
+    0.0,
+    0.0118,
+    0.9882
+   ],
+   "BB vs SB raise AKs: fold/call/raise": [
+    0.0,
+    0.0007,
+    0.9993
+   ],
+   "BB vs SB limp AKs: check/raise": [
+    0.0004,
+    0.9996
+   ],
+   "SB open 72o (bucket 0): fold/call/raise": [
+    0.9995,
+    0.0,
+    0.0005
+   ],
+   "BB vs SB raise 72o: fold/call/raise": [
+    0.0802,
+    0.9196,
+    0.0002
+   ],
+   "BB vs SB limp 72o: check/raise": [
+    0.9951,
+    0.0049
+   ],
+   "SB open 32o (bucket 0): fold/call/raise": [
+    0.9995,
+    0.0,
+    0.0005
+   ],
+   "BB vs SB raise 32o: fold/call/raise": [
+    0.0802,
+    0.9196,
+    0.0002
+   ],
+   "BB vs SB limp 32o: check/raise": [
+    0.9951,
+    0.0049
+   ],
+   "SB open overall (combo-weighted): fold/call/raise": [
+    0.1777,
+    0.1011,
+    0.7213
+   ],
+   "Flop, limped pot, BB first: bet with strongest bucket": 0.3172,
+   "Flop, limped pot, BB first: bet with weakest bucket": 0.0004,
+   "Flop, limped pot, BB checks, SB: bet (bluff) with weakest bucket": 0.8203,
+   "Flop, limped pot, BB checks, SB: bet with strongest bucket": 0.9987,
+   "Flop, raised pot, BB first: check with strongest bucket (trap)": 0.7185,
+   "Flop, raised pot, BB checks, SB: bet with weakest bucket (c-bet bluff)": 0.952,
+   "Flop, raised pot, BB checks, SB: bet with strongest bucket": 0.9996,
+   "Flop, raised pot, BB check, SB bet: BB folds weakest bucket": 0.999,
+   "Flop, raised pot, BB check, SB bet: BB check-raises strongest bucket": 0.9998
+  },
+  "169x8": {
+   "SB open AA (bucket 168): fold/call/raise": [
+    0.0,
+    0.0415,
+    0.9585
+   ],
+   "BB vs SB raise AA: fold/call/raise": [
+    0.0004,
+    0.0001,
+    0.9995
+   ],
+   "BB vs SB limp AA: check/raise": [
+    0.0002,
+    0.9998
+   ],
+   "SB open KK (bucket 167): fold/call/raise": [
+    0.0,
+    0.1808,
+    0.8192
+   ],
+   "BB vs SB raise KK: fold/call/raise": [
+    0.0001,
+    0.0028,
+    0.9971
+   ],
+   "BB vs SB limp KK: check/raise": [
+    0.0095,
+    0.9905
+   ],
+   "SB open AKs (bucket 161): fold/call/raise": [
+    0.0001,
+    0.2889,
+    0.711
+   ],
+   "BB vs SB raise AKs: fold/call/raise": [
+    0.0004,
+    0.0007,
+    0.9989
+   ],
+   "BB vs SB limp AKs: check/raise": [
+    0.064,
+    0.936
+   ],
+   "SB open 72o (bucket 4): fold/call/raise": [
+    0.9832,
+    0.0153,
+    0.0015
+   ],
+   "BB vs SB raise 72o: fold/call/raise": [
+    0.9986,
+    0.0011,
+    0.0003
+   ],
+   "BB vs SB limp 72o: check/raise": [
+    0.9995,
+    0.0005
+   ],
+   "SB open 32o (bucket 0): fold/call/raise": [
+    0.9933,
+    0.0,
+    0.0067
+   ],
+   "BB vs SB raise 32o: fold/call/raise": [
+    0.9972,
+    0.0028,
+    0.0
+   ],
+   "BB vs SB limp 32o: check/raise": [
+    0.9988,
+    0.0012
+   ],
+   "SB open overall (combo-weighted): fold/call/raise": [
+    0.1599,
+    0.1736,
+    0.6665
+   ],
+   "Flop, limped pot, BB first: bet with strongest bucket": 0.4129,
+   "Flop, limped pot, BB first: bet with weakest bucket": 0.0157,
+   "Flop, limped pot, BB checks, SB: bet (bluff) with weakest bucket": 0.7287,
+   "Flop, limped pot, BB checks, SB: bet with strongest bucket": 0.9874,
+   "Flop, raised pot, BB first: check with strongest bucket (trap)": 0.8103,
+   "Flop, raised pot, BB checks, SB: bet with weakest bucket (c-bet bluff)": 0.8698,
+   "Flop, raised pot, BB checks, SB: bet with strongest bucket": 0.9981,
+   "Flop, raised pot, BB check, SB bet: BB folds weakest bucket": 0.9943,
+   "Flop, raised pot, BB check, SB bet: BB check-raises strongest bucket": 0.9988
+  },
+  "16x16_linear": {
+   "SB open AA (bucket 15): fold/call/raise": [
+    0.0,
+    0.0006,
+    0.9994
+   ],
+   "BB vs SB raise AA: fold/call/raise": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "BB vs SB limp AA: check/raise": [
+    0.0,
+    1.0
+   ],
+   "SB open KK (bucket 15): fold/call/raise": [
+    0.0,
+    0.0006,
+    0.9994
+   ],
+   "BB vs SB raise KK: fold/call/raise": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "BB vs SB limp KK: check/raise": [
+    0.0,
+    1.0
+   ],
+   "SB open AKs (bucket 15): fold/call/raise": [
+    0.0,
+    0.0006,
+    0.9994
+   ],
+   "BB vs SB raise AKs: fold/call/raise": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "BB vs SB limp AKs: check/raise": [
+    0.0,
+    1.0
+   ],
+   "SB open 72o (bucket 0): fold/call/raise": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "BB vs SB raise 72o: fold/call/raise": [
+    0.0068,
+    0.9932,
+    0.0
+   ],
+   "BB vs SB limp 72o: check/raise": [
+    0.9998,
+    0.0002
+   ],
+   "SB open 32o (bucket 0): fold/call/raise": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "BB vs SB raise 32o: fold/call/raise": [
+    0.0068,
+    0.9932,
+    0.0
+   ],
+   "BB vs SB limp 32o: check/raise": [
+    0.9998,
+    0.0002
+   ],
+   "SB open overall (combo-weighted): fold/call/raise": [
+    0.1766,
+    0.0977,
+    0.7257
+   ],
+   "Flop, limped pot, BB first: bet with strongest bucket": 0.2392,
+   "Flop, limped pot, BB first: bet with weakest bucket": 0.0,
+   "Flop, limped pot, BB checks, SB: bet (bluff) with weakest bucket": 0.7695,
+   "Flop, limped pot, BB checks, SB: bet with strongest bucket": 1.0,
+   "Flop, raised pot, BB first: check with strongest bucket (trap)": 0.7153,
+   "Flop, raised pot, BB checks, SB: bet with weakest bucket (c-bet bluff)": 0.9662,
+   "Flop, raised pot, BB checks, SB: bet with strongest bucket": 1.0,
+   "Flop, raised pot, BB check, SB bet: BB folds weakest bucket": 0.9996,
+   "Flop, raised pot, BB check, SB bet: BB check-raises strongest bucket": 1.0
+  }
+ },
+ "total_seconds": 1740.2692537410003
+}

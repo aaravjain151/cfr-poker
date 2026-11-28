@@ -1,0 +1,17 @@
+{
+ "big": "58%",
+ "title": "of hands the small blind should shove at 10 big blinds",
+ "lede": "Real Texas Hold'em, solved two ways. <b>Exact:</b> the push-or-fold endgame over all 169 starting hands, CFR+ to under 10⁻⁴ bb exploitability; published Nash charts say 56.6%. <b>Abstracted:</b> limit Hold'em through the flop, where bucketed MCCFR beats a hand-strength player by <b>+7.1 ± 0.6</b> big blinds per 100 hands.",
+ "note": "Push/fold: heads-up, no ante, class-vs-class all-in equities with card removal; 5 bb differs more (calls 62% vs 69%). Limit: betting on preflop and flop only, turn and river checked down; 16×16 E[HS] buckets; 4M MCCFR iterations; 200k duplicate hands per matchup. Win rates, not an exploitability bound.",
+ "talk": "in about thirty seconds: at 10 big blinds the small blind should shove 58% of hands, within two points of published Nash charts. And in limit Hold'em through the flop, with hands grouped into strength buckets, it beats a hand-strength rule player by about 7 big blinds per 100 hands.",
+ "validation": "My push/fold solution matches published Nash charts to within 1.8 percentage points at 10, 15 and 20 big blinds; for example 58.4% versus 56.6% shoves at 10 big blinds.",
+ "numbers": {
+  "shove_pct": 58.429,
+  "call_pct": 37.365,
+  "exploitability": 8.683674371904801e-05,
+  "pub_shove": 56.6,
+  "pub_call": 38.5,
+  "limit_vs_rule_bb100": 7.08525,
+  "limit_vs_rule_ci": 0.6430387260510451
+ }
+}

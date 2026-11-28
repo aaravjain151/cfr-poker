@@ -1,26 +1,29 @@
-# cfr-poker
+# Teaching a computer to bluff
 
-Counterfactual regret minimization (CFR, CFR+, Monte Carlo CFR) for Kuhn poker and
-Leduc Hold'em. This is a CS 5100 (Foundations of AI, Northeastern, Fall 2026) final project.
+Counterfactual regret minimization for poker, built from scratch in Python and NumPy.
+CS 5100 Foundations of AI final project, Northeastern University, Fall 2026. Aarav Jain.
 
-**Status:** the game engines and exact exploitability evaluation are done and validated.
-The solvers are next.
+## What's here
+- **Games:** Kuhn poker, Leduc Hold'em, heads-up push/fold Texas Hold'em, and limit Hold'em to the flop.
+- **Solvers:** CFR, CFR+, Discounted CFR, Monte Carlo CFR (external and outcome sampling), plus a
+  sampled-chance MCCFR for abstracted Hold'em. Baselines: self-play Q-learning and four fixed players.
+- **Evaluation:** exact best response and exploitability, exact head-to-head (both seats), duplicate-deal
+  simulation for Hold'em.
+
+## Results at a glance
+| | |
+|---|---|
+| Leduc, same compute (5×10⁷ nodes) | CFR+ 4.0×10⁻⁵, Discounted CFR 1.9×10⁻⁵, CFR 4.6×10⁻³ chips/hand exploitable |
+| Kuhn bluff | J bets 20%, K bets 61% (ratio 3.00; theory 3) |
+| Measured rates (Leduc) | CFR+ ∝ T^−1.8, Discounted CFR ∝ T^−1.7, CFR ∝ T^−0.9 |
+| Push/fold Hold'em, 10 bb | small blind shoves 58.4% (published Nash 56.6%) |
+| Limit Hold'em to the flop | +7.1 ± 0.6 bb/100 vs a hand-strength rule player |
+| Validation | CFR, CFR+, DCFR match OpenSpiel step for step (≤10⁻¹¹); 179 tests |
 
 ## Quick start
 ```bash
-python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 python -m pytest -q
 python scripts/inspect_game.py leduc
 ```
-
-## What is verified
-| Check | Result |
-|---|---|
-| Kuhn equilibrium (α = 0, 1/6, 1/3): game value | −1/18 |
-| Kuhn equilibrium: exploitability | 0 |
-| Uniform-policy exploitability, Kuhn / Leduc | 0.458333 / 2.373611 (matches OpenSpiel) |
-| Random policies, full game-tree lockstep vs OpenSpiel | identical rules, payoffs, exploitability |
-| Information sets, Kuhn / Leduc (suit-isomorphic) | 12 / 288 |
-
-See `skills.md` for architecture, conventions and the roadmap.
+See `skills.md` for architecture, conventions, commands and the full experiment pipeline.

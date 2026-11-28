@@ -17,20 +17,20 @@ P = ROOT / "poster"
 
 CSS = """
 @page { size: letter; margin: 0.6in 0.7in; }
-body { font: 10.5pt/1.5 Inter, sans-serif; color: #14202B; }
-h1 { font: 800 22pt/1.1 'Inter Display'; letter-spacing: -.02em; margin: 0 0 4pt; }
-h1 + p { color: #5C6670; margin-top: 0; }
-h2 { font: 700 12.5pt Inter; color: #0F5B44; margin: 16pt 0 4pt; border-bottom: 1.5px solid #0F5B44; padding-bottom: 2pt; }
+body { font: 10.5pt/1.5 Geist, sans-serif; color: #171717; }
+h1 { font: 300 24pt/1.1 Geist; letter-spacing: -.02em; margin: 0 0 4pt; }
+h1 + p { color: #6b6b6b; margin-top: 0; }
+h2 { font: 500 12.5pt Geist; color: #171717; margin: 16pt 0 4pt; border-bottom: 1px solid #e5e5e5; padding-bottom: 3pt; }
 p { margin: 4pt 0 8pt; }
-strong { color: #0F5B44; }
-.kicker { font: 600 8.5pt Inter; letter-spacing: .14em; text-transform: uppercase; color: #A8842F; }
+strong { color: #c62f36; font-weight: 500; }
+.kicker { font: 500 8.5pt Geist; letter-spacing: .08em; text-transform: uppercase; color: #6b6b6b; }
 table { border-collapse: collapse; width: 100%; font-size: 10pt; margin: 6pt 0 10pt; }
-td { padding: 4pt 6pt; border-bottom: 1px solid #DDD7CB; vertical-align: top; }
-td:first-child { color: #5C6670; width: 52%; }
-td:last-child { font-weight: 700; }
-.qa { break-inside: avoid; margin: 0 0 9pt; padding: 7pt 10pt; background: #F6F3EC; border-radius: 8px; }
-.qa .q { font-weight: 700; margin-bottom: 2pt; }
-.qa .a { color: #2A3540; }
+td { padding: 4pt 6pt; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+td:first-child { color: #6b6b6b; width: 52%; }
+td:last-child { font-weight: 500; font-family: 'Geist Mono'; }
+.qa { break-inside: avoid; margin: 0 0 9pt; padding: 7pt 10pt; background: #fafafa; border-radius: 8px; }
+.qa .q { font-weight: 500; margin-bottom: 2pt; }
+.qa .a { color: #404040; }
 .pb { break-before: page; }
 """
 
@@ -60,10 +60,18 @@ def cheat_sheet(n: dict) -> str:
         ("Agreement with OpenSpiel (CFR, CFR+, DCFR)", "≤1.5×10⁻¹³"),
         ("Leduc: decision points / tree nodes", "288 / 9,457"),
     ]
-    if "holdem" in n:
+    if n.get("holdem"):
         h = n["holdem"]
-        rows += [("Push/fold Hold'em 10bb: SB shoves / BB calls", f"{h['shove_pct']:.1f}% / {h['call_pct']:.1f}%"),
-                 ("Push/fold exploitability after CFR+", f"{sci(h['exploitability'])} bb/hand")]
+        rows += [("Push/fold Hold'em 10 bb: SB shoves / BB calls (ours)", f"{h['shove_pct']:.1f}% / {h['call_pct']:.1f}%"),
+                 ("…published Nash chart", f"{h['pub_shove']}% / {h['pub_call']}%"),
+                 ("Push/fold exploitability after CFR+", f"{sci(h['exploitability'])} bb/hand"),
+                 ("Limit Hold'em (to the flop) vs rule-based player", f"+{h['limit_vs_rule_bb100']:.1f} ± {h['limit_vs_rule_ci']:.1f} bb/100")]
+    sl = n.get("slopes", {})
+    if sl:
+        rows += [("Measured slopes: CFR+ / DCFR / CFR", f"{sl['cfr_plus']:.1f} / {sl['dcfr']:.1f} / {sl['cfr']:.1f}".replace("-", "−"))]
+    ab = n.get("ablations") or {}
+    if ab:
+        rows += [("Alternating vs simultaneous CFR", f"{ab['cfr_simultaneous'] / ab['cfr_alternating']:.1f}× better")]
     return "<table>" + "".join(f"<tr><td>{a}</td><td>{b_}</td></tr>" for a, b_ in rows) + "</table>"
 
 

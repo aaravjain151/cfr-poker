@@ -53,7 +53,7 @@
  },
  {
   "q": "Did you use any libraries for the algorithms?",
-  "a": "No. Everything is NumPy and plain Python: the game engines, the compiled tree, all five CFR variants, Q-learning and the best response. OpenSpiel only appears in the test suite, to cross-check numbers. There are 131 tests in total."
+  "a": "No. Everything is NumPy and plain Python: the game engines, the compiled tree, all five CFR variants, Q-learning and the best response. OpenSpiel only appears in the test suite, to cross-check numbers. There are 179 tests in total."
  },
  {
   "q": "How does this connect to the course?",
@@ -61,7 +61,7 @@
  },
  {
   "q": "How is the push/fold Hold'em tile real Texas Hold'em?",
-  "a": "It's the real game at a real decision point: two private cards from a 52-card deck, five board cards, real hand rankings. Late in a tournament with about 10 big blinds, the small blind's only sensible options are to shove all-in or fold, and the big blind calls or folds. I group the 1,326 starting hands into the 169 strategically distinct types, precompute each matchup's all-in equity, and run my CFR+ on it. "
+  "a": "It's the real game at a real decision point: two private cards from a 52-card deck, five board cards, real hand rankings. Late in a tournament with about 10 big blinds, the small blind's only sensible options are to shove all-in or fold, and the big blind calls or folds. I group the 1,326 starting hands into the 169 strategically distinct types, precompute each matchup's all-in equity, and run my CFR+ on it. My push/fold solution matches published Nash charts to within 1.8 percentage points at 10, 15 and 20 big blinds; for example 58.4% versus 56.6% shoves at 10 big blinds."
  },
  {
   "q": "Why can't you just solve all of Texas Hold'em the same way?",

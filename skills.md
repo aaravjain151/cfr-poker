@@ -48,27 +48,37 @@ src/cfrpoker/games/       game engines (skills.md inside)
 src/cfrpoker/eval/        exact evaluation (skills.md inside)
 src/cfrpoker/algorithms/  CFR family + baselines (skills.md inside)
 src/cfrpoker/policy.py    TabularPolicy, enumerate_infosets
-src/cfrpoker/tree.py      compiled game tree (what solvers walk)
-scripts/                  CLI entry points (inspect_game.py)
+src/cfrpoker/tree.py      compiled game tree (what solvers walk; cached per class + cache_key)
+src/cfrpoker/games/pushfold.py   heads-up push/fold Texas Hold'em (169 classes, exact solve)
+src/cfrpoker/holdem/      abstracted limit Hold'em to the flop + sampled MCCFR (skills.md inside)
+scripts/                  inspect_game.py, build_holdem_equity.py, build_holdem_tables.py
+data/                     cached Hold'em equity / E[HS] tables (deterministic, rebuildable)
 experiments/              run_convergence.py, run_strategy_trace.py, run_headtohead.py,
-                          style.py (shared palette), results/ (CSV/JSON, git-ignored)
-poster/                   template.html, figures.py, build.py, render.py -> out/ (12-tile PDF)
+                          run_ablations.py, run_pushfold.py, run_flop_holdem.py,
+                          style.py (shared palette, light + dark), results/ (CSV/JSON, tracked)
+poster/                   template.html, figures.py, holdem.py, build.py, render.py, notes.py
+                          -> out/ (12-tile PDF, preview, speaker notes)  (skills.md inside)
 demo/                     template.html + build.py -> index.html (live companion page)
-tests/                    pytest suite; must stay green (131 tests, ~30 s)
+video/                    40 s motion loop: prepare_data.py, reel.html/js, render.py (skills.md inside)
+tests/                    pytest suite; must stay green (179 tests, ~60 s)
 ```
 Planned: `report/` (AAAI LaTeX).
 
 ## Commands
 ```bash
 pip install -e ".[dev]"            # numpy, pytest, open_spiel
-python -m pytest -q                # full suite (~30 s)
+python -m pytest -q                # full suite (~60 s)
 python scripts/inspect_game.py leduc   # infoset count, uniform exploitability
 python experiments/run_convergence.py --game leduc --budget 5e7 --tag full --solvers cfr cfr_plus dcfr
 python experiments/run_convergence.py --game leduc --budget 5e7 --tag sampled --solvers mccfr_es mccfr_os qlearning
 python experiments/run_strategy_trace.py   # Kuhn "learns to bluff" data
 python experiments/run_headtohead.py --game leduc
-python poster/build.py && python poster/render.py     # poster/out/poster_tiles.pdf
+python experiments/run_ablations.py                   # tile 10
+python experiments/run_pushfold.py && python experiments/run_flop_holdem.py   # tile 11
+python poster/holdem.py && python poster/build.py --demo-url <url> --tests 179
+python poster/render.py && python poster/notes.py     # poster PDF + speaker notes
 python demo/build.py                                  # demo/index.html
+python video/prepare_data.py && python video/render.py  # video/out/*.mp4
 ```
 
 ## Conventions
@@ -138,3 +148,11 @@ python demo/build.py                                  # demo/index.html
   hands) and its greedy policy keeps cycling. That's the expected result, not a bug.
 - 2026-11-27: matplotlib: call `style.apply()` BEFORE `plt.subplots()`, otherwise
   axes created first fall back to DejaVu Sans.
+- 2026-11-28: Any parameterized game (push/fold stack size) must set `cache_key`, or
+  `compile_tree` silently reuses the tree of another parameter value.
+- 2026-11-28: A sampled-chance MCCFR rewrite seeded like the tree-based one reproduces its
+  policy exactly until RNG buffers refill: a strong exact test for sampling code.
+- 2026-11-28: Push/fold matches published Nash charts within ~2 points at 10–20 bb but
+  less well at 5 bb (class-level equities); say so rather than hide it.
+- 2026-11-28: Abstracted Hold'em has no exploitability number; report win rates with
+  duplicate-deal CIs and state that they are not an equilibrium certificate.

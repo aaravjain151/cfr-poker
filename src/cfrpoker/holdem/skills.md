@@ -80,5 +80,17 @@ python experiments/run_flop_holdem.py --iters 20000 --pairs 3000 --curve-pairs 2
   of methods: ~2x faster per node. Flop Hold'em ES: ~48 nodes/iteration, ~40-70 us.
 - 2026-11-27: Duplicate dealing halves the per-hand std (7.8 -> 3.9 chips):
   4x fewer hands for the same CI.
-- 2026-11-27: RM+ with sampling was WORSE than plain RM on Leduc at equal
-  iterations; linear averaging slightly better. Defaults stay plain RM + simple.
+- 2026-11-27: With sampling, RM+ and linear averaging were both WORSE than plain
+  RM + simple averaging on Leduc at 1e5 iterations (seed 0: 0.075 and 0.090 vs
+  0.044); on Flop Hold'em 16x16 linear beat simple by only +0.46 ± 0.36 bb/100.
+  Defaults stay plain RM + simple.
+- 2026-11-27: Bucket-level "facts" can mislead about a specific hand: with 16
+  preflop buckets the BB calls a raise with the weakest bucket 92%, but with
+  lossless 169 classes it folds 72o 99.9%. Quote per-hand facts from 169x8.
+
+## Measured (experiments/results/flop_holdem.json, 4M iterations each, seed 0)
+- ~44-46 nodes/iteration for every abstraction; 40-70 us/iteration on a free core
+  (500-830 s wall each while sharing 2 cores with another job).
+- vs rule_based (bb/100, 95% CI, 100k duplicate pairs): 3x3 +2.5 ± 0.7, 8x8 +6.6 ± 0.7,
+  16x16 +7.1 ± 0.6, 169x8 +5.6 ± 0.7. 16x16 vs 3x3 +3.4 ± 0.7; 16x16 vs 8x8 −0.05 ± 0.5.
+- Leduc check, 1e5 its, mean of 3 seeds: sampled 0.0396 vs tree MCCFR-ES 0.0399.

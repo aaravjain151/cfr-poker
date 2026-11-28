@@ -348,8 +348,8 @@ table.t td.num { text-align: right; font-family: "Geist Mono"; color: var(--ink)
 <!-- 11 · TEXAS HOLD'EM -->
 <section class="tile dark">
   <div class="eyebrow"><span>Scaling up · real Texas Hold'em</span><span class="idx">11 / 12</span></div>
-  <h2>{{ holdem.title|safe }}</h2>
-  <p class="lede">{{ holdem.lede|safe }}</p>
+  {% if holdem.big %}<div class="hero md"><div class="big">{{ holdem.big }}</div><div class="txt"><h2>{{ holdem.title|safe }}</h2><p class="lede">{{ holdem.lede|safe }}</p></div></div>
+  {% else %}<h2>{{ holdem.title|safe }}</h2><p class="lede">{{ holdem.lede|safe }}</p>{% endif %}
   <div class="grow"><img class="fig" src="figs/holdem.svg" alt=""></div>
   {% if holdem.note %}<p style="margin:.06in 0 0; color:var(--muted); font-size:11.5pt">{{ holdem.note|safe }}</p>{% endif %}
   {{ footer(11, "takeaways") }}

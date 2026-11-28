@@ -124,5 +124,13 @@
   "mccfr_os": "16",
   "qlearning": "750"
  },
- "holdem": null
+ "holdem": {
+  "shove_pct": 58.429,
+  "call_pct": 37.365,
+  "exploitability": 8.683674371904801e-05,
+  "pub_shove": 56.6,
+  "pub_call": 38.5,
+  "limit_vs_rule_bb100": 7.08525,
+  "limit_vs_rule_ci": 0.6430387260510451
+ }
 }

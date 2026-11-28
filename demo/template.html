@@ -86,6 +86,13 @@ table.h2h th, table.h2h td { padding: 7px 8px; text-align: right; border-bottom:
 table.h2h th:first-child, table.h2h td:first-child { text-align: left; }
 table.h2h th { font: 600 11px var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .pos { color: var(--ink); font-weight: 600; } .neg { color: var(--acc); font-weight: 500; }
+.hold-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 20px; align-items: start; }
+.hgrid { display: grid; grid-template-columns: repeat(13, minmax(26px, 1fr)); gap: 2px; min-width: 360px; }
+.hgrid button { appearance: none; border: 0; aspect-ratio: 1; border-radius: 3px; font: 500 10px var(--mono); color: var(--ink);
+                background: var(--rule); cursor: pointer; padding: 0; }
+.hgrid button.on { color: #fff; }
+.hgrid button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+@media (max-width: 760px) { .hold-wrap { grid-template-columns: minmax(0, 1fr); } }
 footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 16px; }
 @media (max-width: 760px) { .strat, .two { grid-template-columns: minmax(0, 1fr); } .readouts { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { .track .fill { transition: none; } }
@@ -134,6 +141,28 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule)
           <button type="button" id="x-secs" aria-pressed="false">Seconds</button>
         </div></div>
       <div class="chart-wrap"><svg class="chart" id="race" viewBox="0 0 900 430" role="img" aria-label="Exploitability against compute for each algorithm on Leduc Hold'em"></svg></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hold-h" id="holdem-sec">
+    <h2 id="hold-h">Real Texas Hold'em: push or fold</h2>
+    <p class="lede">Heads-up with a short stack, the small blind's only sensible moves are all-in or fold, and the big blind calls or folds. The same CFR+ code solves all 169 starting hands exactly. Pick a stack size.</p>
+    <div class="panel" style="display:flex; flex-direction:column; gap:16px">
+      <div class="controls">
+        <div class="seg" id="hold-stack" role="group" aria-label="Stack size in big blinds"></div>
+        <div class="seg" id="hold-who" role="group" aria-label="Which player">
+          <button type="button" data-w="shove" aria-pressed="true">Small blind shoves</button>
+          <button type="button" data-w="call" aria-pressed="false">Big blind calls</button>
+        </div>
+      </div>
+      <div class="hold-wrap">
+        <div class="chart-wrap"><div class="hgrid" id="hgrid" role="grid" aria-label="13 by 13 starting-hand chart"></div></div>
+        <div class="readouts" style="grid-template-columns:minmax(0,1fr); align-content:start">
+          <div class="readout"><div class="k" id="h-k">Hands shoved</div><div class="v" id="h-pct">–</div><div class="s" id="h-pub">–</div></div>
+          <div class="readout"><div class="k">Hovered hand</div><div class="v" id="h-hand">–</div><div class="s">tap or hover a cell</div></div>
+        </div>
+      </div>
+      <p class="callout">Pairs sit on the diagonal, suited hands above it, offsuit below. Colour shows how often the hand goes all-in (or calls). Cells in between are genuinely mixed: the equilibrium randomizes.</p>
     </div>
   </section>
 
@@ -324,6 +353,50 @@ function drawH2H() {
   $("h2h-note").innerHTML = h.note;
 }
 
+/* ---------------- push/fold Hold'em ---------------- */
+const hold = { i: 0, who: "shove" };
+function mix(p) {
+  const a = css("--acc"), b = css("--rule");
+  const h = (x) => [1, 3, 5].map((k) => parseInt(x.slice(k, k + 2), 16));
+  const [r1, g1, b1] = h(b.length === 7 ? b : "#e5e5e5"), [r2, g2, b2] = h(a.length === 7 ? a : "#c62f36");
+  return `rgb(${Math.round(r1 + (r2 - r1) * p)},${Math.round(g1 + (g2 - g1) * p)},${Math.round(b1 + (b2 - b1) * p)})`;
+}
+function drawHold() {
+  const H = DATA.holdem, st = H.stacks[hold.i], g = st[hold.who];
+  const host = $("hgrid");
+  if (!host.children.length) {
+    for (let r = 0; r < 13; r++) for (let c = 0; c < 13; c++) {
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.r = r; b.dataset.c = c; b.textContent = H.labels[r][c];
+      const show = () => { const p = DATA.holdem.stacks[hold.i][hold.who][r][c];
+        $("h-hand").textContent = `${H.labels[r][c]} · ${Math.round(p * 100)}%`; };
+      b.addEventListener("mouseenter", show); b.addEventListener("focus", show); b.addEventListener("click", show);
+      host.appendChild(b);
+    }
+  }
+  [...host.children].forEach((b) => { const p = g[+b.dataset.r][+b.dataset.c];
+    b.style.background = mix(p); b.classList.toggle("on", p > 0.55); b.setAttribute("aria-label", `${b.textContent}: ${Math.round(p * 100)}%`); });
+  const pct = hold.who === "shove" ? st.shove_pct : st.call_pct;
+  $("h-k").textContent = hold.who === "shove" ? "Hands shoved all-in" : "Hands that call";
+  $("h-pct").textContent = pct.toFixed(1) + "%";
+  const pub = st.pub ? (hold.who === "shove" ? st.pub.sb_push_pct : st.pub.bb_call_pct) : null;
+  $("h-pub").textContent = pub != null ? `published Nash chart: ${pub}%` : `${st.stack} big blinds`;
+}
+function setupHold() {
+  if (!DATA.holdem) { $("holdem-sec").hidden = true; return; }
+  const seg = $("hold-stack");
+  DATA.holdem.stacks.forEach((st, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = `${st.stack} bb`; b.setAttribute("aria-pressed", String(st.stack === 10));
+    if (st.stack === 10) hold.i = i;
+    b.addEventListener("click", () => { hold.i = i; seg.querySelectorAll("button").forEach((x, k) => x.setAttribute("aria-pressed", String(k === i))); drawHold(); });
+    seg.appendChild(b);
+  });
+  $("hold-who").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    hold.who = b.dataset.w; $("hold-who").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); drawHold(); }));
+  drawHold();
+}
+
 /* ---------------- boot ---------------- */
 function start() {
   if (!DATA) return;
@@ -349,7 +422,8 @@ function start() {
   $("x-nodes").addEventListener("click", () => setX("nodes"));
   $("x-secs").addEventListener("click", () => setX("seconds"));
   drawH2H();
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawRace);
+  setupHold();
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { drawRace(); if (DATA.holdem) drawHold(); });
   new MutationObserver(drawRace).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 }
 start();
