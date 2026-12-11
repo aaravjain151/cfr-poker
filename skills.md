@@ -153,6 +153,20 @@ python video/prepare_data.py && python video/render.py  # video/out/*.mp4
 - 2026-11-28: A sampled-chance MCCFR rewrite seeded like the tree-based one reproduces its
   policy exactly until RNG buffers refill: a strong exact test for sampling code.
 - 2026-11-28: Push/fold matches published Nash charts within 2.5 points at 10–20 bb (solved at every published stack) but
-  less well at 5 bb (class-level equities); say so rather than hide it.
+  less well at 8 bb (3.3) and 5 bb (6.6). Class-level equities are lossless here and MC error is smallest at
+  5 bb, so the cause is unidentified; say so rather than guess.
 - 2026-11-28: Abstracted Hold'em has no exploitability number; report win rates with
   duplicate-deal CIs and state that they are not an equilibrium certificate.
+- 2026-12-11: CFR+'s two changes interact (`experiments/run_weighting.py`): regret floor
+  alone 1.8× better than CFR, linear averaging alone 6× WORSE, both 115×. Linear averaging
+  only helps when the current iterate is good (RM+), not when it cycles (vanilla CFR).
+- 2026-12-11: Paper (AAAI-27 kit, `paper/`): build with `latexmk -pdf paper.tex` after
+  `python paper/figures.py`. The kit needs `newtxtext` (texlive-fonts-extra) and
+  `binhex.tex` (texlive-plain-generic). `\url{}` and `\link{}` do NOT expand macros:
+  write URLs literally. Figure text ≥9 pt (set every matplotlib size to 9, no smaller
+  overrides), tables `\small` (9 pt) at most, never `\footnotesize`; use `[preprint]`,
+  not `[submission]` (which prints "Anonymous submission"). Keep text-mode numbers with
+  minus signs in math (`$\SlopeCFR$`) or they hyphen-break across lines.
+- 2026-12-11: Audit every quoted number against the results files before submission: an
+  independent pass found 8 wrong or overclaimed statements (e.g. "worse than random"
+  for 2.18 < 2.37, a one-seed number reported as the result, test tolerances misquoted).

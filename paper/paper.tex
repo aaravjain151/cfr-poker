@@ -1,8 +1,5 @@
 \documentclass[letterpaper]{article}
-\IfFileExists{aaai2027.sty}{\usepackage[submission]{aaai2027}}{\usepackage{aaaishim}}
-\usepackage{times}
-\usepackage{helvet}
-\usepackage{courier}
+\usepackage[preprint]{aaai2027}
 \usepackage[hyphens]{url}
 \usepackage{graphicx}
 \urlstyle{rm}
@@ -10,20 +7,19 @@
 \usepackage{natbib}
 \usepackage{caption}
 \frenchspacing
-\setlength{\pdfpagewidth}{8.5in}
-\setlength{\pdfpageheight}{11in}
 \usepackage{algorithm}
 \usepackage{algorithmic}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{booktabs}
 \pdfinfo{
-/TemplateVersion (2027.1)
+/TemplateVersion (2027.2)
 }
 \setcounter{secnumdepth}{2}
 
 \input{generated/macros.tex}
 \newcommand{\CodeURL}{https://github.com/aaravjain151/cfr-poker}
+\newcommand{\DemoURL}{https://cfr-poker.vercel.app}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\I}{\mathcal{I}}
 \newcommand{\A}{A}
@@ -43,8 +39,13 @@ jain.a25@northeastern.edu
 \maketitle
 
 \begin{abstract}
-Poker is a game of imperfect information: a player must act without seeing the opponent's cards, so good play has to be randomized, and bluffing is part of optimal play rather than a trick added on top. I study how to compute such strategies. I implemented five counterfactual regret minimization (CFR) algorithms from scratch (vanilla CFR, CFR+, Discounted CFR, and external- and outcome-sampling Monte Carlo CFR), an exact best-response scorer, a self-play tabular Q-learning baseline and four fixed opponents, and compared them on Kuhn poker and Leduc Hold'em under an equal compute budget of $5\times10^7$ game-tree nodes. Every implementation is cross-checked against the known Kuhn equilibrium and DeepMind's OpenSpiel. On Leduc, CFR+ reaches an exploitability of $\ExplCFRplus$ chips per hand and Discounted CFR $\ExplDCFR$, \RatioCFRplus$\times$ and \RatioDCFR$\times$ lower than vanilla CFR, while self-play Q-learning stalls at \ExplQL. Without being told to, CFR learns to bluff the Jack \KuhnJ{} of the time in Kuhn poker and to bet the King \KuhnRatio$\times$ as often, the ratio game theory requires. I analyze measured convergence rates, wall-clock cost and four ablations, and scale the same code to two simplified Texas Hold'em games: an exact push/fold endgame whose solution matches published Nash charts to within \PFGap{} percentage points, and an abstracted limit game played to the flop. Code: \url{\CodeURL}.
+Poker is a game of imperfect information: a player must act without seeing the opponent's cards, so good play has to be randomized, and bluffing is part of optimal play rather than a trick added on top. I study how to compute such strategies. I implemented five counterfactual regret minimization (CFR) algorithms from scratch (vanilla CFR, CFR+, Discounted CFR, and external- and outcome-sampling Monte Carlo CFR), an exact best-response scorer, a self-play tabular Q-learning baseline and four fixed opponents, and compared them on Kuhn poker and Leduc Hold'em under an equal compute budget of $5\times10^7$ game-tree nodes. The game engines, exact scorer and full-traversal solvers reproduce DeepMind's OpenSpiel to machine precision, and every CFR variant recovers the known Kuhn equilibrium value. On Leduc, CFR+ reaches an exploitability of $\ExplCFRplus$ chips per hand and Discounted CFR $\ExplDCFR$, \RatioCFRplus$\times$ and \RatioDCFR$\times$ lower than vanilla CFR, while self-play Q-learning stalls at \ExplQL. Without being told to, CFR learns to bluff the Jack \KuhnJ{} of the time in Kuhn poker and to bet the King \KuhnRatio$\times$ as often, the ratio game theory requires. A $2\times2$ ablation shows that CFR+'s advantage comes from the interaction of its two changes, not from either one alone. I analyze measured convergence rates, wall-clock cost and five ablations, and scale the same code to two simplified Texas Hold'em games: a push/fold game solved to $10^{-4}$ big blinds whose solution matches published Nash charts to within \PFGap{} percentage points at 10--20 big blinds, and an abstracted limit game played to the flop.
 \end{abstract}
+
+\begin{links}
+\link{Code}{https://github.com/aaravjain151/cfr-poker}
+\link{Live demo}{https://cfr-poker.vercel.app}
+\end{links}
 
 \section{Introduction}
 
@@ -54,7 +55,7 @@ Computing equilibria of imperfect-information games is the problem behind the st
 
 This project asks four concrete questions. (1)~Do the main CFR variants actually converge, and is my implementation correct? (2)~For a fixed amount of compute, which variant gets closest to equilibrium, and why? (3)~How does regret minimization compare with the reinforcement learning we did in class? (4)~Does the same code scale to real cards?
 
-\paragraph{Contributions.} (i)~From-scratch implementations of CFR, CFR+, Discounted CFR (DCFR), external-sampling and outcome-sampling MCCFR, an exact best-response scorer, self-play Q-learning and four fixed baselines, all verified against closed-form answers and OpenSpiel \citep{lanctot2019openspiel}. (ii)~An equal-compute comparison on Leduc Hold'em with five seeds for every stochastic method, measured convergence rates, wall-clock costs and four ablations. (iii)~A head-to-head study showing the difference between exploiting a known opponent and playing safely. (iv)~Two simplified Texas Hold'em games: an exact push/fold endgame over all 169 starting-hand classes and an abstracted limit game through the flop.
+\paragraph{Contributions.} (i)~From-scratch implementations of CFR, CFR+, Discounted CFR (DCFR), external-sampling and outcome-sampling MCCFR, an exact best-response scorer, self-play Q-learning and four fixed baselines, with the engines and full-traversal solvers verified against closed-form answers and OpenSpiel \citep{lanctot2019openspiel}. (ii)~An equal-compute comparison on Leduc Hold'em with five seeds for every stochastic method, measured convergence rates, wall-clock costs and five ablations, including a factorial ablation that isolates the two ingredients of CFR+. (iii)~A head-to-head study showing the difference between exploiting a known opponent and playing safely. (iv)~Two simplified Texas Hold'em games: a push/fold game over all 169 starting-hand classes and an abstracted limit game through the flop.
 
 \section{Background}
 
@@ -77,18 +78,18 @@ Consider repeatedly choosing a mixed action $\sigma^t$ and receiving payoff $u^t
 \sigma^{T+1}(a)=\RM(R^T)(a)=\frac{R^T_+(a)}{\sum_b R^T_+(b)},
 \label{eq:rm}
 \end{equation}
-with $x_+=\max(x,0)$ and the uniform distribution when no regret is positive. Its average regret $R^T/T$ goes to zero at rate $O(1/\sqrt T)$. In a two-player zero-sum game, if both players' average regrets are at most $\varepsilon$, the \emph{average} strategies form a $2\varepsilon$-Nash equilibrium. Note that this holds for the average, not for the latest strategy, which can cycle; this distinction matters in the experiments.
+with $x_+=\max(x,0)$ and the uniform distribution when no regret is positive. Its average regret $R^T/T$ goes to zero at rate $O(1/\sqrt T)$. In a two-player zero-sum game, if both players' average regrets are at most $\varepsilon$, the \emph{average} strategies form a $2\varepsilon$-Nash equilibrium, equivalently $\expl(\bar\sigma)\le\varepsilon$ under Eq.~\ref{eq:expl}. Note that this holds for the average, not for the latest strategy, which can cycle; this distinction matters in the experiments.
 
 \subsection{The test games}
-\textbf{Kuhn poker} \citep{kuhn1950} uses a three-card deck (J, Q, K). Each player antes 1 chip and receives one card. Player~1 checks or bets 1; facing a bet a player calls or folds; a check followed by a check, or a call, goes to showdown, where the higher card wins. Kuhn poker has 12 information sets and 58 tree nodes, and its equilibria are known in closed form: player~1 bets the Jack with any probability $\alpha\in[0,\tfrac13]$, bets the King with probability $3\alpha$, and calls a bet with the Queen with probability $\alpha+\tfrac13$, and the game value for player~1 is $-1/18$.
+\textbf{Kuhn poker} \citep{kuhn1950} uses a three-card deck (J, Q, K). Each player antes 1 chip and receives one card. Player~1 checks or bets 1; after a check, player~2 may check or bet 1; facing a bet a player calls or folds; a check followed by a check, or a call, goes to showdown, where the higher card wins. Kuhn poker has 12 information sets and 58 tree nodes, and its equilibria are known in closed form: player~1 bets the Jack with any probability $\alpha\in[0,\tfrac13]$, bets the King with probability $3\alpha$, and calls a bet with the Queen with probability $\alpha+\tfrac13$, and the game value for player~1 is $-1/18$.
 
-\textbf{Leduc Hold'em} \citep{southey2005} uses six cards (two each of J, Q, K). Each player antes 1 and gets one private card; there is a betting round with bets of 2, a public card is revealed, and a second round with bets of 4, each round allowing at most two raises. A player who pairs the public card wins; otherwise the higher card wins. I follow OpenSpiel's rules, where folding is legal only when facing a raise. Because suits are irrelevant, I merge suit-isomorphic histories, which gives 288 information sets (OpenSpiel keeps suits separate and has 936) and 9,457 tree nodes.
+\textbf{Leduc Hold'em} \citep{southey2005} uses six cards (two each of J, Q, K). Each player antes 1 and gets one private card; there is a betting round with bets of 2, a public card is revealed, and a second round with bets of 4, each round allowing at most two raises. A player who pairs the public card wins; otherwise the higher card wins. I follow OpenSpiel's rules, where folding is legal only when facing a raise. The history tree is OpenSpiel's (9{,}457 nodes). Because suits are irrelevant, I key information sets by rank only, which gives 288 information sets instead of OpenSpiel's 936; this changes nothing for the exact solvers but lets the sampling methods share statistics across suits, so they converge somewhat faster per iteration than on OpenSpiel's version.
 
 \section{Related Work}
 
-\textbf{Search and linear programming.} Minimax and expectimax \citep{russell2020} choose one action per state and so cannot represent the mixed strategies imperfect information requires. A two-player zero-sum extensive-form game can be solved exactly as a linear program in the sequence form \citep{koller1996}. That is the right tool for very small games, but its memory grows quickly and it gives no anytime solution; CFR needs only two tables per information set and improves smoothly, which is why it became the standard for large games.
+\textbf{Search and linear programming.} Minimax and expectimax \citep{russell2020} choose one action per state and so cannot represent the mixed strategies imperfect information requires. A two-player zero-sum extensive-form game can be solved exactly as a linear program in the sequence form \citep{koller1996}. The program is linear in the size of the tree, but solving it takes time and memory that grow quickly, and it gives no anytime solution; CFR needs only two tables per information set and improves smoothly, which is why it became the standard for large games.
 
-\textbf{Regret minimization.} CFR \citep{zinkevich2007} decomposes total regret into independent regret-matching problems at every information set. CFR+ \citep{tammelin2014,tammelin2015} and Discounted CFR \citep{brown2019dcfr} change how regrets and the average are weighted, and Monte Carlo CFR \citep{lanctot2009,lanctot2013} samples parts of the tree. CFR+ essentially solved heads-up limit Texas Hold'em \citep{bowling2015}, and CFR-based self-play with abstraction and search underlies Libratus, DeepStack and Pluribus \citep{brown2018libratus,moravcik2017,brown2019pluribus}. Deep CFR \citep{brown2019deepcfr} replaces the tables with neural networks. I use tabular CFR because my games are small enough to measure exploitability exactly, which lets me compare the variants precisely instead of through noisy win rates.
+\textbf{Regret minimization.} CFR \citep{zinkevich2007} decomposes total regret into independent regret-matching problems at every information set. CFR+ \citep{tammelin2014,tammelin2015} and Discounted CFR \citep{brown2019dcfr} change how regrets and the average are weighted, and Monte Carlo CFR \citep{lanctot2009,lanctot2013} samples parts of the tree. CFR+ essentially solved heads-up limit Texas Hold'em \citep{bowling2015}, and CFR-based self-play with abstraction and search underlies Libratus, DeepStack and Pluribus \citep{brown2018libratus,moravcik2017,brown2019pluribus}. Deep CFR \citep{brown2019deepcfr} replaces the tables with neural networks. First-order methods such as the excessive gap technique \citep{hoda2010} have a better $O(1/T)$ worst-case rate than CFR's $O(1/\sqrt T)$, and predictive CFR+ \citep{farina2021} is often faster still in practice; tabular CFR+ remains the simplest strong baseline. I use tabular CFR because my games are small enough to measure exploitability exactly, which lets me compare the variants precisely instead of through noisy win rates.
 
 \textbf{Learning in self-play.} Fictitious play \citep{brown1951} best-responds to the opponent's average strategy, and fictitious self-play and NFSP \citep{heinrich2015,heinrich2016} combine it with reinforcement learning. Independent Q-learning \citep{watkins1992} is the simplest learning approach and the one closest to this course, so I use it as the main learning baseline: it shows what goes wrong when an MDP method is applied to a two-player game with hidden information.
 
@@ -111,7 +112,7 @@ where $u_i(\sigma,h)$ is $i$'s expected payoff below $h$. The instantaneous regr
 \bar\sigma^T(I,a)=\frac{\sum_{t\le T}\pi_i^{\sigma^t}(I)\,\sigma^t(I,a)}{\sum_{t\le T}\pi_i^{\sigma^t}(I)}.
 \label{eq:avg}
 \end{equation}
-\citet{zinkevich2007} show that player $i$'s average overall regret is at most $\Delta_i|\I_i|\sqrt{|A_i|}/\sqrt T$, where $\Delta_i$ is the payoff range, so $\bar\sigma^T$ is an $O(1/\sqrt T)$-Nash equilibrium. Algorithm~\ref{alg:cfr} is the walk my implementation performs. I use \emph{alternating} updates: player~1's tables are updated first, and player~2's walk already uses player~1's new strategy. Subtrees that neither player can reach are skipped, as in OpenSpiel.
+\citet{zinkevich2007} show that player $i$'s average overall regret is at most $\Delta_i|\I_i|\sqrt{|A_i|}/\sqrt T$, where $\Delta_i=\max_z u_i(z)-\min_z u_i(z)$ is the payoff range and $|A_i|=\max_{I\in\I_i}|A(I)|$, so $\bar\sigma^T$ is an $O(1/\sqrt T)$-Nash equilibrium. Algorithm~\ref{alg:cfr} is the walk my implementation performs. I use \emph{alternating} updates: player~1's tables are updated first, and player~2's walk already uses player~1's new strategy. Zinkevich et al.\ state the bound for simultaneous updates; \citet{burch2019} prove that the same guarantees hold for CFR and CFR+ with alternating updates. Subtrees that neither player can reach are skipped, as in OpenSpiel.
 
 \begin{algorithm}[t]
 \caption{One CFR iteration with alternating updates}
@@ -141,7 +142,7 @@ where $u_i(\sigma,h)$ is $i$'s expected payoff below $h$. The instantaneous regr
 \end{algorithm}
 
 \subsection{CFR+ and Discounted CFR}
-Both use exactly the same walk and differ only in how one iteration's $r^t$ and $s^t$ are folded into the tables (Table~\ref{tab:rules}). \textbf{CFR+} \citep{tammelin2014} floors the cumulative regret at zero after every update (regret matching$^+$), so an action that becomes good again is played immediately instead of first paying back a large negative regret, and it weights iteration $t$'s strategy by $w_t=\max(t-d,0)$ in the average (linear averaging with delay $d$, default $d=0$). \textbf{DCFR} \citep{brown2019dcfr} instead multiplies positive regrets by $t^\alpha/(t^\alpha+1)$, non-positive regrets by $t^\beta/(t^\beta+1)$, and the strategy sum by $(t/(t+1))^\gamma$, so early iterations, played against poor strategies, fade out. I use the recommended $(\alpha,\beta,\gamma)=(1.5,0,2)$: negative regrets are halved every iteration and the average is weighted roughly by $t^2$.
+Both use exactly the same walk and differ only in how one iteration's $r^t$ and $s^t$ are folded into the tables (Table~\ref{tab:rules}). \textbf{CFR+} \citep{tammelin2014} floors the cumulative regret at zero after every update (regret matching$^+$), so an action that becomes good again is played immediately instead of first paying back a large negative regret, and it weights iteration $t$'s strategy by $w_t=\max(t-d,0)$ in the average (linear averaging with delay $d$, default $d=0$). \textbf{DCFR} \citep{brown2019dcfr} instead multiplies positive regrets by $t^\alpha/(t^\alpha+1)$, non-positive regrets by $t^\beta/(t^\beta+1)$, and the strategy sum by $(t/(t+1))^\gamma$, so early iterations, played against poor strategies, fade out. I use the recommended $(\alpha,\beta,\gamma)=(1.5,0,2)$: negative regrets are halved every iteration and iteration $t$'s strategy ends up with weight proportional to $t^\gamma=t^2$ in the average.
 
 \begin{table}[t]
 \centering
@@ -153,20 +154,20 @@ Both use exactly the same walk and differ only in how one iteration's $r^t$ and 
 \midrule
 CFR & $R\gets R+r^t$ & $S\gets S+s^t$ \\
 CFR+ & $R\gets\max(R+r^t,0)$ & $S\gets S+\max(t-d,0)\,s^t$ \\
-DCFR & $R\gets(R+r^t)\cdot\begin{cases}\frac{t^\alpha}{t^\alpha+1}&\text{if }{>}0\\\frac{t^\beta}{t^\beta+1}&\text{else}\end{cases}$ & $S\gets(S+s^t)\big(\tfrac{t}{t+1}\big)^\gamma$ \\
+DCFR & $R\gets(R+r^t)\,\frac{t^\theta}{t^\theta+1}$ & $S\gets(S+s^t)\big(\tfrac{t}{t+1}\big)^\gamma$ \\
 \bottomrule
 \end{tabular}
-\caption{The only difference between the three full-traversal solvers: how iteration $t$'s regret $r^t$ and strategy weight $s^t$ (Algorithm~\ref{alg:cfr}) enter the tables. In all three, $\sigma^{t+1}=\RM(R)$ and the output is $S$ normalized per information set.}
+\caption{The only difference between the three full-traversal solvers: how iteration $t$'s regret $r^t$ and strategy weight $s^t$ (Algorithm~\ref{alg:cfr}) enter the tables. For DCFR, $\theta=\alpha$ where $R+r^t>0$ and $\theta=\beta$ elsewhere. In all three, $\sigma^{t+1}=\RM(R)$ and the output is $S$ normalized per information set.}
 \label{tab:rules}
 \end{table}
 
 \subsection{Monte Carlo CFR}
-MCCFR \citep{lanctot2009} replaces exact counterfactual values by unbiased estimates from a sampled part of the tree. If $q(z)$ is the probability that the sampling scheme reaches terminal $z$, the sampled counterfactual value is $\tilde v_i(\sigma,I)=\sum_{z\text{ sampled},\,h\in I,\,h\sqsubseteq z}\pi_{-i}^\sigma(h)\,\pi^\sigma(h,z)\,u_i(z)/q(z)$, and its expectation is the true value, so regrets still converge in expectation, but each iteration is far cheaper.
+MCCFR \citep{lanctot2009} replaces exact counterfactual values by unbiased estimates from a sampled part of the tree. If $q(z)$ is the probability that the sampling scheme reaches terminal $z$, the sampled counterfactual value is $\tilde v_i(\sigma,I)=\sum_{z\text{ sampled},\,h\in I,\,h\sqsubseteq z}\pi_{-i}^\sigma(h)\,\pi^\sigma(h,z)\,u_i(z)/q(z)$, and its expectation is the true value. Each iteration is far cheaper, and with probability at least $1-p$ the average regret is $O\big(1/(\delta\sqrt{pT})\big)$, where $\delta$ lower-bounds the probability of sampling any terminal \citep{lanctot2009}.
 
-\textbf{External sampling} (Algorithm~\ref{alg:es}) samples chance and the opponent's actions and explores every action of the traversing player. Then $q(z)=\pi_{-i}^\sigma(z)$, the importance weights cancel, and the regret update is just the value difference along the sampled subtree. The average strategy is accumulated at the opponent's nodes (``simple'' averaging; \citealt{lanctot2013}). \textbf{Outcome sampling} samples a single terminal history per iteration. At the traverser's nodes it samples from $\varepsilon\cdot\text{uniform}+(1-\varepsilon)\sigma$ to keep exploring ($\varepsilon=0.6$ by default), divides values by the sampling probability, and uses stochastically weighted averaging. It is the cheapest per iteration and the noisiest.
+\textbf{External sampling} (Algorithm~\ref{alg:es}) samples chance and the opponent's actions and explores every action of the traversing player. Then $q(z)=\pi_{-i}^\sigma(z)$, the importance weights cancel, and the regret update is just the value difference along the sampled subtree. The average strategy is accumulated at the opponent's nodes (``simple'' averaging; \citealt{lanctot2013}). \textbf{Outcome sampling} samples a single terminal history per iteration. At the traverser's nodes it samples from $\varepsilon\cdot\text{uniform}+(1-\varepsilon)\sigma$ to keep exploring ($\varepsilon=0.6$ by default), divides values by the sampling probability, and uses stochastically weighted averaging (Algorithm~\ref{alg:os}). It is the cheapest per iteration and the noisiest.
 
 \begin{algorithm}[t]
-\caption{External-sampling MCCFR traversal for player $i$}
+\caption{External-sampling MCCFR. One iteration runs \textsc{ES}(root) once for each traverser $i\in\{1,2\}$.}
 \label{alg:es}
 \begin{algorithmic}[1]
 \STATE \textbf{function} \textsc{ES}$(h)$ \COMMENT{returns sampled $u_i$ below $h$}
@@ -180,6 +181,26 @@ MCCFR \citep{lanctot2009} replaces exact counterfactual values by unbiased estim
 \FOR{$a\in A(I)$} \STATE $v[a]\gets$ \textsc{ES}$(ha)$ \ENDFOR
 \STATE $\bar v\gets\sum_a\sigma(I,a)v[a]$
 \STATE $R[I,a]\gets R[I,a]+v[a]-\bar v$ for all $a\in A(I)$
+\STATE \textbf{return} $\bar v$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{Outcome-sampling MCCFR traversal for player $i$; called as \textsc{OS}(root$,1,1,1$) for each $i$. It returns the importance-corrected value $u_i(z)\,\pi^\sigma(h,z)/q(h,z)$ of the sampled tail.}
+\label{alg:os}
+\begin{algorithmic}[1]
+\STATE \textbf{function} \textsc{OS}$(h,\pi_i,\pi_{-i},q)$
+\IF{$h\in Z$} \STATE \textbf{return} $u_i(h)$ \ENDIF
+\IF{$P(h)=c$} \STATE sample $a\sim\sigma_c(h)$ \STATE \textbf{return} \textsc{OS}$(ha,\pi_i,\pi_{-i}\sigma_c(a),q\,\sigma_c(a))$ \ENDIF
+\STATE $I\gets I(h)$; $\sigma(I)\gets\RM(R[I])$
+\IF{$P(h)\ne i$}
+  \STATE sample $a\sim\sigma(I)$ \STATE \textbf{return} \textsc{OS}$(ha,\pi_i,\pi_{-i}\sigma(I,a),q\,\sigma(I,a))$
+\ENDIF
+\STATE $\sigma'\gets\varepsilon\cdot\text{uniform}+(1-\varepsilon)\,\sigma(I)$; sample $a^\ast\sim\sigma'$
+\STATE $x\gets$ \textsc{OS}$(ha^\ast,\pi_i\sigma(I,a^\ast),\pi_{-i},q\,\sigma'(a^\ast))$
+\STATE $\tilde v[a^\ast]\gets x/\sigma'(a^\ast)$; $\tilde v[a]\gets0$ for $a\ne a^\ast$; $\bar v\gets\sigma(I,a^\ast)\,\tilde v[a^\ast]$
+\STATE $R[I,a]\gets R[I,a]+(\pi_{-i}/q)\,(\tilde v[a]-\bar v)$ for all $a$
+\STATE $S[I,a]\gets S[I,a]+(\pi_i/q)\,\sigma(I,a)$ for all $a$ \COMMENT{stochastic weighting}
 \STATE \textbf{return} $\bar v$
 \end{algorithmic}
 \end{algorithm}
@@ -204,30 +225,32 @@ The scorer computes Eq.~\ref{eq:expl} exactly (Algorithm~\ref{alg:br}). The key 
 \end{algorithm}
 
 \subsection{Baselines}
-\textbf{Self-play Q-learning.} Each player keeps a Q-table over its own information sets and treats everything between its decisions (chance and the opponent) as a stationary environment. After each hand with decisions $(I_1,a_1),\ldots,(I_K,a_K)$ and net payoff $r$, it applies $Q(I_k,a_k)\gets Q(I_k,a_k)+\alpha\,(y_k-Q(I_k,a_k))$ with $y_k=\max_bQ(I_{k+1},b)$ for $k<K$ and $y_K=r$ (no discounting). Players act $\varepsilon$-greedily with $\alpha=\varepsilon=0.1$, 100 hands per iteration. Because the stated assumption is false in self-play, I report both the greedy policy and the time average of the behaviour policies, weighted like Eq.~\ref{eq:avg}, which is the fairest comparison with CFR. \textbf{Fixed opponents:} uniform random; always call (never fold or raise); always raise; and a rule-based player that raises strong hands, calls medium ones and folds weak ones (in Leduc: a pair with the board is strong, an unpaired King medium, and so on).
+\textbf{Self-play Q-learning.} Each player keeps a Q-table over its own information sets and treats everything between its decisions (chance and the opponent) as a stationary environment. After each hand with decisions $(I_1,a_1),\ldots,(I_K,a_K)$ and net payoff $r$, it applies $Q(I_k,a_k)\gets Q(I_k,a_k)+\alpha\,(y_k-Q(I_k,a_k))$ with $y_k=\max_bQ(I_{k+1},b)$ for $k<K$ and $y_K=r$ (no discounting). Players act $\varepsilon$-greedily with $\alpha=\varepsilon=0.1$, 100 hands per iteration; its compute counts the nodes on the sampled hands (the per-iteration pass that computes its own reach probabilities for the average is not counted). Because the stated assumption is false in self-play, I report both the greedy policy and the time average of the behaviour policies, weighted like Eq.~\ref{eq:avg}, which is the fairest comparison with CFR. \textbf{Fixed opponents:} uniform random; always call (never fold or raise); always raise; and a rule-based player that raises strong hands, calls medium ones and folds weak ones (in Leduc: a pair with the board is strong, an unpaired King medium, and so on).
 
 \subsection{Scaling up: two simplified Texas Hold'em games}
 \textbf{Push/fold.} Heads-up no-limit Hold'em with no ante and effective stack $S$ big blinds, restricted so that the small blind either goes all-in or folds and the big blind calls or folds, a standard model of short-stack play. The 1{,}326 starting hands are grouped into 169 classes (13 pairs, 78 suited, 78 offsuit). Chance deals the small blind's class and then the big blind's class, with exact deal probabilities that account for card removal. All-in equities between classes are estimated by stratified Monte Carlo over boards with $10^6$ samples per class pair (standard error at most $5\times10^{-4}$), using my own seven-card evaluator. The resulting tree has 338 information sets and 142{,}975 nodes, so I solve it with the same CFR+ code and score it with the same exact best response, at ten stack sizes from 5 to 20 big blinds.
 
-\textbf{Limit Hold'em to the flop.} Heads-up limit Hold'em with blinds 1/2, betting on the preflop (bets of 2) and the flop (bets of 4), at most four bets per round. The turn and river are dealt and checked down. This game is far too large for an exact tree, so I use card abstraction: each hand is mapped to equal-frequency buckets of expected hand strength, E[HS], its all-in equity against a uniformly random hand, computed exactly by enumeration (preflop over all boards, on the flop over all 1{,}081 turn--river runouts). I compare five abstractions: $3\times3$, $8\times8$, $16\times16$ (preflop $\times$ flop buckets), $16\times16$ with linear averaging, and $169\times8$, which keeps every preflop class. They are trained with an external-sampling MCCFR that samples the whole deal once per traversal (unbiased because cards do not depend on actions; I verified this solver against the exact scorer on Leduc), for $4\times10^6$ iterations each. Exploitability cannot be computed exactly here, so I report win rates against the fixed baselines from 200{,}000 \emph{duplicate} hands per matchup: every deal is played twice with seats swapped, which cancels most of the card luck.
+\textbf{Limit Hold'em to the flop.} Heads-up limit Hold'em with blinds 1/2, betting on the preflop (bets of 2) and the flop (bets of 4), at most four bets per round. The turn and river are dealt and checked down. This game is far too large for an exact tree, so I use card abstraction: each hand is mapped to equal-frequency buckets of expected hand strength, E[HS], its all-in equity against a uniformly random hand, computed exactly by enumeration (preflop over all boards, on the flop over all 1{,}081 turn--river runouts). I compare five abstractions: $3\times3$, $8\times8$, $16\times16$ (preflop $\times$ flop buckets), $16\times16$ with linear averaging, and $169\times8$, which keeps every preflop class. They are trained with an external-sampling MCCFR that samples the whole deal once per traversal (unbiased because cards do not depend on actions; I verified this solver against the exact scorer on Leduc), for $4\times10^6$ iterations each. Full-game exploitability cannot be computed here (exploitability inside the abstraction could, but says nothing about the real game), so I report win rates against the fixed baselines from 200{,}000 \emph{duplicate} hands per matchup: every deal is played twice with seats swapped, which cancels most of the card luck; the 95\% interval is $1.96$ times the standard deviation of the per-pair result divided by $\sqrt{100{,}000}$.
 
 \subsection{Verification and development process}
-I built the project bottom-up so that every later number rests on something already checked. (1)~Kuhn poker first, because its equilibrium family and value are known in closed form; each solver must recover the value $-1/18$ and the $3\alpha$ betting ratio. (2)~The exact scorer before any comparison, since every result depends on it: on Kuhn and Leduc my rules, payoffs and exploitability agree with OpenSpiel on every node to $10^{-10}$, and CFR, CFR+ and DCFR produce the same strategies as OpenSpiel iteration by iteration to $10^{-11}$. (3)~Then the equal-compute comparison on Leduc, with five seeds for each stochastic method. (4)~Then ablations of the design choices. (5)~Finally Hold'em, reusing the verified solvers. In total 179 automated tests cover the rules, the tree compiler, the scorer, every solver and baseline, and the Hold'em components. Everything is pure Python and NumPy on one CPU core.
+I built the project bottom-up so that every later number rests on something already checked. (1)~Kuhn poker first, because its equilibrium family and value are known in closed form; the scorer must return exploitability~0 for every member of the closed-form equilibrium family, and each solver must recover the value $-1/18$ and the equilibrium actions. (2)~The exact scorer before any comparison, since every result depends on it: on Kuhn and Leduc my game trees match OpenSpiel's node by node (players, legal actions, chance probabilities and payoffs), the exploitability of a random policy agrees to $10^{-10}$, and CFR, CFR+ and DCFR reproduce OpenSpiel's average and current strategies to within the tested tolerance of $10^{-9}$ (observed $\le3\times10^{-12}$) over the first 200 Kuhn and 8 Leduc iterations. The sampling methods cannot match step for step, so they are checked to converge to the same exploitability range. (3)~Then the equal-compute comparison on Leduc, with five seeds for each stochastic method. (4)~Then ablations of the design choices. (5)~Finally Hold'em, reusing the verified solvers. In total 179 automated tests cover the rules, the tree compiler, the scorer, every solver and baseline, and the Hold'em components. Everything is pure Python and NumPy; each run is single-threaded, with two runs in parallel on one machine, so timings carry roughly $\pm30\%$ noise.
 
 \section{Experiments}
 
 \subsection{Experimental design}
 Each experiment answers one of the questions in the introduction. \textbf{Correctness} (Q1): Kuhn poker, where the answer is known. \textbf{Efficiency} (Q2): Leduc Hold'em, the smallest standard game that is not trivial, with every method given the same budget of $5\times10^7$ nodes and checkpoints on a logarithmic grid; at each checkpoint I compute the exact exploitability of the average strategy (and of the latest one for the deterministic methods). The deterministic solvers need a single run; MCCFR and Q-learning are run with five seeds, and I report the median and the range. \textbf{Learning vs.\ regret} (Q3): Q-learning on the same budget, plus exact head-to-head play. \textbf{Why} (Q2): convergence-rate fits, wall-clock time and ablations that change one design choice at a time. \textbf{Scale} (Q4): the two Hold'em games.
 
+\paragraph{How the analysis was done.} Compute is counted in nodes rather than iterations or seconds because an iteration of each method costs a very different amount, and node counts do not depend on the machine (seconds are reported as a check). Default hyper-parameters were not tuned on the results: $\varepsilon=0.6$ is OpenSpiel's default for outcome sampling, $(\alpha,\beta,\gamma)=(1.5,0,2)$ is the setting recommended by \citet{brown2019dcfr}, and CFR+ uses no delay; the ablations then test each choice. Stochastic methods get five seeds (three in the ablations), and I report the median with the full range rather than a mean, because the spread is skewed and five runs are too few for a meaningful standard error. Convergence rates are least-squares fits of $\log\expl$ against $\log T$ over the log-spaced checkpoints in a window that skips the initial transient and ends at the budget. Every experiment is a script in \texttt{experiments/} that writes a JSON or CSV file to \texttt{experiments/results/}; \texttt{paper/figures.py} reads only those files to produce every figure, table and number in this paper.
+
 \subsection{Correctness on Kuhn poker}
 After \KuhnIters{} iterations, vanilla CFR's average strategy has exploitability $\KuhnExpl$ and value $\KuhnValue$ for player~1, matching $-1/18\approx-0.05556$; CFR+ and DCFR match it to seven digits. Fig.~\ref{fig:kuhn}(a) shows how the strategy evolves. Nothing in the code mentions bluffing, yet player~1 ends up betting the Jack with probability $\alpha=\KuhnJ$, betting the King with probability \KuhnK{} (ratio \KuhnRatio, exactly the $3\alpha$ the theory requires) and calling with the Queen with probability \KuhnQ{} ($=\alpha+\tfrac13$). Bluffing is required because a player who never bets the Jack reveals the King with every bet, and the opponent can then fold the Queen safely; betting the Jack just often enough makes the opponent's call and fold with the Queen equally good. Fig.~\ref{fig:kuhn}(b) shows the theorem's distinction in practice: the \emph{average} strategy's exploitability keeps falling, while the latest strategy keeps oscillating.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{figs/kuhn.pdf}
+\includegraphics[width=\textwidth]{figs/kuhn.pdf}
 \caption{Kuhn poker, vanilla CFR. (a) Player~1's average strategy; the shaded band is the equilibrium range $\alpha\in[0,\tfrac13]$ for the Jack, and the dotted line is $3\alpha$, the King's equilibrium betting rate. (b) Exploitability of the average strategy versus the latest (current) strategy.}
 \label{fig:kuhn}
-\end{figure}
+\end{figure*}
 
 \subsection{Equal-compute comparison on Leduc Hold'em}
 
@@ -240,8 +263,8 @@ After \KuhnIters{} iterations, vanilla CFR's average strategy has exploitability
 
 \begin{table}[t]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{2pt}
+\small
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lcccrr@{}}
 \toprule
 Method & runs & median & range & nodes/it. & $\mu$s/n. \\
@@ -255,9 +278,9 @@ Method & runs & median & range & nodes/it. & $\mu$s/n. \\
 
 Fig.~\ref{fig:conv} and Table~\ref{tab:final} give the main result. With the same compute, CFR+ ends at $\ExplCFRplus$ and DCFR at $\ExplDCFR$, \RatioCFRplus$\times$ and \RatioDCFR$\times$ lower than vanilla CFR ($\ExplCFR$). External-sampling MCCFR ends at $\ExplES$ and outcome sampling at $\ExplOS$; self-play Q-learning stalls at \ExplQL.
 
-\textbf{Why sampling leads early and then loses.} Up to about $10^5$ nodes, external sampling is the best method (0.35, against 0.86 to 1.18 for the full-traversal solvers): it has already made thousands of cheap, noisy updates while vanilla CFR has finished only a few complete passes. But its estimates have variance, and its error then shrinks only like the Monte Carlo rate. Leduc is small enough that an exact pass is affordable, so the noise-free solvers overtake it and keep going. Sampling pays off when the tree is too big to walk at all, which is exactly the situation of the Hold'em experiments below and of programs like Libratus.
+\textbf{Why sampling leads early and then loses.} External sampling leads every full-traversal solver until about $3.5\times10^5$ nodes (at $10^5$ nodes: 0.40, against 1.14 to 1.30) and stays ahead of vanilla CFR until about $2\times10^6$: it has already made thousands of cheap, noisy updates while vanilla CFR has finished only a few complete passes. But its estimates have variance, and its error then shrinks only like the Monte Carlo rate. Leduc is small enough that an exact pass is affordable, so the noise-free solvers overtake it and keep going. Sampling pays off when the tree is too big to walk at all, which is exactly the situation of the Hold'em experiments below and of programs like Libratus.
 
-\textbf{Why weighting matters so much.} Vanilla CFR averages all iterations equally, including the early ones played against very poor strategies, and an action with a large negative regret takes many iterations to come back. CFR+ removes both problems by flooring regrets at zero and weighting later iterations more; DCFR does the same with smooth discounts. At this scale that is worth two orders of magnitude.
+\textbf{Why weighting matters so much.} Vanilla CFR averages all iterations equally, including the early ones played against very poor strategies, and an action with a large negative regret takes many iterations to come back. CFR+ changes both: it floors regrets at zero and weights later iterations more; DCFR does the same with smooth discounts. At this scale that is worth two orders of magnitude. Which of the two changes is responsible is tested directly in ablation~(e) below.
 
 \begin{figure*}[t]
 \centering
@@ -267,14 +290,15 @@ Fig.~\ref{fig:conv} and Table~\ref{tab:final} give the main result. With the sam
 \end{figure*}
 
 \subsection{Convergence rates and cost}
-The CFR bound only guarantees exploitability $O(T^{-1/2})$, a slope of $-0.5$ on a log-log plot. Fig.~\ref{fig:rates}(a) shows that the measured rates are much faster: slopes of \SlopeCFRplus{} for CFR+, \SlopeDCFR{} for DCFR and \SlopeCFR{} for vanilla CFR, fitted over $T=100$ to 2{,}800. Ten times more iterations therefore make CFR+ about 60$\times$ better but vanilla CFR only about 7$\times$. The slopes depend somewhat on the window (beyond $10^5$ nodes CFR+ and DCFR both lie between $-1.7$ and $-1.8$), so I read them as ``far better than the bound'' rather than as exact constants. External sampling, after $10^5$ nodes, follows a slope of about \SlopeES{} in nodes, in line with its $O(1/\sqrt T)$ sampling behaviour. The results also hold in seconds (Fig.~\ref{fig:rates}b): a full traversal costs 0.52--0.56\,$\mu$s per node and the samplers about 0.9--1.0\,$\mu$s, because of the extra bookkeeping per visit, which shifts the sampling curves right by about a factor of two but leaves the ranking unchanged.
+The CFR bound only guarantees exploitability $O(T^{-1/2})$, a slope of $-0.5$ on a log-log plot. Fig.~\ref{fig:rates}(a) shows that the measured rates are much faster: slopes of $\SlopeCFRplus$ for CFR+, $\SlopeDCFR$ for DCFR and $\SlopeCFR$ for vanilla CFR, fitted over $T=100$ to 2{,}800. Ten times more iterations therefore make CFR+ about 65$\times$ better but vanilla CFR only about 7$\times$. The window starts at $T=100$ to skip the initial plateau and ends at the budget. The slopes depend on it: beyond $10^5$ nodes CFR+ and DCFR both lie between $-1.65$ and $-1.85$, and DCFR alone gives $-1.34$ over $T=100$--$1{,}000$ but $-2.25$ over $1{,}000$--$2{,}800$. I therefore read them as ``far better than the bound'' rather than as exact constants; the bound is a worst case over all games, and CFR+'s fast practical rate on poker is well documented \citep{tammelin2015}. External sampling, after $10^5$ nodes, follows a slope of about $\SlopeES$ in nodes, in line with its $O(1/\sqrt T)$ sampling behaviour. The results also hold in seconds (Fig.~\ref{fig:rates}b): a full traversal costs 0.52--0.56\,$\mu$s per node and the samplers about 0.9--1.0\,$\mu$s (each $\pm$ about 30\% between runs), because of the extra bookkeeping per visit, which shifts the sampling curves right by about a factor of two but leaves the ranking unchanged.
 
 \subsection{Ablations}
-Fig.~\ref{fig:abl} changes one design choice at a time (budgets: $5\times10^7$ nodes for (a) and (c), $2\times10^7$ for (b) and (d)).
+Fig.~\ref{fig:abl} and Table~\ref{tab:weight} change one design choice at a time (budgets: $5\times10^7$ nodes for (a), (c) and (e), $2\times10^7$ for (b) and (d)).
 \textbf{(a) Update scheme.} Alternating updates end \UpdRatio$\times$ lower than simultaneous ones ($\UpdAlt$ vs.\ $\UpdSim$), although simultaneous updates lead until about $2\times10^6$ nodes. With alternation, the second player responds to the first player's \emph{new} strategy, which acts like a cheaper, more informed half-step.
-\textbf{(b) Exploration in outcome sampling.} Too little exploration is clearly harmful: $\varepsilon=0.1$ is \EpsWorst$\times$ worse than the best median, because rarely sampled actions get enormous importance weights and therefore high-variance regret estimates. $\varepsilon=0.3$ and $0.6$ cannot be separated with three seeds; $0.9$ wastes samples on off-policy play.
-\textbf{(c) Average vs.\ latest strategy.} Vanilla CFR's latest strategy is still exploitable by 0.69 after the full budget while its average reaches $\ExplCFR$, which confirms that the guarantee is about the average. CFR+'s latest strategy ($3.7\times10^{-3}$) already beats vanilla CFR's average, a known property of regret matching$^+$.
+\textbf{(b) Exploration in outcome sampling.} $\varepsilon=0.1$ has the worst median, \EpsWorst$\times$ the best, and even its best seed is worse than the median of every other setting: rarely sampled actions get enormous importance weights and therefore high-variance regret estimates. With three seeds and a threefold spread within a single setting, 0.3, 0.6 and 0.9 cannot be separated, so the default of 0.6 is reasonable but not shown to be optimal.
+\textbf{(c) Average vs.\ latest strategy.} Vanilla CFR's latest strategy is still exploitable by 0.69 after the full budget while its average reaches $\ExplCFR$, which confirms that the guarantee is about the average. CFR+'s latest strategy ($3.7\times10^{-3}$) already beats vanilla CFR's average, a known empirical property of regret matching$^+$ (there is no last-iterate guarantee).
 \textbf{(d) Hyper-parameters.} CFR+'s averaging delay barely matters (within $1.4\times$), while DCFR with $\alpha=1$ is $10\times$ worse than the recommended $\alpha=1.5$: discounting positive regrets too aggressively throws away useful history.
+\textbf{(e) Which part of CFR+ matters?} Table~\ref{tab:weight} crosses CFR+'s two changes. Each alone does little: flooring regrets alone improves vanilla CFR by only $1.8\times$, and linear averaging alone makes it \emph{six times worse} ($\WLinOnly$). Together they give the full $\RatioCFRplus\times$. The interaction has a clear explanation. Linear averaging puts most of the weight on recent iterations, which only helps if recent strategies are good. Vanilla CFR's current strategy oscillates and stays exploitable by about 0.69 (ablation c), so weighting it more pulls the average towards bad play; with regret matching$^+$ the current strategy is itself already good ($3.7\times10^{-3}$), and weighting it more pays off.
 
 \begin{figure*}[t]
 \centering
@@ -283,8 +307,22 @@ Fig.~\ref{fig:abl} changes one design choice at a time (budgets: $5\times10^7$ n
 \label{fig:abl}
 \end{figure*}
 
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+regret floor & averaging & expl. & vs.\ CFR \\
+\midrule
+\tabinput{generated/tab_weighting.tex}
+\bottomrule
+\end{tabular}
+\caption{Ablation (e): CFR+'s two changes, crossed, on Leduc Hold'em with alternating updates and $5\times10^7$ nodes. The last column is how many times lower the exploitability is than vanilla CFR's (first row; the last row is CFR+).}
+\label{tab:weight}
+\end{table}
+
 \subsection{Head-to-head play: exploiting vs.\ playing safe}
-Table~\ref{tab:h2h} plays every strategy against every other, computed exactly and averaged over both seats. CFR+ wins or ties against every opponent; no opponent can beat it by more than its exploitability, $\ExplCFRplus$ chips per hand. Its margins against weak opponents are modest, though: against the rule-based player it wins only $+0.08$ chips per hand. Table~\ref{tab:exploit} shows why. A best response to the rule-based player wins $+0.97$ against it, twelve times more, but that exploiting strategy is itself exploitable by 2.18 chips per hand, worse than random play. An equilibrium does not try to exploit anyone; it guarantees that it cannot be exploited. That is the right choice against an unknown opponent, and opponent modelling is the tool for a known one.
+Table~\ref{tab:h2h} plays every strategy against every other, computed exactly and averaged over both seats. CFR+ wins or ties against every opponent; no opponent can beat it by more than its exploitability, $\ExplCFRplus$ chips per hand. Its margins against weak opponents are modest, though: against the rule-based player it wins only $+0.08$ chips per hand. Table~\ref{tab:exploit} shows why. A best response to the rule-based player wins $+0.97$ against it, twelve times more, but that exploiting strategy is itself exploitable by 2.18 chips per hand, more than twice the rule-based player's own exploitability (0.97) and close to that of uniform random play (2.37). An equilibrium does not try to exploit anyone; it guarantees that it cannot be exploited. That is the right choice against an unknown opponent; against a known one, opponent modelling, or a compromise such as the restricted Nash response \citep{johanson2007}, can win more while limiting the risk.
 
 \begin{table*}[t]
 \centering
@@ -314,7 +352,7 @@ Opponent & CFR+ wins & BR wins & BR's expl. \\
 \end{table}
 
 \subsection{Why Q-learning fails}\label{sec:ql}
-Self-play Q-learning stalls around 0.7 chips per hand (Table~\ref{tab:final}), and its greedy policy is exploitable by 1.78. Three things go wrong at once. First, its convergence guarantee assumes a fixed MDP, but here the ``environment'' contains the opponent, who keeps learning. Second, a greedy policy is deterministic, and poker equilibria are mixed: Q-learning cannot represent ``bet the Jack 20\% of the time''. Third, nothing analogous to the no-regret property pulls its \emph{average} towards equilibrium. CFR fixes all three: regrets are counterfactual (measured against the opponent's actual current strategy), strategies are mixed by construction, and the average is provably an approximate equilibrium.
+Self-play Q-learning stalls around 0.7 chips per hand (Table~\ref{tab:final}), and its greedy policy is exploitable by 1.75--2.62 chips per hand (median 1.83). Three things go wrong at once. First, its convergence guarantee assumes a fixed MDP, but here the ``environment'' contains the opponent, who keeps learning. Second, a greedy policy is deterministic, and poker equilibria are mixed: Q-learning cannot represent ``bet the Jack 20\% of the time''. Third, nothing analogous to the no-regret property pulls its \emph{average} towards equilibrium. CFR fixes all three: regrets are counterfactual (measured against the opponent's actual current strategy), strategies are mixed by construction, and the average is provably an approximate equilibrium.
 
 \subsection{Scaling up to Texas Hold'em}
 
@@ -340,36 +378,35 @@ Stack & iters & expl. (bb) & ours SB/BB \% & published \\
 \label{tab:pf}
 \end{table}
 
-\textbf{Push/fold.} CFR+ solves every stack size to an exploitability below $10^{-4}$ big blinds per hand within 120 to 170 iterations (Table~\ref{tab:pf}). At 10 big blinds the small blind should shove \PFShove\% of hands and the big blind call \PFCall\%, against 56.6\% and 38.5\% in published Nash charts; from 10 to 20 big blinds all values agree to within \PFGap{} percentage points (Fig.~\ref{fig:pf}). The differences are on boundary hands: many hands are within a few hundredths of a big blind of indifference, so small modelling differences move them across the line. As a direct test, I played the published 10-big-blind ranges inside my game: they are exploitable by only 0.001 big blinds per hand, so they are themselves almost an equilibrium of my model. The agreement is worse at 5 big blinds (my big blind calls 62.0\%, the chart 68.6\%), where even more hands are close to indifferent and my class-level, Monte Carlo equities matter most.
+\textbf{Push/fold.} CFR+ solves every stack size to an exploitability below $10^{-4}$ big blinds per hand within 120 to 170 iterations (Table~\ref{tab:pf}). At 10 big blinds the small blind should shove \PFShove\% of hands and the big blind call \PFCall\%, against 56.6\% and 38.5\% in published Nash charts; from 10 to 20 big blinds all values agree to within \PFGap{} percentage points (Fig.~\ref{fig:pf}). The differences are on boundary hands, and the published source itself notes that solvers can differ by about half a percent or one hand. An equity standard error of $5\times10^{-4}$ moves a 10-big-blind all-in value by roughly $\pm0.01$ big blinds, enough to flip a hand that is nearly indifferent. As a direct test, I played the published 10-big-blind ranges inside my game: they are exploitable by $1.0\times10^{-3}$ big blinds per hand, about eleven times my solution's $\PFExpl$ but still tiny, so they are almost an equilibrium of my model. The agreement is worse at 8 big blinds (3.3 points) and 5 big blinds (6.6 points; my big blind calls 62.0\%, the chart 68.6\%). I have only the 10-big-blind ranges hand by hand, so I could not repeat the direct test there, and I have not identified the cause; differences in modelling assumptions between the two solvers are the most likely explanation.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
-\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}lrrrr@{}}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Abstraction & Random & Call & Raise & Rule \\
+Abstraction & Random & Call & Raise & Rule & vs.\ $3{\times}3$ \\
 \midrule
 \tabinput{generated/tab_flop.tex}
 \bottomrule
 \end{tabular}
-\caption{Limit Hold'em to the flop: big blinds won per 100 hands against the fixed baselines ($\pm$95\% confidence interval; 200{,}000 duplicate hands per matchup). All abstractions trained for $4\times10^6$ MCCFR iterations.}
+\caption{Limit Hold'em to the flop: big blinds won per 100 hands against the fixed baselines and, in the last column, head to head against the $3\times3$ abstraction ($\pm$95\% confidence interval; 200{,}000 duplicate hands per matchup). All abstractions trained for $4\times10^6$ MCCFR iterations; ``lin.'' uses linear averaging.}
 \label{tab:flop}
-\end{table}
+\end{table*}
 
-\textbf{Limit Hold'em to the flop.} Every abstraction beats every fixed baseline (Table~\ref{tab:flop}). The $16\times16$ abstraction beats the hand-strength rule player by $+\FlopRule\pm\FlopRuleCI$ big blinds per 100 hands, the best of the five. Finer is not automatically better: $169\times8$ keeps every preflop class but has about 88{,}000 information sets against 17{,}000 for $16\times16$, so with the same four million iterations each set receives roughly five times fewer updates, and it loses to $16\times16$ head to head by $0.85\pm0.57$ big blinds per 100. Abstractions can also be non-monotone in principle \citep{waugh2009}. These are win rates, not exploitability; estimating the exploitability of an abstracted strategy (for instance with local best response, which gives a lower bound) is left for future work.
+\textbf{Limit Hold'em to the flop.} Every abstraction beats every fixed baseline (Table~\ref{tab:flop}). Against the hand-strength rule player, $8\times8$, $16\times16$ ($+\FlopRule\pm\FlopRuleCI$ big blinds per 100 hands) and its linear-averaging variant are statistically tied. Head to head the abstractions separate more clearly: every one beats $3\times3$ (last column), $16\times16$ ties $8\times8$ ($-0.05\pm0.50$), and linear averaging beats plain averaging at $16\times16$ by $0.46\pm0.36$. Finer is not automatically better: $169\times8$ keeps every preflop class but visits about 88{,}000 information sets against 17{,}000 for $16\times16$, so with the same four million iterations each set receives roughly five times fewer updates, and it loses to $16\times16$ by $0.85\pm0.57$. It also has half as many flop buckets, so the smaller number of updates is only one possible cause. Abstractions can also be non-monotone in principle \citep{waugh2009}. These are win rates, not exploitability; estimating the exploitability of an abstracted strategy (for instance with local best response, which gives a lower bound) is left for future work.
 
 \subsection{When the methods fail}
-Summarizing the failure cases: self-play Q-learning fails on any game whose equilibrium is mixed (Section~\ref{sec:ql}). Outcome sampling fails with too little exploration, because of high-variance importance weights. All MCCFR variants lose to exact traversal when the tree is small enough to walk, because their estimates are noisy. Vanilla CFR's latest strategy is not a usable output, only its average is. In Hold'em, results are only as good as the model: the push/fold game restricts the small blind's options, its equities are estimated, and the agreement with published charts degrades where many hands are nearly indifferent; the abstracted game needs enough iterations per information set, so finer abstractions need proportionally more training.
+Summarizing the failure cases: self-play Q-learning failed to approach equilibrium in both games, and its greedy policy cannot represent a mixed equilibrium (Section~\ref{sec:ql}). Outcome sampling fails with too little exploration, because of high-variance importance weights. All MCCFR variants lose to exact traversal when the tree is small enough to walk, because their estimates are noisy. Vanilla CFR's latest strategy is not a usable output, only its average is. In Hold'em, results are only as good as the model: the push/fold game restricts the small blind's options, its equities are estimated, and the agreement with published charts degrades where many hands are nearly indifferent; the abstracted game needs enough iterations per information set, so finer abstractions need proportionally more training.
 
 \section{Conclusion}
-I implemented five CFR algorithms, an exact best-response scorer and the baselines from scratch, verified them against the Kuhn equilibrium and OpenSpiel, and compared them at equal compute. Four lessons stand out. First, regret beats reward under hidden information: CFR converges to an almost unexploitable strategy, while self-play Q-learning stalls at 0.70 chips per hand. Second, at this scale the way regrets and strategies are weighted matters most: CFR+ and DCFR improve on vanilla CFR by two orders of magnitude, with measured rates far better than the worst-case bound, while sampling only pays early or in games too large to traverse. Third, bluffing falls out of the mathematics: nobody programs it, and CFR finds the exact bluffing ratio. Fourth, validating the evaluator first is what makes every other number trustworthy.
+I implemented five CFR algorithms, an exact best-response scorer and the baselines from scratch, verified them against the Kuhn equilibrium and OpenSpiel, and compared them at equal compute. Four lessons stand out. First, regret beats reward under hidden information: CFR converges to an almost unexploitable strategy, while self-play Q-learning stalls at 0.70 chips per hand. Second, at this scale the way regrets and strategies are weighted matters most: CFR+ and DCFR improve on vanilla CFR by two orders of magnitude, and CFR+'s gain needs both of its changes together, with measured rates far better than the worst-case bound, while sampling only pays early or in games too large to traverse. Third, bluffing falls out of the mathematics: nobody programs it, and CFR finds the equilibrium bluffing ratio (3.00 to two decimals). Fourth, validating the evaluator first is what makes every other number trustworthy.
 
 The most useful thing I learned is that the guarantee of CFR is about the \emph{average} strategy and the \emph{counterfactual} regret, and both choices are visible in the data: the latest strategy cycles and the average converges; the regret is measured against what the opponent actually does, which is what Q-learning lacks. Natural next steps are local best response for the abstracted Hold'em games, longer training for finer abstractions, and larger Leduc variants with more ranks, to see where sampling begins to beat exact traversal.
 
-\paragraph{Code.} All code, tests and experiment scripts are at \url{\CodeURL}; every number and figure in this paper is regenerated from the stored results by \texttt{paper/figures.py}.
+\paragraph{Code and demo.} All code, tests and experiment scripts are at \url{https://github.com/aaravjain151/cfr-poker}; every number and figure in this paper is regenerated from the stored results by \texttt{paper/figures.py}. An interactive demo that replays the Kuhn and Leduc training runs and the push/fold charts is at \url{https://cfr-poker.vercel.app}.
 
 \bibliography{refs}
-\IfFileExists{aaai2027.bst}{\bibliographystyle{aaai2027}}{\bibliographystyle{plainnat}}
 
 \end{document}
