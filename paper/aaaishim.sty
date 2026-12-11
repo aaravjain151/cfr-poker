@@ -1,0 +1,8 @@
+% Draft-only stand-in for aaai2027.sty (used only when the official kit is absent).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{aaaishim}
+\RequirePackage[letterpaper,textwidth=7in,textheight=9.25in,top=0.75in,columnsep=0.33in]{geometry}
+\def\@affil{}
+\newcommand{\affiliations}[1]{\gdef\@affil{#1}}
+\renewcommand{\maketitle}{\twocolumn[{\centering{\LARGE\bfseries\@title\par}\vspace{0.8em}{\large\@author\par}\vspace{0.3em}{\normalsize\@affil\par}\vspace{1.5em}}]}
+\AtBeginDocument{\twocolumn}
