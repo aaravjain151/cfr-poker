@@ -93,6 +93,7 @@ table.h2h th { font: 600 11px var(--text); letter-spacing: .08em; text-transform
 .hgrid button.on { color: #fff; }
 .hgrid button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
 @media (max-width: 760px) { .hold-wrap { grid-template-columns: minmax(0, 1fr); } }
+.eyebrow a, footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 16px; }
 @media (max-width: 760px) { .strat, .two { grid-template-columns: minmax(0, 1fr); } .readouts { grid-template-columns: repeat(3, minmax(0,1fr)); } }
 @media (prefers-reduced-motion: reduce) { .track .fill { transition: none; } }
@@ -100,7 +101,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule)
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">CS 5100 · Aarav Jain · Live companion to the poster</div>
+    <div class="eyebrow">CS 5100 · Aarav Jain · Live companion to the paper · <a href="https://github.com/aaravjain151/cfr-poker">Code on GitHub</a></div>
     <h1>Watch a computer learn to <span>bluff</span></h1>
     <p class="lede">Counterfactual regret minimization plays Kuhn poker against itself. Nobody tells it to bluff. Press play and watch the strategy settle on the mathematically perfect bluffing frequency.</p>
   </header>
@@ -181,7 +182,7 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule)
     </div>
   </section>
 
-  <footer>Everything above is real output from the project's code: CFR, CFR+, Discounted CFR, Monte Carlo CFR and a Q-learning baseline, written from scratch in Python and checked against DeepMind's OpenSpiel. Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026.</footer>
+  <footer>Everything above is real output from the project's code: CFR, CFR+, Discounted CFR, Monte Carlo CFR and a Q-learning baseline, written from scratch in Python and checked against DeepMind's OpenSpiel. Aarav Jain · CS 5100 Foundations of AI · Northeastern University · Fall 2026. Code, paper and experiments: <a href="https://github.com/aaravjain151/cfr-poker">github.com/aaravjain151/cfr-poker</a>.</footer>
 </div>
 
 <script>

@@ -1,6 +1,7 @@
 """Inject real experiment results into the live demo page.
 
 Usage: python demo/build.py  -> demo/index.html (self-contained, data inlined)
+                               and site/ (standalone page + video, deployed to Vercel)
 """
 
 from __future__ import annotations
@@ -88,6 +89,32 @@ def main() -> None:
     out = ROOT / "demo" / "index.html"
     out.write_text(html)
     print(f"wrote {out} ({len(html) / 1024:.0f} KB)")
+    write_site(html)
+
+
+SKELETON = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Live demo: counterfactual regret minimization learns to bluff in Kuhn poker, races on Leduc Hold'em, and solves push/fold Texas Hold'em.">
+<meta property="og:title" content="Teaching a Computer to Bluff">
+<meta property="og:description" content="CFR, CFR+, Discounted CFR and Monte Carlo CFR on Kuhn, Leduc and simplified Texas Hold'em. CS 5100, Northeastern.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='4' fill='%23fff' stroke='%23171717' stroke-width='2'/%3E%3Cpath d='M16 9c-3 4-6 6-6 9a3 3 0 0 0 5 2l-1 4h4l-1-4a3 3 0 0 0 5-2c0-3-3-5-6-9z' fill='%23b8282f'/%3E%3C/svg%3E">
+<style>html{-webkit-text-size-adjust:100%}img,video{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+"""
+
+
+def write_site(html: str) -> None:
+    """Standalone static site for hosting (Vercel serves site/ as-is; see vercel.json)."""
+    import shutil
+    site = ROOT / "site"
+    site.mkdir(exist_ok=True)
+    (site / "index.html").write_text(SKELETON + html + "\n</body>\n</html>\n")
+    shutil.copy2(ROOT / "demo" / "bluff_loop.mp4", site / "bluff_loop.mp4")
+    print(f"wrote {site / 'index.html'} + bluff_loop.mp4")
 
 
 if __name__ == "__main__":
