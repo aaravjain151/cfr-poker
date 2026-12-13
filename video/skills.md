@@ -1,8 +1,8 @@
 # skills.md — video/
 
 ## Purpose
-A silent 40 s looping motion piece (1920×1080, 30 fps, H.264) that plays on a laptop
-next to the printed poster at the Dec 3 session. A passer-by should get, in seconds:
+A 40 s motion piece (1920×1080, 30 fps, H.264 + AAC soundtrack) first made to loop silently next to the
+printed poster (Dec 3); since Dec 13 it plays once on the demo site with a "Play with sound" button. A passer-by should get, in seconds:
 the computer teaches itself poker with CFR, bluffs at the game-theoretic rate, and
 CFR+ / Discounted CFR win the race to an unbeatable strategy.
 
@@ -21,6 +21,7 @@ python video/prepare_data.py                 # prints ratio, bluff %, finals: ch
 python video/render.py                       # ~2 min on 2 cores (1200 frames)
 python video/render.py --stills 3.6 17.9 28.9 33.8   # QA stills -> out/stills/
 python video/render.py --poster-t 3.6        # different poster frame
+python video/soundtrack.py --mux            # synthesize the soundtrack, mux into every reel mp4 (re-run after render.py)
 ```
 Fonts: Geist + Instrument Serif from poster/fonts; card ranks use Crimson Text from
 /usr/share/fonts/truetype/google-fonts/ofl/crimsontext (falls back to DejaVu Serif, the
@@ -68,3 +69,7 @@ poster's card face).
   dotted series do not crawl, unlike stroke-dashoffset reveals.
 - 2026-11-27: Playwright screenshot → ffmpeg image2pipe renders 1200 1080p frames in
   ~100 s on 2 cores; no need to write PNG frames to disk.
+- 2026-12-13: Fast ticks built from a pitched sine (3.2 kHz) fuse into a continuous whistle on the
+  spectrogram once they're closer than ~60 ms; use band-passed noise for clicks and keep ≥75 ms apart.
+- 2026-12-13: render.py writes silent mp4s; always re-run `soundtrack.py --mux` after re-rendering.
+  Browsers only autoplay muted video, so sound needs a user click (the demo's "Play with sound" button).

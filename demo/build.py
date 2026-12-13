@@ -114,7 +114,9 @@ def write_site(html: str) -> None:
     site.mkdir(exist_ok=True)
     (site / "index.html").write_text(SKELETON + html + "\n</body>\n</html>\n")
     shutil.copy2(ROOT / "demo" / "bluff_loop.mp4", site / "bluff_loop.mp4")
-    print(f"wrote {site / 'index.html'} + bluff_loop.mp4")
+    if (ROOT / "paper" / "paper.pdf").exists():
+        shutil.copy2(ROOT / "paper" / "paper.pdf", site / "paper.pdf")
+    print(f"wrote {site / 'index.html'} + bluff_loop.mp4 + paper.pdf")
 
 
 if __name__ == "__main__":

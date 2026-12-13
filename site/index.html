@@ -46,6 +46,14 @@ h2 { font: 400 clamp(24px, 3.4vw, 32px)/1.12 var(--display); letter-spacing: -.0
 .lede { color: var(--muted); max-width: 64ch; margin: 0; font-size: 17px; }
 .lede b, p b { color: var(--ink); font-weight: 600; }
 section { display: flex; flex-direction: column; gap: 16px; }
+.reel { position: relative; }
+.reel video { width: 100%; height: auto; border-radius: 12px; display: block; background: var(--surface); }
+#reel-sound { position: absolute; right: 14px; top: 14px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 14px 9px 12px; border: 0; border-radius: 999px; background: rgba(255,255,255,.94); color: #0a0a0a;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25);
+  font: 500 14px/1 var(--text); cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#reel-sound:hover { background: #fff; }
+#reel-sound:focus-visible { outline: 2px solid #ef5a60; outline-offset: 2px; }
 .panel { background: var(--surface); border-radius: 12px; padding: 20px; min-width: 0; }
 
 /* controls */
@@ -113,13 +121,18 @@ footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule)
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">CS 5100 · Aarav Jain · Live companion to the paper · <a href="https://github.com/aaravjain151/cfr-poker">Code on GitHub</a></div>
+    <div class="eyebrow">CS 5100 · Aarav Jain · Live companion to the paper · <a href="https://cfr-poker.vercel.app/paper.pdf">Read the paper</a> · <a href="https://github.com/aaravjain151/cfr-poker">Code on GitHub</a></div>
     <h1>Watch a computer learn to <span>bluff</span></h1>
-    <p class="lede">Counterfactual regret minimization plays Kuhn poker against itself. Nobody tells it to bluff. Press play and watch the strategy settle on the mathematically perfect bluffing frequency.</p>
+    <p class="lede">Counterfactual regret minimization plays Kuhn poker against itself. Nobody tells it to bluff. Watch the strategy settle on the mathematically perfect bluffing frequency.</p>
   </header>
   <section aria-label="The bluff, learned">
-    <video src="bluff_loop.mp4" autoplay muted loop playsinline controls preload="auto"
-      style="width:100%;height:auto;border-radius:12px;display:block;background:var(--surface)"></video>
+    <div class="reel">
+      <video id="reel" src="bluff_loop.mp4" autoplay muted playsinline controls preload="auto"></video>
+      <button id="reel-sound" type="button" aria-label="Play the video from the start with sound">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Play with sound</span>
+      </button>
+    </div>
     <p class="lede" style="font-size:15px">Self-play on Kuhn poker: the Jack's bluff rate settles at 20%, and the King bets three times as often, exactly the ratio game theory requires.</p>
   </section>
 
@@ -445,6 +458,20 @@ function start() {
   new MutationObserver(drawRace).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 }
 start();
+
+// Reel: plays once (muted autoplay is all browsers allow); the button restarts it with sound.
+(() => {
+  const v = document.getElementById("reel"), b = document.getElementById("reel-sound");
+  if (!v || !b) return;
+  const label = b.querySelector("span");
+  const sync = () => { b.hidden = !v.muted && !v.paused && !v.ended; };
+  b.addEventListener("click", () => {
+    v.currentTime = 0; v.muted = false; v.volume = 1;
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  });
+  v.addEventListener("ended", () => { label.textContent = "Replay with sound"; b.hidden = false; });
+  ["play", "pause", "volumechange"].forEach((e) => v.addEventListener(e, sync));
+})();
 </script>
 
 </body>

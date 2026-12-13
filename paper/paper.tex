@@ -14,7 +14,11 @@
 \usepackage{booktabs}
 \pdfinfo{
 /TemplateVersion (2027.2)
+/Title (Teaching a Computer to Bluff: Counterfactual Regret Minimization from Kuhn Poker to Simplified Texas Hold'em)
+/Author (Aarav Jain)
 }
+% Clickable URL without hyperref (the AAAI kit forbids hyperref): a bare pdfTeX link annotation.
+\newcommand{\weblink}[1]{\pdfstartlink attr{/Border[0 0 0]} user{/Subtype/Link/A<</S/URI/URI(#1)>>}\url{#1}\pdfendlink}
 \setcounter{secnumdepth}{2}
 
 \input{generated/macros.tex}
@@ -43,8 +47,11 @@ Poker is a game of imperfect information: a player must act without seeing the o
 \end{abstract}
 
 \begin{links}
-\link{Code}{https://github.com/aaravjain151/cfr-poker}
-\link{Live demo}{https://cfr-poker.vercel.app}
+\par\textbf{Code} --- \weblink{https://github.com/aaravjain151/cfr-poker}
+\par\textbf{Live demo} --- \weblink{https://cfr-poker.vercel.app}
+\par\smallskip
+\noindent\begin{minipage}[c]{0.21\columnwidth}\leavevmode\pdfstartlink attr{/Border[0 0 0]} user{/Subtype/Link/A<</S/URI/URI(https://cfr-poker.vercel.app)>>}\includegraphics[width=\linewidth]{figs/qr_demo.pdf}\pdfendlink\end{minipage}\hfill
+\begin{minipage}[c]{0.75\columnwidth}\small Scan or click to open the interactive demo: watch CFR learn to bluff in Kuhn poker, replay the Leduc race between solvers, and browse the push/fold charts, all in the browser with no install.\end{minipage}
 \end{links}
 
 \section{Introduction}
@@ -54,6 +61,8 @@ Game-playing agents in this course were built with minimax and alpha-beta search
 Computing equilibria of imperfect-information games is the problem behind the strongest poker programs of the last decade \citep{bowling2015,moravcik2017,brown2018libratus,brown2019pluribus}. Their common core is counterfactual regret minimization \citep{zinkevich2007}: the agent plays against itself and, at every decision point, measures how much better each action would have done. The average of the resulting strategies provably converges to a Nash equilibrium.
 
 This project asks four concrete questions. (1)~Do the main CFR variants actually converge, and is my implementation correct? (2)~For a fixed amount of compute, which variant gets closest to equilibrium, and why? (3)~How does regret minimization compare with the reinforcement learning we did in class? (4)~Does the same code scale to real cards?
+
+Every training run in this paper can be replayed in the browser in the interactive demo (\weblink{https://cfr-poker.vercel.app}; QR code below the abstract), and all code is public.
 
 \paragraph{Contributions.} (i)~From-scratch implementations of CFR, CFR+, Discounted CFR (DCFR), external-sampling and outcome-sampling MCCFR, an exact best-response scorer, self-play Q-learning and four fixed baselines, with the engines and full-traversal solvers verified against closed-form answers and OpenSpiel \citep{lanctot2019openspiel}. (ii)~An equal-compute comparison on Leduc Hold'em with five seeds for every stochastic method, measured convergence rates, wall-clock costs and five ablations, including a factorial ablation that isolates the two ingredients of CFR+. (iii)~A head-to-head study showing the difference between exploiting a known opponent and playing safely. (iv)~Two simplified Texas Hold'em games: a push/fold game over all 169 starting-hand classes and an abstracted limit game through the flop.
 
@@ -405,7 +414,7 @@ I implemented five CFR algorithms, an exact best-response scorer and the baselin
 
 The most useful thing I learned is that the guarantee of CFR is about the \emph{average} strategy and the \emph{counterfactual} regret, and both choices are visible in the data: the latest strategy cycles and the average converges; the regret is measured against what the opponent actually does, which is what Q-learning lacks. Natural next steps are local best response for the abstracted Hold'em games, longer training for finer abstractions, and larger Leduc variants with more ranks, to see where sampling begins to beat exact traversal.
 
-\paragraph{Code and demo.} All code, tests and experiment scripts are at \url{https://github.com/aaravjain151/cfr-poker}; every number and figure in this paper is regenerated from the stored results by \texttt{paper/figures.py}. An interactive demo that replays the Kuhn and Leduc training runs and the push/fold charts is at \url{https://cfr-poker.vercel.app}.
+\paragraph{Code and demo.} All code, tests and experiment scripts are at \weblink{https://github.com/aaravjain151/cfr-poker}; every number and figure in this paper is regenerated from the stored results by \texttt{paper/figures.py}. An interactive demo that replays the Kuhn and Leduc training runs and the push/fold charts is at \weblink{https://cfr-poker.vercel.app}.
 
 \bibliography{refs}
 
