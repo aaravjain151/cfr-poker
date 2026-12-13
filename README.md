@@ -3,6 +3,8 @@
 Counterfactual regret minimization for poker, built from scratch in Python and NumPy.
 CS 5100 Foundations of AI final project, Northeastern University, Fall 2026. Aarav Jain.
 
+**Live demo:** https://cfr-poker.vercel.app · **Paper:** [`paper/paper.pdf`](paper/paper.pdf)
+
 ## What's here
 - **Games:** Kuhn poker, Leduc Hold'em, heads-up push/fold Texas Hold'em, and limit Hold'em to the flop.
 - **Solvers:** CFR, CFR+, Discounted CFR, Monte Carlo CFR (external and outcome sampling), plus a
